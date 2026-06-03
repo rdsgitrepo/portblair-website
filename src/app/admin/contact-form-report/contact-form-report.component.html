@@ -1,0 +1,147 @@
+<div class="row bg-white p-3">
+  <div class="card-body p-10">
+    <div class="row">
+      <div class="col-md-2 col-sm-12"></div>
+      <div class="col-md-8 col-sm-12">
+        <div class="card">
+          <div class="card-header cardheader">
+            <p class="card-title cardtitle wow fadeInUp"><span style="font-size:20px;font-weight:500">Contact Form Report</span></p>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <div>
+              <form>
+                <div class="form-group" [formGroup]="formGroup">
+                  <div class="row">
+                    <div class="col-md-5 col-lg-5 wow fadeInUp">
+                      <label for="startDate">Start Date:<span class="mandatory-star star">*</span></label><br>
+                      <input 
+                        type="date"
+                        class="form-control"
+                        formControlName="startDate"
+                        [ngClass]="{'is-invalid': submitted && f['startDate'].errors}" />
+                      <div *ngIf="submitted && f['startDate'].errors" class="invalid-feedback">
+                        <div *ngIf="f['startDate']['errors']['required']">Start Date is required</div>
+                      </div>
+                    </div>
+                    
+                    <div class="col-md-5 col-lg-5 wow fadeInUp">
+                      <label>End Date:<span class="mandatory-star">*</span></label><br>
+                      <input type="date"
+                        class="form-control" 
+                        formControlName="endDate"
+                        [ngClass]="{'is-invalid': submitted && f['endDate'].errors}" [min]="formGroup.get('startDate')?.value">
+                      <div *ngIf="submitted && f['endDate'].errors" class="invalid-feedback">
+                        <div *ngIf="f['endDate']['errors']['required']">End Date is required</div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-2 col-lg-2 mt-4 wow fadeInUp">                 
+                      <button class="btn btn-primary" type="submit" id="submitbtn" (click)="getContactFormList()">Get</button>
+                    </div>
+                    <div class="col-md-2 col-lg-2 mt-4 wow fadeInUp">                 
+                     <button class="btn btn-info" type="button" (click)="printPage()">
+                     <i class="fas fa-print me-1"></i> Print
+                     </button>
+                     </div>
+                  </div>
+                </div> 
+              </form>
+            </div>
+          </div>
+        </div>
+
+        <!-- Reply Section - MOVED HERE -->
+        <div *ngIf="isReplySectionVisible" class="mt-4 p-3 border rounded bg-light">
+          <div class="row">
+            <div class="col-12">
+              <h6 class="text-primary">
+                <i class="fas fa-reply me-2"></i>
+                Reply to: {{selectedContact?.name}} ({{selectedContact?.email}})
+              </h6>
+              <div class="mt-2 p-2 bg-white border rounded">
+                <small class="text-muted">
+                  <strong>Original Query:</strong> {{selectedContact?.description}}
+                </small>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-12">
+              <div class="form-group">
+                <label for="replyMessage" class="form-label">
+                  <strong>Your Reply Message:</strong>
+                </label>
+                <textarea 
+                  id="replyMessage"
+                  class="form-control" 
+                  rows="6"
+                  [(ngModel)]="replyMessage"
+                  [ngModelOptions]="{standalone: true}"
+                  placeholder="Type your reply message here..."
+                  [ngClass]="{'is-invalid': replySubmitted && (!replyMessage || replyMessage.trim().length < 2)}">
+                </textarea>
+                <div *ngIf="replySubmitted && (!replyMessage || replyMessage.trim().length < 2)" class="invalid-feedback">
+                  Please enter a reply message (minimum 2 characters)
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="row mt-3">
+            <div class="col-12">
+              <button class="btn btn-success me-2" (click)="sendReplyEmail()">
+                <i class="fas fa-paper-plane me-1"></i> Send Reply
+              </button>
+              <button class="btn btn-secondary" (click)="resetReplySection()">
+                <i class="fas fa-times me-1"></i> Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Active Contacts Table -->
+        <div class="card card-primary col-md-12 col-sm-12" style="margin-top: 40px;" *ngIf="activeRowData?.length > 0">
+          <div class="card-header bg-warning">
+            <p class="card-title"><span style="font-size:20px;font-weight:500">Active Contact Forms (Pending Replies)</span></p>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <ag-grid-angular
+              style="height: 300px"
+              class="ag-theme-alpine"
+              [rowData]="activeRowData"
+              [columnDefs]="activeColumnDefs"
+              rowSelection="multiple"
+              [animateRows]="true"
+              [pagination]="true"
+              [frameworkComponents]="frameworkComponents"
+              (gridReady)="onActiveGridReady($event)"
+            >
+            </ag-grid-angular>
+          </div>
+        </div>
+
+        <!-- Replied Contacts Table -->
+        <div class="card card-primary col-md-12 col-sm-12" style="margin-top: 40px;" *ngIf="repliedRowData?.length > 0">
+          <div class="card-header bg-success">
+            <p class="card-title text-white"><span style="font-size:20px;font-weight:500">Replied Contact Forms</span></p>
+          </div>
+          <!-- /.card-header -->
+          <div class="card-body">
+            <ag-grid-angular
+              style="height: 300px"
+              class="ag-theme-alpine"
+              [rowData]="repliedRowData"
+              [columnDefs]="repliedColumnDefs"
+              rowSelection="multiple"
+              [animateRows]="true"
+              [pagination]="true"
+              (gridReady)="onRepliedGridReady($event)"
+            >
+            </ag-grid-angular>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

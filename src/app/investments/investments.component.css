@@ -1,0 +1,130 @@
+.tendermaincard{
+    width: 85%;
+    margin-left: 8%;
+}
+
+.card-header{
+  background-color:#2E4B83!important;
+  color: white;
+}
+.card-title{
+  color:white;
+}
+/* #submitbtn{
+  text-align: center;
+  background-color:  #FD9C17 !important;
+  margin-top: 20px;
+  } */
+
+/* cards css */
+.cardspace{
+    margin-top: 2%;
+}
+.tendertitle{
+    font-weight: 500;
+    color:#2e4b83;
+    text-align: center;
+}
+.startdate{
+text-align: start;
+}
+.enddate{
+float: right;
+}
+.descriptionheading{
+    margin-top: 2%;
+}
+
+.button{
+    background-color:  #FD9C17;
+    color:white;
+   /* width: 35%; */
+   /* height: 10%; */
+    float:right;
+    border-radius: 5%;
+    margin-left: 5px;
+}
+.card-link{
+/* color: rgb(10, 10, 10); */
+color:black;
+}
+ /* ---------------------------------- */
+ .ribbon {
+  position: relative;
+  margin: 0 auto 20px;
+  padding: 10px 40px;
+  text-align: center;
+  background-color: #fff32a;
+}
+
+.ribbon::before, .ribbon::after {
+  content: '';
+  width: 80px;
+  height: 100%;
+  background-color: #abcfff;
+
+  /* position ribbon ends behind and slightly lower */
+  position: absolute;
+  z-index: -1;
+  top: 20px;
+  
+  /* clip ribbon end shape */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+
+  /* draw and position the folded ribbon bit */
+  background-image: linear-gradient(45deg, transparent 50%, #fd9c17 50%);
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+
+.ribbon::before {
+  left: -60px;
+}
+
+.ribbon::after {
+  right: -60px;
+  transform: scaleX(-1); /* flip horizontally */
+}
+
+/* everything below is for demo appearances and not important to the concept */
+
+.ribbon {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  /* margin: 0; */
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-bottom: 50px;
+  color: black;
+  background-color: #abcfff;
+}
+
+@media (max-width: 400px) {
+  .ribbon { font-size: 1.5rem; }
+}
+  .nullContent{
+    width: 100%;
+    text-align: center;
+    font-size: 25px;
+    color: black;
+
+  }
+
+  .withoutContent{
+    padding-top:20px;
+    padding-bottom:20px;
+    font-size: 20px;
+    color:#2E4B83;
+    margin-left: 450px !important;;
+    margin-right:450px!important;
+    margin-top:50px;
+    background-color: rgb(241, 243, 243);
+    text-align: center;
+   
+  }
+
+  .txt-justify{
+  text-align: justify;
+}

@@ -1,0 +1,58 @@
+.tendermaincard{
+    width: 85%;
+    margin-left: 8%;
+}
+
+.card-header{
+    background-color:#2E4B83!important;
+    color: white;
+  }
+  .card-title{
+    color:white;
+  }
+
+/* cards css */
+.cardspace{
+    margin-top: 2%;
+}
+.tendertitle{
+    font-weight: 500;
+    color:#2e4b83;
+    text-align: center;
+}
+.startdate{
+text-align: start;
+}
+.enddate{
+float: right;
+}
+.descriptionheading{
+    margin-top: 2%;
+}
+
+
+.button{
+    background-color:  #FD9C17;
+    color:black;
+   /* width: 35%; */
+   /* height: 10%; */
+    float:right;
+    border-radius: 5%;
+    margin-left: 5px;
+}
+.card-link{
+color: rgb(10, 10, 10);
+
+}
+.getbutton{
+    background-color: #FD9C17;
+    color:black;
+    float:right;
+    border-radius: 5%;
+    margin-left: 5px;
+}
+
+.rbnWidth{
+    margin-left:35px;
+    margin-right:35px;
+  }

@@ -1,0 +1,11 @@
+#card{
+    width: 90%;
+    height: 100%;
+    margin-left: 5%;
+   
+    
+}
+.card-header{
+    background-color:#2e4b83;
+    color:white;
+}

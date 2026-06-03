@@ -1,0 +1,106 @@
+<!-- <div class="breadcrumb-area bg-img jarallax bg-overlay"
+    style="background-image:url(assets/images/tour13.jpeg);height:50vh">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                    <h2 class="page-title">Tourism</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Tourism</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="wow fadeInRight"  data-wow-delay=".5s" style="background-image:url(assets/img/city/portblair1.jpg);padding-bottom: 45px;">
+    <div class="container wow fadeInLeft">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                    <h2 class="page-title colorForHeader">Tourism</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Tourism</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="row"  style="padding: 8px;">
+    <div class="col-12">
+        <div class="section-heading wow fadeInUp mb-0 rbnWidth" data-wow-delay="100ms" >
+            <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.tourist_places}}</span></p>
+        </div>
+    </div>
+    <div style="width: 100%;text-align: center;padding-left:20px"  *ngIf="tourism.length==0">
+        <div>
+          <img src="assets/images/coming.jpeg" width="50%"/>
+        </div>      
+      </div>
+    <!--  -->
+    <div class="tab-pane" id="tourismTab">
+        <div class="row" style="padding: 10px;">
+            <div class="col-12 col-md-6 col-lg-4" *ngFor="let item of tourism;" >
+                <div class=" wow fadeInUp ">
+
+                    <div class="card-body" (click)="opentour(item.id)" >
+                        <div class="image-container" *ngIf="item?.photo">
+
+                            <img [src]="aapi.downloadFileByFileIdAndType(item?.id, 'TOURIST_PLACES_0')" alt=""/>
+                            
+                                <!-- <a class="image-container">
+                                    <img [src]="aapi.downloadFileByFileIdAndType(item?.id, 'TOURIST_PLACES_0')" alt="">
+                                </a> -->                        
+                            
+                            <div style="font-size: 20px;">
+                                {{item.placename}}
+                            </div>
+
+                             <!-- {{item.description}} -->
+                    
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade bd-example-modal-md" id="myModal" tabindex="-1" role="dialog"
+aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+<div class="modal-dialog modal-md">
+    <div class="modal-content">
+        <div class="close" (click)="closeModal()">
+        <i class="fas fa-times"></i> 
+        </div>
+        <div class="row" >
+            <div  style="text-align: center;">
+                <h3 style="text-align: center;">{{modeldisplay?.title}}</h3>
+            </div>
+           
+    </div>
+        <!-- <div>{{modeldisplay?.description}}</div> -->
+        <div class="row">
+        <div class="col-lg-6 " *ngFor="let mp of modeldisplay?.photoList;let i = index">
+            <img  class="images"  *ngIf="modeldisplay?.photo" [src]="aapi.downloadFileByFileIdAndType(modeldisplay?.id, 'TOURIST_PLACES_'+i)" alt="">
+        </div>
+    </div>
+      
+        <div class="modalImage txt-justify">{{modeldisplay?.description}}</div>
+        <div class="footer">  
+        
+        </div>
+    </div>
+</div>
+</div>
+

@@ -1,0 +1,65 @@
+table {
+    border-collapse: collapse;
+    width: 100%;
+    max-width: 800px;
+    margin: 0 auto;
+  }
+  
+  th, td {
+    text-align: left;
+    padding: 8px;
+  }
+  
+  th {
+    background-color: #4CAF50;
+    color: white;
+  }
+  
+  tr:nth-child(even) {
+    background-color: #f2f2f2;
+  }
+
+  .divcontainer {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin-top: 30px;
+  }
+  h4{
+    padding-top: 35px;
+  }
+  .cardStyles{
+    padding: 56px;
+  }
+
+
+  .my-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    background-color: #f8f8f8;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    width:40%;
+  }
+  
+  .my-list li {
+    font-size: 16px;
+    color: #333;
+    padding: 10px;
+    border-bottom: 1px solid #ccc;
+  }
+
+  .listDiv{
+    padding-top: 44px;
+    }
+  
+  .my-list li:last-child {
+    border-bottom: none;
+  }
+  .colorForHeader{
+    color:aliceblue;
+  }
+  
+  

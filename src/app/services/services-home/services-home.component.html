@@ -1,0 +1,195 @@
+
+<!-- Button trigger modal -->
+<button [hidden]="isLoginButtonHidden" id="loginButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#exampleModal">
+    Login Modal
+</button>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" >
+    <div class="modal-dialog ">
+      <div class="modal-content ">
+        <!-- <div class="modal-header login-header">
+          <h5 class="modal-title text-center" id="exampleModalLabel">Login</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div> -->
+        <div class="modal-body">
+
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-md-6 col-lg-4 loginContent">
+                        <div class="card p-4 card-bg text-center position-relative">
+                          <div><img src="./assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" style="width:40%; height: auto;"></div>                            <span class="backHome"><a href="index.html"><i class="fas fa-home fa-lg"></i></a></span>
+                            <h4 class="mb-3 text-start">Login</h4>
+                            <form #form="ngForm" (ngSubmit)="login(form)" action="index.html" class="needs-validation text-start" novalidate>
+                                <div class="row g-3">
+                                    <div class="col-12">
+                                        <label for="username" class="form-label">Username</label>
+                                        <div class="input-group has-validation">
+                                            <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                                            <input type="text"  name="mobile"  class="form-control" id="mobile" placeholder="Username" [(ngModel)]="loginForm.mobile" required="">
+                                            <div class="invalid-feedback"> Your username is required. </div>
+                                        </div>
+                                    </div>
+                                    <div class="col-12">
+                                        <label for="password" class="form-label">Password</label>
+                                        <div class="input-group has-validation">
+                                            <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                                            <input type="password"  name="password"  class="form-control" id="password" placeholder="Password" [(ngModel)]="loginForm.password"  required="">
+                                            <div class="invalid-feedback"> Your Password is required. </div>
+                                        </div>
+                                    </div>
+
+                                    <!-- Spinner -->
+                                    <div class="d-flex justify-content-center margin-top">
+                                      <div class="spinner-border text-info" role="status"  *ngIf="loader.isLoading$ | async">
+                                        <span class="visually-hidden">Loading...</span>
+                                      </div>
+                                    </div>
+                                    <!-- /Spinner -->
+
+                                    <div class="form-group">
+                                        <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                                    </div>
+                                    <div class="form-group mt-3">
+                                        <div class="col-12 text-md-right d-flex justify-content-end">
+                                            <a href="#" class="text-dark">Forgot Password</a>
+                                        </div>
+                                    </div>
+                                    <div *ngIf="submitted" >
+                                        <label class="msg">Enter Valid Username or Password</label>
+                                      </div>
+                                      {{errTxt}}
+                                </div>
+                            </form>
+                            
+                        </div>
+                        <p class="w-100 text-center text-white mt-2">— Or Don't have an account? —</p>
+                        <div class="social d-flex text-center justify-content-center">
+                            <a  href="https://pbmc.gov.in/portblair/newRegistration" target="_blank"  class="px-2 py-2 me-md-1 rounded"><span
+                                    class="ion-logo-facebook mer-2"></span> Register</a>
+                        </div>
+                        <div class="text-center justify-content-center">
+                            <button type="button" id="modalCloseButton" class="btn btn-secondary closeBtn" data-bs-dismiss="modal">Close</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+          
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <div class="col-12">
+    <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+        <h6><span class="ms-2">Online Services</span></h6>
+    </div>
+</div>
+
+
+
+
+ <div class="container">
+    <div class="row wow fadeInRight">
+      <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card-body border colorone shake-rotate-card" (click)="loginforServices() ? propertyTax(): openLoginModal('services/property-tax')">
+            <img width="70" height="70" class="side_menu_icons" src="assets/img/OnlineServices_images/pay_tax.svg">
+          </div>
+          <div class="cardnames wow fadeInLeft">
+            <h6>Property Tax</h6>
+          </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card-body border colortwo shake-rotate-card" (click)="loginforServices() ? waterAndConservancy(): openLoginModal('services/water-and-conservancy')">
+            <img  width="70" height="70" class="side_menu_icons" src="assets/images/Water_And_Consrvency.svg">
+          </div>
+          <div class="cardnames wow fadeInLeft">
+            <h6>Water And Conservancy</h6>
+          </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card-body border colorone shake-rotate-card" (click)="loginforServices() ? commercialWater(): openLoginModal('services/commercial-water')">
+             <img  width="70" height="70" class="side_menu_icons" src="assets/images/Commercial Water.svg">
+          </div>
+          <div class="cardnames wow fadeInLeft">
+            <h6>Commerical Water</h6>
+          </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-sm-6">
+          <div class="card-body border colortwo shake-rotate-card" (click)="loginforServices() ? shopRent(): openLoginModal('services/shop-rent')">
+            <img width="70" height="70" class="side_menu_icons" src="assets/images/Shop_Rent.svg">
+          </div>
+          <div class="cardnames wow fadeInLeft">
+            <h6>Shop Rent</h6>
+          </div>
+      </div>
+
+      <div class="col-lg-2 col-md-4 col-sm-6 ">
+            <a class="nav-link pb-2 ima" href="https://pbmc.gov.in/portblair/searchshop">
+          <div class="card-body border colorone shake-rotate-card">
+            <img width="70" height="70" class="side_menu_icons" src="assets/images\custodialServices.svg" >
+          </div>
+        </a>
+          <div class="cardnames wow fadeInLeft">
+            <h6>Search Market</h6>
+          </div>
+      </div>
+    </div>
+
+    <div class="row wow fadeInRight">
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="card-body border colortwo shake-rotate-card" (click)="loginforServices() ? revenceInformation(): openLoginModal('services/master-information')">
+                <img width="70" height="70" class="side_menu_icons" src="assets/images\Revenue_Information.svg">
+            </div>
+            <div class="cardnames wow fadeInLeft">
+                <h6>Revence Information</h6>
+            </div>
+        </div>
+
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <div class="card-body border colorone shake-rotate-card" (click)="loginforServices() ? assessment(): openLoginModal('services/assessment')">
+                <img width="70" height="70" class="side_menu_icons" src="assets/images\Property_Assessment.svg">
+            </div>
+            <div class="cardnames wow fadeInLeft">
+                <h6>Property Assement</h6>
+            </div>
+        </div>
+  
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <a class="nav-link pb-2 ima" href="https://pbmc.gov.in/applyonline">
+            <div class="card-body border colortwo shake-rotate-card">
+                <img width="70" height="70" src="assets/images/onlineservices_icons/Apply_Online.svg">
+            </div>
+            <div class="cardnames wow fadeInLeft">
+                <h6>Apply Online</h6>
+            </div>
+        </a>
+        </div>
+  
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <a class="nav-link pb-2 ima"  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList">
+            <div class="card-body border colorone shake-rotate-card">
+                <img width="70" height="70" src="assets/images/onlineservices_icons/Status_of_Services.svg">
+            </div>
+            <div class="cardnames wow fadeInLeft">
+                <h6>Online Water Connection List</h6>
+            </div>
+            </a>
+        </div>
+  
+        <div class="col-lg-2 col-md-4 col-sm-6">
+            <a class="nav-link pb-2 ima"  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList">
+            <div class="card-body border colortwo shake-rotate-card">
+                <img width="70" height="70" src="assets/images/Commercial Water.svg">
+            </div>
+            <div class="cardnames wow fadeInLeft">
+                <h6>Water Connections List</h6>
+            </div>
+            </a>
+        </div>
+      </div>
+  </div>

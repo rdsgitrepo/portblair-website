@@ -1,0 +1,10 @@
+.leftborder{
+    border-left: 4px solid yellow;
+    margin-left: 12px;
+    padding-left: 12px;
+    letter-spacing: 1.5px;
+    word-spacing: -2px;
+    margin-right: 100px;
+    font-family:Verdana, Geneva, Tahoma, sans-serif;
+    font-size: large;
+}

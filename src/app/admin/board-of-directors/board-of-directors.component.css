@@ -1,0 +1,23 @@
+#submitbtn{
+    text-align: center;
+    background-color:  #FD9C17 !important;
+    margin-top: 20px;
+    }
+    /* .card-body{
+    
+    } */
+    .card-header{
+        background-color:#2E4B83;  
+    }
+    .card-title{
+      color: white;
+    }
+    .tendermaincard{
+        width:90%;
+        margin-left: 5%;
+        margin-bottom: 2%;
+    }
+    .list{
+        width: 90%;
+        margin-left: 5%;
+    }

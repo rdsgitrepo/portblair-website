@@ -1,0 +1,267 @@
+
+<div class="layout-wrapper layout-content-navbar p-8" style="margin:50px !important">
+  <div class="row">
+    <!-- Menu -->
+
+    <!-- <div id="layout-menu" class="col-md-3" style="border-right: 4px solid #fff32a !important;">
+
+      <ul class="menu-inner py-1" style="margin-left: 13px;">   
+
+        <li class="nav-item menu-open " style="cursor:pointer;">
+          <ul class="nav nav-treeview side-menu">                    
+            <li class="nav-item nav-link" >              
+              <ul class="side-menu list-unstyled wow fadeInRight"  data-wow-delay=".5s">
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(1)">
+                  <span                    
+                    class="nav-link"
+                    id="propertyTax"                     
+                    name="listitem"
+                    (click)="loginforServices() ? navigateToServices(1): openLoginModal('/services/property-tax')"
+                    >                      
+                      <p class=" listitems" [ngClass]="divClicked == 1?'text':''">
+                      <img class="side_menu_icons" src="assets/img/OnlineServices_images/pay_tax.svg">
+                      {{languageData?.menu_list?.property_tax}}
+                      </p>
+                  </span>
+                </li>    
+              
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(2)">
+                  <a                    
+                    class="nav-link"
+                    id="waterAndConservancy"                         
+                    name="listitem"
+                    (click)="loginforServices() ? navigateToServices(2): openLoginModal('/services/water-and-conservancy')"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 2?'text':''">
+                  <img class="side_menu_icons" src="assets/images/Water_And_Consrvency.svg">
+                  {{languageData?.menu_list?.water_and_conservancy}}
+                  </p>
+                  </a>
+                </li> 
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(3)">
+                  <a                
+                    class="nav-link"
+                    id="commercialWater"
+                    (click)="loginforServices() ? navigateToServices(3): openLoginModal('/services/commercial-water')"                   
+                    name="listitem"
+                  >                      
+                    <p class=" listitems" [ngClass]="divClicked == 3?'text':''">                           
+                  <img class="side_menu_icons" src="assets/images/Commercial Water.svg">
+                  {{languageData?.menu_list?.commercial_water}}
+                  </p>
+                  </a>
+                </li> 
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(4)">
+                  <a                  
+                    class="nav-link"
+                    id="shoprent"
+                    (click)="loginforServices() ? navigateToServices(4): openLoginModal('/services/shop-rent')"                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 4?'text':''">
+                    <img class="side_menu_icons" src="assets/images/Shop_Rent.svg">
+                    {{languageData?.menu_list?.shop_rent}}
+                  </p>
+                  </a>
+                </li>   
+                
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(5)">
+                  <a
+                    class="nav-link"
+                    id="shoprent" 
+                    (click)="loginforServices() ? navigateToServices(5): openLoginModal('/services/master-information')"                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 5?'text':''">
+                    <img class="side_menu_icons" src="assets/images\Revenue_Information.svg">
+                    {{languageData?.menu_list?.revenue_information}}
+                  </p>
+                  </a>
+                </li> 
+                
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(6)">
+                  <a
+                    class="nav-link"
+                    id="shoprent"
+                    (click)="loginforServices() ? navigateToServices(6): openLoginModal('/services/assessment')"                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 6?'text':''">
+                    <img class="side_menu_icons" src="assets/images\Property_Assessment.svg">
+                    {{languageData?.menu_list?.property_assesssment}}
+                  </p>
+                  </a>
+                </li> 
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(7)">
+                  <a
+                  href="https://pbmc.gov.in/portblair/searchshop"
+                  target="_blank"
+
+                  class="nav-link"
+                    id="shoprent"
+                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 7?'text':''">
+                    <img class="side_menu_icons" src="assets/images/Shop_Rent.svg">
+                    Search Market
+                  </p>
+                  </a>
+                </li> 
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(8)">
+                  <a
+                  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList"
+                  target="_blank"
+                  class="nav-link"
+                    id="shoprent"
+                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 8?'text':''">
+                    <img class="side_menu_icons" src="assets/images/Commercial Water.svg">
+                    Water Connection List
+                  </p>
+                  </a>
+                </li>
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(9)">
+                  <a
+                  href="https://pbmc.gov.in/applyonline"
+                  target="_blank"
+                    class="nav-link"
+                    id="shoprent"
+                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 9?'text':''">
+                    <img class="side_menu_icons" src="assets/images\custodialServices.svg">
+                    Apply Online
+                  </p>
+                  </a>
+                </li> 
+                <li class="nav-item wow fadeInLeft" (click)="liClicked(10)">
+                  <a
+                  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList"
+                  target="_blank"
+
+                  class="nav-link"
+                    id="shoprent"
+                    
+                    name="listitem"
+                  >                      
+                  <p class=" listitems" [ngClass]="divClicked == 10?'text':''">
+                    <img class="side_menu_icons" src="assets/images\Revenue_Information.svg">
+                    Online Residential Water Connections                  </p>
+                  </a>
+                </li>
+
+              </ul>
+            </li>            
+          </ul>          
+        </li> 
+      </ul>
+    </div> -->
+    <!-- / Menu -->
+
+    <!-- Footer -->
+    <div class="col-md-12">
+      <div class="content" style="margin-top: 10px;min-height: 689px;">
+          <div class="container-fluid">
+            <router-outlet></router-outlet>
+          </div>
+      </div>
+    </div>
+    <!-- /Footer -->
+    
+
+  </div>
+</div>
+
+<!-- Login Modal -->
+<button [hidden]="true" id="loginButtonServices" type="button" class="btn btn-primary" data-bs-toggle="modal"
+    data-bs-target="#exampleModalServices">
+    Login Modal
+</button>
+
+<!-- Login Modal -->
+<div class="modal fade" id="exampleModalServices" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog ">
+      <div class="modal-content ">
+
+          <div class="modal-body">
+
+              <div class="container">
+                  <div class="row justify-content-center">
+                      <div class="col-md-6 col-lg-4 loginContent">
+                          <div class="card p-4 card-bg text-center position-relative">
+                              <div><img src="img/PBMC_Logo.png" alt="PBMC Logo" style="width: 4.5rem; height: auto;">
+                              </div>
+                              <span class="backHome"><a href="index.html"><i class="fas fa-home fa-lg"></i></a></span>
+                              <h4 class="mb-3 text-start">Login</h4>
+                              <form #form="ngForm" (ngSubmit)="login(form)" action="index.html"
+                                  class="needs-validation text-start" novalidate>
+                                  <div class="row g-3">
+                                      <div class="col-12">
+                                          <label for="username" class="form-label">Username</label>
+                                          <div class="input-group has-validation">
+                                              <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                                              <input type="text" name="mobile" class="form-control" id="mobile"
+                                                  placeholder="Username" [(ngModel)]="loginForm.mobile" required="">
+                                              <div class="invalid-feedback"> Your username is required. </div>
+                                          </div>
+                                      </div>
+                                      <div class="col-12">
+                                          <label for="password" class="form-label">Password</label>
+                                          <div class="input-group has-validation">
+                                              <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                                              <input type="password" name="password" class="form-control"
+                                                  id="password" placeholder="Password"
+                                                  [(ngModel)]="loginForm.password" required="">
+                                              <div class="invalid-feedback"> Your Password is required. </div>
+                                          </div>
+                                      </div>
+
+                                      <!-- Spinner -->
+                                      <div class="d-flex justify-content-center margin-top">
+                                          <div class="spinner-border text-info" role="status"
+                                              *ngIf="loader.isLoading$ | async">
+                                              <span class="visually-hidden">Loading...</span>
+                                          </div>
+                                      </div>
+                                      <!-- /Spinner -->
+
+                                      <div class="form-group">
+                                          <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                                      </div>
+                                      <div class="form-group mt-3">
+                                          <div class="col-12 text-md-right d-flex justify-content-end">
+                                              <a href="#" class="text-dark">Forgot Password</a>
+                                          </div>
+                                      </div>
+                                      <div *ngIf="submitted">
+                                          <label class="msg">Enter Valid Username or Password</label>
+                                      </div>
+                                      {{errTxt}}
+                                  </div>
+                              </form>
+
+                          </div>
+                          <p class="w-100 text-center text-white mt-2">— Or Don't have an account? —</p>
+                          <div class="social d-flex text-center justify-content-center">
+                              <a href="https://pbmc.gov.in/portblair/newRegistration" target="_blank"
+                                  class="px-2 py-2 me-md-1 rounded"><span class="ion-logo-facebook mer-2"></span>
+                                  Register</a>
+                          </div>
+                          <div class="text-center justify-content-center">
+                              <button type="button" id="modalCloseButtonServices" class="btn btn-secondary closeBtn"
+                                  data-bs-dismiss="modal">Close</button>
+                          </div>
+                      </div>
+                  </div>
+              </div>
+
+          </div>
+      </div>
+  </div>
+</div>
+
+  

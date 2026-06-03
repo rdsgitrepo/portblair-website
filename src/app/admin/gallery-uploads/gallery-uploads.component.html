@@ -1,0 +1,168 @@
+<div class="card card-primary">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"><span style="font-size:20px;font-weight:500">Gallery Uploads</span></p>
+    </div>
+
+    <div class="row mt-2">
+        <div class="col-md-7  wow fadeInRight">
+            <div class="card-body">
+                <form [formGroup]="galleryForm">
+                    <div class="row mt-2">
+                    <div class="col-md-4">
+                        <label for="name">File Type<span class="mandatory-star">*</span>:</label>
+                        <select name="fileType" class="form-control" formControlName="fileType">
+                            <option value="IMAGE">IMAGE</option>
+                            <option value="VIDEO">VIDEO</option>
+                        </select>
+                       
+                    </div>
+                    <div class="col-md-4">
+                        <label for="name">File Upload<span class="mandatory-star">*</span>:</label>
+                        <input type="file" name="attachment" id="attachment" class="form-control"
+                            formControlName="attachment" id="attachment" accept="image/jpeg, image/png, video/*" multiple
+                            (change)="onPhotoChange($event)"
+                            [ngClass]="{ 'is-invalid': photoSubmit && (f['attachment'].value == '') }" />
+                        <div *ngIf="photoSubmit && (f['attachment'].value == '')" class="invalid-feedback">
+                            <div *ngIf="photoSubmit && (f['attachment'].value == '')">photo is required</div>
+                        </div>
+                    </div>
+                </div>
+                
+                    <div class="col-md-8 image">
+                        <div class="row">
+                            <div class="col-md-3 text-center" *ngFor="let dataUri of uploadedFile;let i = index;">
+                                <img *ngIf="uploadedFile && f['fileType'].value=='IMAGE'" [src]="dataUri" width="100px" />
+                                <video *ngIf="uploadedFile && f['fileType'].value=='VIDEO'" [src]="dataUri" width="100px"></video>
+                                <br>
+                                <i class="fa fa-trash mt-3  deleteIcon" aria-hidden="true"
+                                    (click)="deletePhotoFromList(i)"></i>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="row">
+                    <div class="col-md-6 text-center ">
+                        <button class="btn btn-primary" id="submitbtn"  (click)="uploadPhoto(galleryForm.value)">Submit</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card mt-2 mb-2">
+
+            <div class="card-header wow fadeInUp" *ngIf="fileList.length >0">
+                <p class="card-title"><span style="font-size:20px;font-weight:500">Uploaded Files</span></p>
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-4 mb-2 mt-2 wow fadeInUp"
+                    style="color:rgb(0, 94, 255);text-align: center;cursor: pointer;"
+                    *ngFor="let imgSrc of fileList;let i = index;">
+                    <label>{{imgSrc?.fileName}} {{imgSrc.fileType}}</label> <br>
+                    <img *ngIf="imgSrc.fileType == 'IMAGE'" [src]="aapi.downloadFileByFileId(imgSrc.id)" class="transZoom" style="width: 150px;" />
+
+                    <video controls *ngIf="imgSrc.fileType == 'VIDEO'" [src]="aapi.downloadFileByFileId(imgSrc.id)" class="transZoom" style="width: 250px;"></video>
+                    <br>
+                    <i class="fa fa-trash mt-3 deleteIcon" aria-hidden="true" (click)="deleteFile(imgSrc.id,i)"></i>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+    <!-- -------* this code is for selected category *---------- -->
+
+    <!-- <div class="card card-primary">
+        <div class="card-header">
+          <h5 class="card-title wow fadeInUp">Gallery Uploads</h5>
+        </div>
+
+    <div class="row mt-2">
+        <div class="col-md-4  wow fadeInRight " style="margin-left: 5px; margin-top: 13px;">       
+            <label for="categoryId">Category <span class="mandatory-star">*</span>:</label>      
+            <select
+                name="categoryId"
+                class="form-control"
+                id="categoryId"   
+                [ngClass]="{'is-invalid':photoSubmit && selectedCategory == ''}"                 
+                [(ngModel)]="selectedCategory"
+                required=""
+                (change)="getUploadsByCategory()" >
+                    <option value="" hidden>Choose</option>
+                    <option *ngFor="let cat of categoryList" value="{{cat.id}}">{{cat.title}}</option>
+            </select>  
+            
+            <div *ngIf="photoSubmit && (selectedCategory == '')" class="invalid-feedback">
+                <div>Category is required</div>
+           </div>
+            
+        </div>
+   
+    <div class="col-md-7  wow fadeInRight">       
+        <div class="card-body">
+        <form [formGroup]="galleryForm">           
+           
+
+
+                <div class="col-md-4">
+                    <label for="name">File Upload<span class="mandatory-star">*</span>:</label>
+                    <input type="file" name="attachment" id="attachment" class="form-control"
+                        formControlName="attachment"
+                        id="attachment"
+                        accept="image/jpeg, image/png" multiple
+                        (change)="onPhotoChange($event)"
+                        [ngClass]="{ 'is-invalid': photoSubmit && (f['attachment'].value == '') }" />
+                        <div *ngIf="photoSubmit && (f['attachment'].value == '')" class="invalid-feedback">
+                            <div *ngIf="photoSubmit && (f['attachment'].value == '')">photo is required</div>
+                       </div> 
+
+                </div>
+             
+
+
+                <div class="col-md-8 image">
+                    <div class="row">
+                       <div class="col-md-3 text-center" *ngFor="let img of uploadedFile;let i = index;">
+                        <img *ngIf="uploadedFile" [src]="img" width="100px" />
+                        <br>
+                        <i class="fa fa-trash mt-3  deleteIcon"aria-hidden="true" (click)="deletePhotoFromList(i)"></i>
+                       </div>
+                    </div>
+                </div>
+
+           
+
+        </form>
+        <div class="row">
+            <div class="col-md-6 text-center ">
+                <button class="btn btn-primary" (click)="uploadPhoto(galleryForm.value)">Submit</button>
+                
+            </div>
+        </div>        
+    </div>
+</div>  
+
+<div class="card mt-2 mb-2">
+
+    <div class="card-header wow fadeInUp" *ngIf="fileList.length >0">
+        <h5 class="card-title">Uploaded Files</h5>
+    </div>
+
+    <div class="row">
+
+        <div class="col-md-4 mb-2 mt-2 wow fadeInUp" style="color:rgb(0, 94, 255);text-align: center;cursor: pointer;" *ngFor="let imgSrc of fileList;let i = index;">
+            <label>{{imgSrc?.fileName}} </label> <br>
+            <img [src]="aapi.downloadFileByFileId(imgSrc.id)" class="transZoom" style="width: 150px;"/>
+            <br>
+            <i class="fa fa-trash mt-3 deleteIcon" aria-hidden="true" (click)="deleteFile(imgSrc.id,i)"></i>
+        </div>
+
+    </div>
+</div>
+    </div> -->

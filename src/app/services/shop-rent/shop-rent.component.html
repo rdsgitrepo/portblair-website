@@ -1,0 +1,315 @@
+<div class="card card-primary h-100 newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"> <span style="font-size:20px;font-weight:500"> {{languageData?.menu_list?.shop_rent}}</span></p>
+    </div>
+
+    <div class="card-body">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="current-tab" data-bs-toggle="tab" data-bs-target="#current" type="button" role="tab" aria-controls="current" aria-selected="true" (click)="backToCurrentSelection()">{{languageData?.menu_list?.current_bill}}</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab" aria-controls="history" aria-selected="false" (click)="backToHistorySelection()">{{languageData?.menu_list?.history}}</button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-5">
+            <div class="tab-pane active" id="current" role="tabpanel" aria-labelledby="current-tab">
+                <form>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label class="label" for="shopId">{{languageData?.menu_list?.shop_id}}<span class="mandatory-star">*</span>:</label>
+                                <input
+                                type="text"
+                                placeholder="Enter Shop Id"
+                                id="shopId"
+                                name="shopId"
+                                class="input"
+                                required
+                                [(ngModel)]="shopId"
+                                />
+                                <!-- Validation Message -->
+                                <div *ngIf="showShopIdError" class="text-danger mt-2">
+                                    Please enter a valid Shop ID
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 getbtn">
+                                <button class="btn get-button" (click)="getShopData()">{{languageData?.menu_list?.get}} </button>
+                            </div>
+                        </div>                       
+                    </div>
+
+                    <!-- No Data Message for Current Tab -->
+                    <div *ngIf="noShopData" class="alert alert-warning mt-3">
+                        No shop rent data found for the entered Shop ID. Please enter a valid Shop ID.
+                    </div>
+
+                    <div class="list-group listdiv" style="margin-left: auto;margin-right: auto;margin-top: 5%;" *ngIf="showPaymentForm && !showReceipt && shoprentData" >
+                        <li class="list-group-item " style="background-color: #eceef1;">
+                          {{languageData?.menu_list?.shop_id}} :
+                            <span class="badge rounded-pill bg-primary float-end"> {{shoprentData?.shopId}} </span>
+                        </li>
+                        <li class="list-group-item" style="background-color: #eceef1;">
+                          {{languageData?.menu_list?.shop_name}} :
+                            <span class="badge rounded-pill bg-primary float-end">{{shoprentData?.shopName}}</span>
+                        </li>
+                        <li class="list-group-item" >
+                          {{languageData?.menu_list?.mobile}}
+                            <span class="float-end">
+                              <input 
+                                type="text" 
+                                placeholder="Enter Mobile"      
+                                id="mobile"
+                                name="mobile"
+                                class=""
+                                required=""
+                                [(ngModel)]="shoprentData.mobileNumber"                
+                                />
+                            </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.shop_owner_name}} :
+                        <span class="float-end">{{shoprentData?.shopOwnerName}} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.shop_address}} :
+                          <span class="float-end">{{shoprentData?.shopAddress}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.market_id}} :
+                          <span class="float-end">{{shoprentData?.marketId}}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.market_name}} :
+                          <span class="float-end">{{shoprentData?.marketName}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.financial_year}} :
+                          <span class="float-end">{{shoprentData?.financialYear}}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.month}}
+                          <span class="float-end">{{shoprentData?.month}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.citizen_id}}
+                          <span class="float-end">{{shoprentData?.citizenId}}  </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.citizen_name}}
+                          <span class="float-end"> {{shoprentData?.citizenName}} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.citizen_tax}}
+                          <span class="float-end">{{shoprentData?.currentTax}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.citizen_id}}
+                          <span class="float-end">{{shoprentData?.citizenId}}  </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.discount}}
+                          <span class="float-end"> {{shoprentData?.discount }} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.discount_rate_in_percent}}
+                          <span class="float-end"> {{shoprentData?.discountRateInPercent}} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.gst}}
+                          <span class="float-end">{{shoprentData?.gst}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.gst_number}}
+                          <span class="float-end">{{shoprentData?.gstNumber}}  </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.interest_rate_in_percent}}
+                          <span class="float-end"> {{shoprentData?.gstRateInPercent }}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.interest}}
+                          <span class="float-end">{{shoprentData?.interest}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.interest_rate_in_percent}}
+                          <span class="float-end">{{shoprentData?.interestRateInPercent}}  </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.net_demand}}
+                          <span class="float-end"> {{shoprentData?.netDemand }} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.advance_paid}}
+                          <span class="float-end"> {{shoprentData?.advancePaid}} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.previously_paid}}
+                          <span class="float-end">{{shoprentData?.previouslyPaid}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.total_payable}}
+                          <span class="float-end">{{shoprentData?.totalPayable}}  </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.arrear}}
+                          <span class="float-end"> {{shoprentData?.arrear }}</span>
+                        </li>
+
+                        <div class="btndiv">
+                            <button type="submit" (click)="processPayment(shoprentData)" target="_blank" class="btn-updated-pbmc btn" >{{languageData?.menu_list?.make_payment}}</button>
+                        </div>
+                    </div>
+
+                    <!-- ✅ Receipt Table (shown after payment success) -->
+                    <div *ngIf="showReceipt" class="mt-5">
+                      <div style="font-family: Arial, sans-serif; margin: 40px; background-color: #f8f9fa;">
+                        <div style="background: #fff; border: 1px solid #ddd; padding: 30px; max-width: 700px; margin: auto; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                          <h2 style="text-align: center; color: #2c3e50; margin-top: 0;">Port Blair Smart City</h2>
+                          <h3 style="text-align: center; color: #2c3e50; margin-bottom: 10px;">Shop Rent Receipt</h3>
+                          <hr style="border: none; border-top: 1px solid #ccc;">
+
+                          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">ULB ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.ulbId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Bill Number</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.billNumber}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Receipt ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.receiptId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Shop ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.shopId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Receipt Date</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.receiptDate}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Amount Paid</th><td style="border: 1px solid #ccc; padding: 10px;">₹ {{(receiptData?.amountPaid / 100).toFixed(2)}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Payment Mode</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.paymentMode}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Mobile No.</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.mobileNumber}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Owner Name</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.ownerName}}</td></tr>
+                          </table>
+
+                          <div style="margin-top: 30px; text-align: center; font-size: 0.9em; color: #555;">
+                            <p style="margin: 5px 0; color: green; font-weight: bold;">Payment Successful ✅</p>
+                            <p style="margin: 5px 0;">This is a computer-generated receipt and does not require a signature.</p>
+                            <p style="margin: 5px 0;">For more details, visit 
+                              <a href="https://portblairsmartcity.com/" target="_blank" style="color: #007bff; text-decoration: none;">www.portblairsmartcity.com</a>
+                            </p>
+
+                            <!-- ✅ Print Button -->
+                            <button (click)="print(receiptData)" class="btn btn-primary mt-3">
+                              <i class="fa fa-print"></i> Print Receipt
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </form> 
+            </div>
+
+            <div class="tab-pane" id="history" role="tabpanel" aria-labelledby="history-tab">
+                <form>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label class="label" for="shopId">{{languageData?.menu_list?.shop_id}}<span class="mandatory-star">*</span>:</label>
+                                <input
+                                type="text"
+                                placeholder="Enter Shop Id"
+                                id="shopId"
+                                name="shopId"
+                                class="input"
+                                required
+                                [(ngModel)]="shopId"
+                                />
+                                <!-- Validation Message -->
+                                <div *ngIf="showHistoryError" class="text-danger mt-2">
+                                    Please enter a valid Shop ID
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 getbtn">
+                                <button class="btn get-button" (click)="getShopHistory()">{{languageData?.menu_list?.get_history}}</button>
+                            </div>
+                        </div>                       
+                    </div>
+                </form>
+
+                <!-- No Payment History Message -->
+                <div *ngIf="noPaymentHistory" class="alert alert-info mt-3">
+                    No payment history found for the entered Shop ID.
+                </div>
+
+                <div class="table-container" *ngIf="shoprentHistory && shoprentHistory.length > 0"> 
+                  <div class="row" >
+                    <div class="col-md-5 history" *ngFor="let ele of shoprentHistory" >             
+                  <div class="card"   >
+                    <table class="historytable">
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.payment_date}}</th>
+                        <td class="tabledata">{{ele?.paymentDate}} </td>
+                      </tr>                   
+                      
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.bill_number}}</th>
+                        <td class="tabledata">{{ele?.billNumber}}</td>
+                      </tr>
+          
+                      <tr class="tablerow">
+                        <th class="tableheader">Reciept Id</th>
+                        <td class="tabledata">{{ele?.receiptId}} </td>
+                      </tr>
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.shop_id}}  </th>
+                        <td class="tabledata">{{ele?.shopAddress}}</td>
+                      </tr>
+          
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.shop_name}}</th>
+                        <td class="tabledata">{{ele?.shopName}}</td>
+                      </tr>
+          
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.shop_address}}</th>
+                        <td class="tabledata">{{ele?.billAmount}} </td>
+                      </tr>
+
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.uLB_id}}  </th>
+                        <td class="tabledata"> {{ele?.ulbId}} </td>
+                      </tr>
+
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.citizen_id}}</th>
+                        <td class="tabledata"> {{ele?.citizenId}} </td>
+                      </tr>
+
+                      <tr class="tablerow">
+                        <th class="tableheader"> {{languageData?.menu_list?.citizen_name}}</th>
+                        <td class="tabledata"> {{ele?.citizenName}}  </td>
+                      </tr>
+
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.financial_year}}</th>
+                        <td class="tabledata">{{ele?.financialYear}}</td>
+                      </tr>            
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.bill_amount}}</th>
+                        <td class="tabledata">{{ele?.billAmount}} </td>
+                      </tr>
+                      <tr class="tablerow">
+                        <th class="tableheader">Paid Amount</th>
+                        <td class="tabledata">{{ele?.paidAmount}} </td>
+                      </tr>
+                    </table>
+                  </div>
+                  </div>
+                </div>
+            </div>
+                
+            </div> 
+        </div>        
+    </div>
+</div>
+
+<!-- Spinner -->
+<div class="d-flex justify-content-center margin-top">
+  <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;margin-top: 50px;" *ngIf="loader.isLoading$ | async">
+    <span class="visually-hidden"> {{languageData?.menu_list?.loading}}...</span>
+  </div>
+</div>
+<!-- /Spinner -->

@@ -1,0 +1,300 @@
+<!-- <footer class="footer-area">
+    <div class="main-footer-area">
+        <div class="container">
+            <div class="row align-items-baseline justify-content-between">
+                <div class="col-12 col-sm-6 col-lg-3">
+                    <div class="single-footer-widget">
+                        <a href="#" class="footer-logo"><img src="assets/img/PBMC_Logo.png" alt="" /></a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8 d-flex justify-content-end">
+                    <div class="copywrite-text">
+                        <p> Copyright &copy;
+                            <script>
+                                document.write(new Date().getFullYear());
+                            </script>
+                            All rights reserved.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+  </footer> -->
+
+<!-- Footer rgba(0, 0, 0, 0.2)-->
+
+<!-- duplicate -->
+<footer class="text-center text-lg-start text-muted footerbackground">
+
+  <section class="">
+    <!-- <div class="row">
+              <a class="navbar-brand" href="index.html">
+                <img src="assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" style="width: 12%;"/>
+              </a>
+              
+         </div> -->
+    <div class="container-fluid text-center text-md-start mt-5">
+      <div class="row">
+        <div class="col-md-2 col-lg-2 col-xl-2 mt-5">
+          <a class="navbar-brand" href="index.html">
+            <img src="assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" class="logo" />
+          </a>
+        </div>
+        <div class="col-md-3 col-lg-3 col-xl-3 mx-auto mb-md-0 mb-4 footeranchors mt-5">
+          <a target="_blank" style="cursor: pointer;">
+            <p class="text-uppercase fw-bold mb-4 footerHeadings"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.contact}}</span></p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="contactForm()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.contact_form}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="socialmedia()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.social_media_links}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="feedback()">
+            <p class=" mb-4 footeranchors">{{languageData?.menu_list?.feedback}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="disclaimer()">
+            <p class="footeranchors">{{languageData?.menu_list?.disclaimer}}</p>
+          </a>
+
+          <div class="d-flex align-items-center footeranchors">
+            <i class="fas fa-home me-3"></i>
+            <p class="m-0 footeranchors">Port Blair Smart City Projects Ltd.</p>
+          </div>
+          <div class="d-flex align-items-center footeranchors">
+            <i class="fas fa-map-marker me-3"></i>
+            <p class="m-0 footeranchors">Port Blair Smart City office, Goalghar Junction, Link Road, Port Blair.</p>
+          </div>
+          <div class="d-flex align-items-center footeranchors">
+            <i class="fas fa-island-tropical me-3"></i>
+            <p class="m-0 footeranchors">Andaman & Nicobar Islands- 744102.</p>
+          </div>
+
+
+        </div>
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4 footeranchors mt-5">
+          <p class="text-uppercase fw-bold mb-4 footerHeadings"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.pbspl}}</span></p>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="aboutUs()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.about_us}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="msgfromceo()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.message_from_ceo}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="boDirectorsPage()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.board_of_directors}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="shareholdersPattern()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.shareholders_pattern}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="keyPersonnel()">
+            <p class=" mb-2 footeranchors">{{languageData?.menu_list?.key_personnel}}</p>
+          </a>
+        </div>
+
+        <div class="col-md-1 col-lg-1 col-xl-1 mx-auto mb-4 footeranchors mt-5">
+          <p class="text-uppercase fw-bold mb-4 footerHeadings"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.explore}}</span></p>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="cityMap()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.city_map}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="masterPlan()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.master_plan}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="newsUpdates()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.news_updates}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="census()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.census}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="galleryPage()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.gallery}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="tourismPage()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.tourism}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="cityProfile()">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.city_profile}}</p>
+          </a>
+          <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="faq()">
+            <p class=" mb-2 footeranchors">{{languageData?.menu_list?.faq}}</p>
+          </a>
+        </div>
+
+        <div class="col-md-2 col-lg-2 col-xl-2 mx-auto mb-4 footeranchors mt-5">
+          <p class="text-uppercase fw-bold mb-4 footerHeadings"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.important_links}}</span></p>
+          <a href="https://www.andamantourism.gov.in/" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.andaman_tourism}}</p>
+          </a>
+          <a href="https://andaman.nic.in//" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.andaman_NIC}}</p>
+          </a>
+          <a href="https://www.india.gov.in//" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.government_of_india}}</p>
+          </a>
+          <a href="https://edistrict.andaman.gov.in/Home/Index" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.e_district_portal}}</p>
+          </a>
+          <a href="https://www.andaman.gov.in/applyservices" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.list_of_e_services}}</p>
+          </a>
+          <a href="https://dss.andaman.gov.in/ShipETicketingWeb/Login.jsp" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.stars_e_ticketing}}</p>
+          </a>
+          <a href="https://ants.andaman.gov.in/" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.ants_bus_ticket_booking}}</p>
+          </a>
+          <a href="http://andssw1.and.nic.in/apwdosp/" target="_blank" class="implinks">
+            <p class=" mb-1 footeranchors">{{languageData?.menu_list?.water_tap_connection}}</p>
+          </a>
+          <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml?statecd=Mzc2MzM2MzAzNjY0MzIzODM3NjIzNjY0MzY2MjM3NDE0ZQ=="
+            target="_blank" class="implinks">
+            <p class="mb-1 footeranchors">{{languageData?.menu_list?.road_tax_payment}}</p>
+          </a>
+          <a href="https://ndhm.gov.in/" target="_blank" class="implinks">
+            <p class="mb-1 footeranchors">{{languageData?.menu_list?.ndhm}}</p>
+          </a>
+          <a href="https://onlineregistrationani.gov.in/" target="_blank" class="implinks footeranchors">
+            <p class="mb-1 footeranchors">{{languageData?.menu_list?.ngdrs}}</p>
+          </a>
+          <a href="https://pbmc-obpas.com/ " target="_blank" class="implinks">
+            <p class="mb-1 footeranchors">Building Plan Approval(OBPAS)</p>
+          </a>
+          <a href="https://urjapay.andaman.gov.in/  " target="_blank" class="implinks">
+            <p class="mb-1 footeranchors">URJA PAY</p>
+          </a>
+
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Copyright -->
+  <div class="row p-4" style="background-color: rgba(0, 0, 0, 0.05);">
+    <div class="col-md-4 footeranchors">
+      <p class="footeranchors">VISITORS : {{visitorsCount}}</p>
+    </div>
+    <div class="col-md-4 text-center footeranchors">
+      <p class="footeranchors"> Copyright &copy;
+        <script>
+          document.write(new Date().getFullYear());
+        </script>
+        All rights reserved.
+      </p>
+    </div>
+    <div class="col-md-1 footeranchors">
+      <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="siteMap()">
+        <span class="footeranchors">{{languageData?.menu_list?.site_map}}</span>
+      </a>
+    </div>
+    <div class="col-md-1 footeranchors">
+      <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="disclaimer()">
+        <span class="footeranchors">Disclaimer</span>
+      </a>
+    </div>
+    <div class="col-md-2 footeranchors">
+      <a target="_blank" style="cursor: pointer;text-decoration: underline;" (click)="privacyPolicy()">
+        <span class="footeranchors">Privacy policy</span>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<!-- Footer -->
+
+
+<!-- Button trigger modal -->
+<button [hidden]="isLoginButtonHidden" id="loginButton" type="button" class="btn btn-primary" data-bs-toggle="modal"
+  data-bs-target="#exampleModal">
+  Login Modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content ">
+      <!-- <div class="modal-header login-header">
+        <h5 class="modal-title text-center" id="exampleModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div> -->
+      <div class="modal-body">
+
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4 loginContent">
+              <div class="card p-4 card-bg text-center position-relative">
+                <div><img src="./assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo"
+                    style="width:40%; height: auto;"></div> <span class="backHome"><a href="index.html"><i
+                      class="fas fa-home fa-lg"></i></a></span>
+                <h4 class="mb-3 text-start">Login</h4>
+                <form #form="ngForm" (ngSubmit)="login(form)" action="index.html" class="needs-validation text-start"
+                  novalidate>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="username" class="form-label">Username</label>
+                      <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                        <input type="text" name="mobile" class="form-control" id="mobile" placeholder="Username"
+                          [(ngModel)]="loginForm.mobile" required="">
+                        <div class="invalid-feedback"> Your username is required. </div>
+                      </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="password" class="form-label">Password</label>
+                      <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                        <input type="password" name="password" class="form-control" id="password" placeholder="Password"
+                          [(ngModel)]="loginForm.password" required="">
+                        <div class="invalid-feedback"> Your Password is required. </div>
+                      </div>
+                    </div>
+
+                    <!-- Spinner -->
+                    <div class="d-flex justify-content-center margin-top">
+                      <div class="spinner-border text-info" role="status" *ngIf="loader.isLoading$ | async">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                    </div>
+                    <!-- /Spinner -->
+
+                    <div class="form-group">
+                      <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                    </div>
+                    <div class="form-group mt-3">
+                      <div class="col-12 text-md-right d-flex justify-content-end">
+                        <a href="#" class="text-dark">Forgot Password</a>
+                      </div>
+                    </div>
+                    <div *ngIf="submitted">
+                      <label class="msg">Enter Valid Username or Password</label>
+                    </div>
+                    {{errTxt}}
+                  </div>
+                </form>
+
+              </div>
+              <p class="w-100 text-center text-white mt-2">— Or Don't have an account? —</p>
+              <div class="social d-flex text-center justify-content-center">
+                <a href="https://pbmc.gov.in/portblair/newRegistration" target="_blank"
+                  class="px-2 py-2 me-md-1 rounded"><span class="ion-logo-facebook mer-2"></span> Register</a>
+              </div>
+              <div class="text-center justify-content-center">
+                <button type="button" id="modalCloseButton" class="btn btn-secondary closeBtn"
+                  data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div>
+      <div class="col-md-2"  style="width: 20px;color: white !important;" >      
+        <label>{{visitorsCount}}</label>
+      </div>
+    -->
+    </div>
+  </div>
+</div>

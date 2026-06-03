@@ -1,0 +1,99 @@
+<div class="card card-primary h-100">
+    <div class="row bg-white p-3">
+        <div class="col-12">
+            <div class="section-heading wow fadeInUp  rbnWidth" data-wow-delay="0s">
+                <p class="ribbon"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.feedback}}</span></p>
+            </div>
+        </div>
+    <div class="card-body p-10">
+        <div class="row">
+            <div class="col-md-2 col-sm-12"></div>
+            <div class="col-md-8 col-sm-12">
+                <div class="card">
+                    <div class="card-header cardheader">
+                        <h5 class="card-title cardtitle wow fadeInUp">Give Your FeedBack</h5>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <div>
+                            <form [formGroup]="formGroup">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-12 col-lg-6 wow fadeInUp mb-3">
+                                            <input type="text" name="message-name" class="form-control"
+                                                placeholder="Your Name" 
+                                                formControlName="name"
+                                                [ngClass]="{ 'is-invalid': submitted && f['name'].errors }">
+                                                <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                                                    <div *ngIf="f['name']['errors']['required']">Name is required</div>
+                                                </div>
+                                        </div>
+                                        <div class="col-12 col-lg-6 wow fadeInUp mb-3">
+                                            <input type="email" name="message-email" class="form-control"
+                                                placeholder="Your Email" 
+                                                formControlName="email"
+                                                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
+                                                <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                                                    <div *ngIf="f['email']['errors']['required']">Email is required</div>
+                                                </div>
+                                        </div>
+                                        <div class="col-12 wow fadeInUp mb-30">
+                                            <textarea name="message" class="form-control"
+                                                placeholder="Your Message..." 
+                                                formControlName="message"
+                                                [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"  maxlength="5000" (keyup)="discriptionlength()"  (focusout)="lengthReset()"></textarea>
+                                                <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                                                <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+                                                    <div *ngIf="f['message']['errors']['required']">Message is
+                                                        required</div>
+                                                </div>
+                                        </div>
+
+
+                                        <re-captcha
+                                            (resolved)="resolvedCaptcha($event)"
+                                            [siteKey]="token"
+                                        ></re-captcha>
+                                        
+                                        <div class="col-12 text-center wow fadeInUp">
+                                            <div style="text-align: center;">
+                                                <button [disabled]="!captchaResolved" type="submit" class="btn  btn-lg" id="submitbtn"
+                                                    (click)="submit(formGroup.value)">{{buttonName}}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                    <!-- /.card-body -->
+                    
+                </div>
+                <!-- <div class="card card-primary col-md-12 col-sm-12 " style="margin-top: 40px;">
+                    <div class="card-header">
+                    <h5 class="card-title">Feedback List</h5>
+                    </div>
+                    <div class="card-body">
+                    <ag-grid-angular
+                        style="height: 300px"
+                        class="ag-theme-alpine"
+                        [rowData]="rowData"
+                        [columnDefs]="columnDefs"
+                        rowSelection="multiple"
+                        [animateRows]="true"
+                        [pagination]="true"
+                        [frameworkComponents]="frameworkComponents"
+                        (gridReady)="onGridReady($event)"
+                    >
+                    </ag-grid-angular>
+                    </div>
+                </div> -->
+            </div>
+            
+            <!-- /.card -->
+            
+        
+        </div>
+</div>
+    </div>

@@ -1,0 +1,268 @@
+#card {
+  width: 90%;
+  height: 100%;
+  /* margin-left: 0px; */
+  text-align: center;
+}
+
+#card-header {
+  /* text-align: center; */
+  background-color: #6DC8BF;
+  color: white !important;
+}
+
+.pad {
+  padding: 20px;
+}
+
+/* -----shareholders-pattern----- */
+
+.edit {
+  font-size: large;
+}
+
+.share {
+  padding: 2%;
+  padding-bottom: 1%;
+}
+
+/*----- key-personnel------*/
+
+#card {
+  width: 100%;
+  height: 100%;
+  /* margin-left: 5%; */
+}
+
+.card-header {
+  background-color: #6dc8bf;
+}
+
+/* BOARD OF DIRECTORS */
+
+.card {
+  /* margin-top:12%; */
+  margin-left: 45px;
+  margin-bottom: 25px
+    /* width:100%; */
+}
+
+.maincard {
+  height: 325px;
+}
+
+.crd {
+  border-radius: 50%;
+}
+
+.ceo {
+  color: #1198c1;
+  /* padding-top: 30px; */
+  padding-left: 50px;
+  /* margin-top:30px; */
+}
+
+.leftborder {
+  /* border-left: 4px solid yellow; */
+  margin-left: 12px;
+  color: black;
+  padding-left: 12px;
+  letter-spacing: 3px;
+  margin-right: 100px;
+  /* font-size: 30px; */
+  margin-top: 20px;
+}
+
+.title {
+  font-size: 25px;
+  color: #2e4b83;
+  padding-left: 50px;
+
+}
+
+.name {
+  padding-bottom: 10px;
+  padding-top: 3px;
+  font-size: 18px;
+  text-align: center;
+}
+
+.designation1 {
+  padding-top: 10px;
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.designation2 {
+  font-size: 18px;
+  font-weight: 500;
+}
+
+.namesStyle {
+  /* padding: 5px; */
+  /* padding-left: 55px; */
+  text-align: center;
+  font-weight: 600;
+}
+
+.div {
+  background-color: #fd9c17;
+  margin-left: 20px !important;
+  margin-right: 20px !important;
+  margin-top: 20px;
+  padding: 5px;
+  border-radius: 5px;
+  font-weight: 500;
+}
+
+.chairman {
+  /* margin-right: -41px; */
+  padding-left: 5px;
+  text-align: center;
+  font-weight: 550;
+}
+
+.hexagon {
+  /* clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%); */
+  /* background: url("/assets/img/directors/marinaparkportblair.jpg") no-repeat; */
+  background-size: cover;
+  margin: 10px auto;
+  /* height: 200px; */
+  width: 200px;
+}
+
+.carddesign {
+  height: 400px;
+  width: 400px;
+  margin-left: 30px;
+
+}
+
+#cardcor {
+  width: 100%;
+  height: 100%;
+  margin-left: 0.2%;
+}
+
+.sideheading {
+  background: #e6eaea;
+  padding: 8px;
+}
+
+.ribbon-wrapper {
+  position: relative;
+  display: inline-block;
+}
+
+.ribbon-heading {
+  position: relative;
+  padding: 10px 20px;
+  background-color: #abcfff;
+  /* Set your desired background color */
+  color: #ffffff;
+  /* Set your desired text color */
+  color: black;
+  margin: 0;
+  font-size: 20px;
+  /* Set your desired font size */
+  z-index: 1;
+}
+
+.ribbon-heading::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -30px;
+  border-width: 0 30px 30px 0;
+  border-style: solid;
+  border-color: transparent #abcfff transparent transparent;
+  z-index: -1;
+}
+
+/* Media queries for responsiveness */
+@media (max-width: 768px) {
+  .ribbon-heading {
+    font-size: 18px;
+    /* Adjust the font size for smaller screens */
+  }
+}
+
+.keypertitle {
+  font-weight: 600 !important;
+  margin-bottom: 0px !important;
+  color: black !important;
+}
+
+.imageDiv img {
+  /* display: flex;
+  justify-content: center;
+  align-items: center; */
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------------------------------- */
+.ribbon {
+  position: relative;
+  margin: 0 auto 20px;
+  padding: 10px 40px;
+  text-align: center;
+  background-color: #fff32a;
+}
+
+.ribbon::before,
+.ribbon::after {
+  content: '';
+  width: 80px;
+  height: 100%;
+  background-color: #abcfff;
+
+  /* position ribbon ends behind and slightly lower */
+  position: absolute;
+  z-index: -1;
+  top: 20px;
+
+  /* clip ribbon end shape */
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 25% 50%);
+
+  /* draw and position the folded ribbon bit */
+  background-image: linear-gradient(45deg, transparent 50%, #fd9c17 50%);
+  background-size: 20px 20px;
+  background-repeat: no-repeat;
+  background-position: bottom right;
+}
+
+.ribbon::before {
+  left: -60px;
+}
+
+.ribbon::after {
+  right: -60px;
+  transform: scaleX(-1);
+  /* flip horizontally */
+}
+
+/* everything below is for demo appearances and not important to the concept */
+
+.ribbon {
+  box-sizing: border-box;
+  display: grid;
+  align-items: center;
+  /* margin: 0; */
+  margin-left: 50px;
+  margin-right: 50px;
+  margin-bottom: 50px;
+  color: black;
+  background-color: #abcfff;
+}
+
+@media (max-width: 400px) {
+  .ribbon {
+    font-size: 1.5rem;
+  }
+}
+
+.txt-justify{
+  text-align: justify !important;
+}

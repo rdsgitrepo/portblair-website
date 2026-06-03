@@ -1,0 +1,32 @@
+<div class="card">
+    <br>
+    <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+        <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.message_from_ceo}}</span></p>
+    </div>
+    <div class="card-body">
+        <div class="card cardshadow ">
+            <div class="card-body wow fadeInDown">
+                <div class="row">
+                    <div class="col-12 col-md-3">
+                        <div style="text-align: center;">
+                            <img [src]="aapi.downloadFileByFileIdAndType(ceo[0]?.id, 'BOARD_OF_DIRECTORS')" alt="">
+                        </div>
+                        <div class="namediv" style="text-align: center;" *ngIf="ceo[0]?.name">
+                            <div style="font-size: 12px;font-weight: 500;text-align: center;">
+                                {{ceo[0]?.name}} <br>
+                                IAS
+                            </div>
+
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-9" style="padding-top: 3%;">
+                        <p class="wow fadeInDown txt-justify" data-wow-delay="1s">
+                            <strong>Message from CEO</strong> : {{lastMessage?.message}}
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

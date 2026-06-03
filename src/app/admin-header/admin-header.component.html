@@ -1,0 +1,260 @@
+
+<header class="header-area">
+
+    <div class="container-fluid">
+      <div class="row">
+        <div class="col-sm-6 col-md-3"> 
+          <a class="navbar-brand" href="index.html">
+            <img src="assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" style="width:60%"/>
+          </a>
+        </div>
+        <div class="col-sm-6 col-md-9 welcome-text text-center" style="text-align: center;
+        background-image: url('assets/images/hed title2.png');
+        background-repeat: no-repeat;
+        background-size: contain;
+        background-position: left;
+        backdrop-filter: opacity(0.5);">
+       
+            <div class="row text-md-right d-flex justify-content-end" style="
+            bottom: 0px;
+            width: 100%;
+            /* height: 50px; */
+            /* z-index: 9999; */
+            background-color: #6cc2b852;">
+            
+        <div class="col-md-2 mt-5">
+          <!-- <div id="google_translate_element"></div> -->
+        </div>
+
+              
+      <!-- <div class="col-md-3 welcome-text text-center mt-5">
+        <h4>Port Blair Smart City</h4>
+      </div> -->
+        <div class="col-md-5 col-sm-12 a"> 
+            <div class="d-flex flex-row justify-content-end mt-3">
+    
+              <label class="welcome">Welcome</label>
+              <label style="color:whitesmoke" >{{userName}}</label>
+
+            </div>                 
+        </div>    
+            </div>
+        </div>
+      </div>
+    </div>
+  
+      <nav class="navbar header-nav-bg navbar-expand-lg navbar-light  main-header-area" style="background-color:white !important;border: 4px solid  #FD9C17;">
+        <div class="container-fluid">
+
+          <!-- <div>
+  
+            <li class="nav-item left">
+              <a class="nav-link active nav-item-color" style="cursor: pointer !important;" >
+                <img src="./assets/images/mike.png" alt="PBMC Logo" style="width: 20px;" />
+                Screen Reader</a>
+            </li>
+  
+            <li class="nav-item left">
+              <a class="nav-link active nav-item-color" style="cursor: pointer !important;" >A +</a>
+            </li>
+            <li class="nav-item left">
+              <a class="nav-link active nav-item-color"  style="cursor: pointer !important;" >A</a>
+            </li>  
+            <li class="nav-item left padding" >
+              <a class="nav-link active nav-item-color"  style="cursor: pointer !important;" >A -</a>
+            </li> 
+            
+          
+          </div> -->
+
+          <div  class="collapse navbar-collapse"  id="pbmcNav">
+            <ul class="navbar-nav mb-2 mb-lg-0  justify-content-end" style="color:black !important;" >
+                <li class="nav-item">
+                  <a class="nav-link active nav-item-color" (click)="homePage()" aria-current="page" style="cursor: pointer !important;"><i class="fal fa-home fa-fw"></i> {{languageData?.menu_list?.home}}</a>
+                </li>
+    
+                <li class="nav-item dropdown">
+                    <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                    Masters
+                    </a>
+                    <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+                      <li><a class="dropdown-item" (click)="directors()">Board Of Directors</a></li>
+                      <li><a class="dropdown-item" (click)="career()">Careers</a></li>
+                      <li><a class="dropdown-item" (click)="calendarEvents()">Calender Events</a></li>
+                      <li><a class="dropdown-item" (click)="contactFormReport()">Contact Form</a></li>
+                      <li><a class="dropdown-item" (click)="empanelment()">Empanelment</a></li>
+                      <li><a class="dropdown-item" (click)="events()">Events</a></li>
+                      <li><a class="dropdown-item" (click)="feedbackFormReport()">Feedback Form</a></li>
+                      <!-- <li><a class="dropdown-item" (click)="galleryCategory()">Gallery Category</a></li> -->
+                      <li><a class="dropdown-item" (click)="galleryUploadPage()" >Gallery Uploads</a></li>
+                      <li><a class="dropdown-item" (click)="investments()">Investments</a></li>
+                      <li><a class="dropdown-item" (click)="newsCreation()">News Creation</a></li>
+                      <li><a class="dropdown-item" (click)="notifications()">Notifications</a></li>
+                      <li><a class="dropdown-item" (click)="tenders()">Tenders</a></li>
+                      <li><a class="dropdown-item" (click)="tourist()">Tourist Places</a></li>
+                      <li><a class="dropdown-item" (click)="training()">Trainings</a></li>
+    
+    
+                    </ul>
+                </li>
+            </ul>
+          </div>
+                      
+          <div class="col-12 text-end navbar-toggler">
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#pbmcNav"
+                aria-controls="pbmcNav" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+          </div> 
+  
+          <div class="collapse navbar-collapse float-end justify-content-end"  id="pbmcNav">
+            <ul class="navbar-nav mb-2 mb-lg-0  justify-content-end" style="color:black !important;" >
+
+              <!-- <li class="nav-item">
+                <a class="nav-link active nav-item-color"  href="index.html" aria-current="page" style="cursor: pointer !important;"><i class="fal fa-home fa-fw"></i> {{languageData?.menu_list?.home}}</a>
+              </li> -->
+            
+              <!-- <li class="nav-item">
+                <a class="nav-link active nav-item-color" (click)="homePage()" aria-current="page" style="cursor: pointer !important;"><i class="fal fa-home fa-fw"></i> {{languageData?.menu_list?.home}}</a>
+              </li>
+  
+              <li class="nav-item dropdown">
+                  <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Masters
+                  </a>
+                  <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+                    <li><a class="dropdown-item" (click)="galleryUploadPage()" >Gallery Uploads</a></li>
+                    <li><a class="dropdown-item" (click)="contactFormReport()">Contact Form</a></li>
+                    <li><a class="dropdown-item" (click)="feedbackFormReport()">Feedback Form</a></li>
+                    <li><a class="dropdown-item" (click)="galleryCategory()">Gallery Category</a></li>
+                    <li><a class="dropdown-item" (click)="events()">Events</a></li>
+                    <li><a class="dropdown-item" (click)="directors()">Board Of Directors</a></li>
+                    <li><a class="dropdown-item" (click)="newsCreation()">News Creation</a></li>
+                    <li><a class="dropdown-item" (click)="calendarEvents()">Calender Events</a></li>
+                    <li><a class="dropdown-item" (click)="tourist()">Tourist Places</a></li>
+                    <li><a class="dropdown-item" (click)="investments()">Investments</a></li>
+
+                    <li><a class="dropdown-item" (click)="career()">Careers</a></li>
+                    <li><a class="dropdown-item" (click)="training()">Trainings</a></li>
+                    <li><a class="dropdown-item" (click)="tenders()">Tenders</a></li>
+                    <li><a class="dropdown-item" (click)="empanelment()">Empanelment</a></li>
+
+
+                  </ul>
+              </li> -->
+  
+              <!-- <li class="nav-item">
+                <a class="nav-link active nav-item-color" style="cursor: pointer !important;" (click)="loginforServices() ? navigateToServices(): openLoginModal('services')">{{languageData?.menu_list?.online_services}}</a>
+              </li>             -->
+  
+              <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Explore
+                </a>
+                
+                <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+                  <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="cityMap()">{{languageData?.menu_list?.city_map}}</a>
+                   </li>
+                   <li >
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="masterPlan()">Master plan</a>
+                   </li>
+                  <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="newsUpdates()">{{languageData?.menu_list?.news_updates}}</a>
+                   </li>
+                   <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="census()">{{languageData?.menu_list?.census}}</a>
+                   </li>
+                   
+                   <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="galleryPage()" >{{languageData?.menu_list?.gallery}}</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="tourismPage()" >{{languageData?.menu_list?.tourism}}</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;" (click)="cityProfile()" >City Profile</a>
+                  </li>
+                  <li>
+                    <a class="dropdown-item" style="cursor: pointer !important;"  >FAQ</a>
+                  </li>
+                  
+                </ul>
+              </li> -->
+  
+              <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  Important links
+                </a>
+                <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item" href="https://www.andamantourism.gov.in/" target="_blank" >Andaman Toursim</a></li>
+                  <li><a class="dropdown-item"  href="https://andaman.nic.in//" target="_blank">Andaman NIC</a></li>
+                  <li><a class="dropdown-item" href="https://www.india.gov.in//" target="_blank">Government Of India</a></li>
+  
+                  <li><a class="dropdown-item" href="https://edistrict.andaman.gov.in/Home/Index" target="_blank">e-District Portal</a></li>
+                  <li><a class="dropdown-item" href="https://www.andaman.gov.in/applyservices" target="_blank" >List of e-Services</a></li>
+                  <li><a class="dropdown-item"  href="https://dss.andaman.gov.in/ShipETicketingWeb/Login.jsp" target="_blank">STARS e-Ticketing</a></li>
+                  <li><a class="dropdown-item" href="https://ants.andaman.gov.in/" target="_blank">ANTS(Bus Ticket Booking)</a></li>
+                  <li><a class="dropdown-item" href="http://andssw1.and.nic.in/apwdosp/" target="_blank" >Water TapConnection</a></li>
+                  <li><a class="dropdown-item"  href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml?statecd=Mzc2MzM2MzAzNjY0MzIzODM3NjIzNjY0MzY2MjM3NDE0ZQ==" target="_blank">Road Tax Payment</a></li>
+                  <li><a class="dropdown-item" href="https://ndhm.gov.in/" target="_blank">NDHM</a></li>
+                  <li><a class="dropdown-item" href="https://onlineregistrationani.gov.in/" target="_blank">NGDRS</a></li>
+  
+                </ul>
+  
+              </li> -->
+  
+             
+              <!-- <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                 Contact
+                </a>
+                <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+                  <li><a class="dropdown-item"  target="_blank"  (click)="contactUs()">Contact us</a></li>
+                  <li><a class="dropdown-item"  target="_blank"  >Contact Form</a></li>
+                  <li><a class="dropdown-item"  target="_blank" >Social media links</a></li>
+                  <li><a class="dropdown-item"  target="_blank" >Feedback</a></li>
+                </ul>
+               </li> -->
+  
+  
+              <!-- <li class="nav-item">
+                  <a class="nav-link active nav-item-color" style="cursor: pointer !important;" data-bs-toggle="modal" data-bs-target="#profileModal"
+                    *ngIf="!checkUserLoginforProfile()">{{languageData?.menu_list?.profile}} |</a>
+              </li>
+             (click)="checklogin().val ? logOut(): openLoginModal('home')"
+            -->
+  
+              <li class="nav-item "  (click)="logOut()" >
+                  <a class="nav-link active nav-item-color" style="cursor: pointer !important;">LogOut
+                   
+                    <i class="fa fa-sign-out" style="color: red;font-size: 18px;margin-left: 10px;cursor: pointer;"></i>
+                  </a>
+                
+              </li>
+  
+            </ul> 
+          </div>
+
+        </div>
+      </nav>
+    </header>
+ 
+
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  
+  

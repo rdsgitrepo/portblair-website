@@ -1,0 +1,598 @@
+<div class="card card-primary h-100 newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.property_assesssment}}</span></p>
+    </div>
+
+
+        <div class="form-group mb-2">
+            <div class="row">
+                <div class="col-md-6 col-lg-6 col-sm-12" style="margin-top: 20px;">
+                    <label class="label" for="propertyId">{{languageData?.menu_list?.citizen_id}}<span class="mandatory-star">*</span>:</label>
+                    <input type="text" placeholder="Enter Property Id" id="propertyId" name="propertyId" class="input"
+                        required [(ngModel)]="assessmentId" />
+                </div>
+
+                <div class="col-md-4 getbtn">
+                    <button class="btn get-button" (click)="getLinkedProperties()">{{languageData?.menu_list?.get}} </button>
+                </div>
+            </div>
+        </div>
+
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)" enctype="multipart/form-data">
+            <div class="form-group">
+                <div class="row">
+                    <div class="col-md-6">
+                       <label for="citizenNamesSingleOrMultiple" class="label">{{languageData?.menu_list?.citizen_names_single_or_multiple}}<span class="mandatory-star">*</span>:</label> 
+                        <select
+                         id="citizenNamesSingleOrMultiple"
+                         name="citizenNamesSingleOrMultiple"
+                         placeholder="select"
+                         class="input"
+                         formControlName="citizenNamesSingleOrMultiple"
+                         [ngClass]="{'input-validation':submitted && f['citizenNamesSingleOrMultiple'].errors}"
+                         >
+                         <option value="" selected>Select</option>
+                         <option value="Single">Single</option>
+                         <option value="Multiple">Multiple</option>
+                        </select>
+            
+                        <div *ngIf="submitted && f['citizenNamesSingleOrMultiple'].errors" class="error-message">
+                            <div *ngIf="f['citizenNamesSingleOrMultiple']['errors']['required']">Single Or Multiple is required</div>
+                           </div>
+                    </div>
+
+
+                    <!-- <div class="col-md-6">
+                     <label for="assessmentType" class="label">Assessment Type<span class="mandatory-star">*</span>
+                     <span >{{" : "assessmentType}}</span>
+                     </label>               
+                    </div>
+
+                    <div class="col-md-6">
+                     <label for="stateId" class="label">StateId<span class="mandatory-star">*</span>
+                     <span >{{" : "stateId}}</span>
+                     </label>               
+                    </div> -->
+
+                    <div class="col-md-6">
+                     <label for="citizenId" class="label">{{languageData?.menu_list?.citizen_id}}<span class="mandatory-star">*</span>:</label> 
+                     <input 
+                      type="text"
+                      placeholder="Enter CitizenId"
+                      class="input"
+                      formControlName = "citizenId"
+                      [ngClass]="{'input-validation':submitted && f['citizenId'].errors}"
+                     />
+                      <div *ngIf="submitted && f['citizenId'].errors" class="error-message">
+                       <div *ngIf="f['citizenId']['errors']['required']">Citizen Id is required</div>
+                      </div>
+                    </div>
+
+                    <div class="col-md-6">
+                     <label for="propertyId" class="label">{{languageData?.menu_list?.property_id}}<span class="mandatory-star">*</span>:</label> 
+                     <input 
+                        type="text"
+                        placeholder="Enter PropertyId"
+                        class=" input"
+                        formControlName = "propertyId"
+                        [ngClass]="{'input-validation':submitted && f['propertyId'].errors}"
+                     />
+                     <div *ngIf="submitted && f['propertyId'].errors" class="error-message">
+                      <div *ngIf="f['propertyId']['errors']['required']">PropertyId is required</div>
+                     </div>
+                    </div>
+
+                    <!-- <div class="col-md-6">
+                     <label for="ulbId" class="label">ULb Id<span class="mandatory-star">*</span>
+                     <span >{{" : "ulbId}}</span>
+                     </label>               
+                    </div>
+
+                    <div class="col-md-6">
+                     <label for="assessmentId" class="label">Assessment Id<span class="mandatory-star">*</span>
+                     <span >{{" : "assessmentId}}</span>
+                     </label>               
+                    </div> -->
+
+                    <div class="col-md-6">
+                        <label for="zoneId" class="label">{{languageData?.menu_list?.zone}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="zoneId"
+                          name="zoneId"
+                          placeholder="select"
+                          class="droup"
+                          formControlName="zoneId"
+                          [ngClass]="{'input-validation':submitted && f['zoneId'].errors}"
+                          (change)="wardDataByZoneId()">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let zone of masterZone" value="{{zone.zoneId}}">{{zone.zoneName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['zoneId'].errors" class="error-message">
+                          <div *ngIf="f['zoneId']['errors']['required']">Zone is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="wardId" class="label">{{languageData?.menu_list?.ward}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="wardId"
+                          name="wardId"
+                          placeholder="select"
+                          class=" droup"
+                          formControlName="wardId"
+                          [ngClass]="{'input-validation':submitted && f['wardId'].errors}"
+                          (change)="mohallasByWardAndZone()"
+                          >
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let ward of wardByZoneId" value="{{ward.wardId}}">{{ward.wardName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['wardId'].errors" class="error-message">
+                          <div *ngIf="f['wardId']['errors']['required']">Ward is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="zoneId" class="label">{{languageData?.menu_list?.mohalla}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="mohallaId"
+                          name="mohallaId"
+                          placeholder="select"
+                          class="droup"
+                          formControlName="mohallaId"
+                          [ngClass]="{'input-validation':submitted && f['mohallaId'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let mohalla of mohallaByZoneIdAndWardId" value="{{mohalla.mohallaId}}">{{mohalla.mohallaName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['mohallaId'].errors" class="error-message">
+                          <div *ngIf="f['mohallaId']['errors']['required']">Mohalla is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                      <label for="totalArea" class="label">{{languageData?.menu_list?.total_area}}<span class="mandatory-star">*</span>:</label> 
+                        <input 
+                        type="text"
+                        placeholder="Enter Total Area"
+                        class="input"
+                        formControlName = "totalArea"
+                        [ngClass]="{'input-validation':submitted && f['totalArea'].errors}"
+                        />
+                        <div *ngIf="submitted && f['totalArea'].errors" class="error-message">
+                         <div *ngIf="f['totalArea']['errors']['required']">Total Area is required</div>
+                        </div>
+                      </div>
+
+                    <div class="col-md-6">
+                        <label for="ownerName" class="label">{{languageData?.menu_list?.owner_name}}<span class="mandatory-star">*</span>:</label> 
+                        <input 
+                           type="text"
+                           placeholder="Enter Owner Name"
+                           class="input"
+                           formControlName = "ownerName"
+                           [ngClass]="{'input-validation':submitted && f['ownerName'].errors}"
+                        />
+                        <div *ngIf="submitted && f['ownerName'].errors" class="error-message">
+                         <div *ngIf="f['ownerName']['errors']['required']">Owner Name is required</div>
+                        </div>
+                    </div>
+                    
+                    <div class="col-md-6">
+                       <label for="relation" class="label">{{languageData?.menu_list?.relation}}<span class="mandatory-star">*</span>:</label> 
+                        <select
+                         id="relation"
+                         name="relation"
+                         placeholder="select"
+                         class="droup"
+                         formControlName="relation"
+                         [ngClass]="{'input-validation':submitted && f['relation'].errors}">
+                         <option value="" selected>Select</option>
+                         <option value="D/o">D/o</option>
+                         <option value="S/o">S/o</option>
+                         <option value="W/o">W/o</option>
+                        </select>
+                        <div *ngIf="submitted && f['relation'].errors" class="error-message">
+                         <div *ngIf="f['relation']['errors']['required']">Relation is required</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="fatherHusbandName" class="label">{{languageData?.menu_list?.father_husband_name}}<span class="mandatory-star">*</span>:</label> 
+                        <input 
+                           type="text"
+                           placeholder="Enter Father/Husband Name"
+                           class=" input"
+                           formControlName = "fatherHusbandName"
+                           [ngClass]="{'input-validation':submitted && f['fatherHusbandName'].errors}"
+                        />
+                        <div *ngIf="submitted && f['fatherHusbandName'].errors" class="error-message">
+                         <div *ngIf="f['fatherHusbandName']['errors']['required']">FatherHusbandName is required</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="gender" class="label">{{languageData?.menu_list?.gender}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="gender"
+                          name="gender"
+                          placeholder="select"
+                          class="droup"
+                          formControlName="gender"
+                          [ngClass]="{'input-validation':submitted && f['gender'].errors}">
+                          <option value="" selected>Select</option>
+                          <option value="MALE">MALE</option>
+                          <option value="FEMALE">FEMALE</option>
+                          <option value="OTHERS">OTHERS</option>
+                         </select>
+                         <div *ngIf="submitted && f['gender'].errors" class="error-message">
+                          <div *ngIf="f['gender']['errors']['required']">Gender is required</div>
+                         </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="dateOfBirth" class="label">{{languageData?.menu_list?.date_of_birth}}<span>*</span>:</label>
+                        <input
+                        type="date"
+                        placeholder="Enter  Date of Birth"
+                       id="dateOfBirth"
+                       name="dateOfBirth"
+                       class="input"
+                      formControlName="dateOfBirth"
+                      [ngClass]="{'input-validation':submitted && f['dateOfBirth'].errors}" >
+                        <div *ngIf="submitted && f['dateOfBirth'].errors" class="error-message">
+                            <div *ngIf="f['dateOfBirth']['errors']['required']">Date Of Birth is required</div>                           
+                        </div>  
+
+                    </div>
+
+                    
+                     <div class="col-md-6">
+                        <label for="mobile" class="label">{{languageData?.menu_list?.mobile}}<span>*</span>:</label>
+                        <input
+                        type="text input"
+                        placeholder="Enter Mobile Number"
+                        class="input"
+                        formControlName="mobile"
+                        [ngClass]="{'input-validation':submitted && f['mobile'].errors}"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                        maxlength="10"
+                        >
+                        <div *ngIf="submitted && f['mobile'].errors" class="error-message">
+                            <div *ngIf="f['mobile']['errors']['required']">Mobile is required</div>
+                        </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="emailOptional" class="label">{{languageData?.menu_list?.email}} :</label>
+                        <input
+                        type="text"
+                        placeholder="Enter Email"
+                        class="input"
+                        formControlName="emailOptional"
+                        [ngClass]="{'input-validation':submitted && f['emailOptional'].errors}"
+                        >
+                        
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="houseNumber" class="label">{{languageData?.menu_list?.house_name}}<span class="mandatory-star">*</span>:</label> 
+                        <input 
+                           type="text"
+                           placeholder="Enter House Number"
+                           class="input"
+                           formControlName = "houseNumber"
+                           [ngClass]="{'input-validation':submitted && f['houseNumber'].errors}"
+                        />
+                        <div *ngIf="submitted && f['houseNumber'].errors" class="error-message">
+                         <div *ngIf="f['houseNumber']['errors']['required']">House Number is required</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="address" class="label">{{languageData?.menu_list?.address}}<span class="mandatory-star">*</span>:</label>
+                        <textarea
+                        id="address"
+                        name="address"
+                        placeholder="Enter Address"
+                        class="input"
+                        formControlName="address"
+                        [ngClass]="{'input-validation':submitted && f['address'].errors}"
+                        maxlength="1000"
+                        rows="4"></textarea>
+                        <div *ngIf="submitted && f['address'].errors" class="error-message">
+                            <div *ngIf="f['address']['errors']['required']">Address is required</div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="landmarkOptional" class="label">{{languageData?.menu_list?.landmark}} :</label>
+                        <input
+                        type="text"
+                        id="landmarkOptional"
+                        name="landmark"
+                        placeholder="Enter LandMark"
+                        class="input"
+                        formControlName="landmarkOptional"
+                        [ngClass]="{'input-validation':submitted && f['landmarkOptional'].errors}"
+                        />
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="popularPropertyNameOptional" class="label">{{languageData?.menu_list?.popular_property_name}} :</label>
+                        <input
+                        type="text"
+                        id="popularPropertyNameOptional"
+                        name="popularPropertyNameOptional"
+                        placeholder="Enter Popular Property Name"
+                        class="input"
+                        formControlName="popularPropertyNameOptional"
+                        [ngClass]="{'input-validation':submitted && f['popularPropertyNameOptional'].errors}"
+                        />
+
+                    </div>
+
+                    <div class="col-md-6">
+                        <label for="roadLocationId" class="label">{{languageData?.menu_list?.road_location}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="roadLocationId"
+                          name="roadLocationId"
+                          placeholder="select"
+                          class=" droup"
+                          formControlName="roadLocationId"
+                          [ngClass]="{'input-validation':submitted && f['roadLocationId'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let roadLocation of roadLocationData" value="{{roadLocation.roadLocationId}}">{{roadLocation.roadLocationName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['roadLocationId'].errors" class="error-message">
+                          <div *ngIf="f['roadLocationId']['errors']['required']">Road Location is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="constructionTypeId" class="label">{{languageData?.menu_list?.construction_type}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="constructionTypeId"
+                          name="constructionTypeId"
+                          placeholder="select"
+                          class=" droup"
+                          formControlName="constructionTypeId"
+                          [ngClass]="{'input-validation':submitted && f['constructionTypeId'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let constructionType of constructionTypeData" value="{{constructionType.constructionTypeId}}">{{constructionType.constructionTypeName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['constructionTypeId'].errors" class="error-message">
+                          <div *ngIf="f['constructionTypeId']['errors']['required']">Construction Type is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="propertyTypeId" class="label">{{languageData?.menu_list?.property_type}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="propertyTypeId"
+                          name="propertyTypeId"
+                          placeholder="select"
+                          class=" droup"
+                          formControlName="propertyTypeId"
+                          [ngClass]="{'input-validation':submitted && f['propertyTypeId'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let propertyType of propertytypesData" value="{{propertyType.propertyTypeId}}">{{propertyType.propertyTypeName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['propertyTypeId'].errors" class="error-message">
+                          <div *ngIf="f['propertyTypeId']['errors']['required']">Property Type is required</div>
+                         </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="propertyUseAsId" class="label">{{languageData?.menu_list?.property_use_as}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="propertyUseAsId"
+                          name="propertyUseAsId"
+                          placeholder="select"
+                          class="droup"
+                          formControlName="propertyUseAsId"
+                          [ngClass]="{'input-validation': submitted && f['propertyUseAsId'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let propertyUseAs of propertyuseasData" value="{{propertyUseAs.propertyUseAsId}}">{{propertyUseAs.propertyUseAsName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['roadLocationId'].errors" class="error-message">
+                          <div *ngIf="f['roadLocationId']['errors']['required']">Property Use As is required</div>
+                         </div>
+                     </div>
+
+                     <!-- <input type="text" name="name" pattern="[0-9]" title="Title" />  -->
+                     <div class="col-md-6">
+                        <label for="section79DeductionAmount" class="label">{{languageData?.menu_list?.section79_deduction_amount}}<span class="mandatory-star">*</span>:</label>
+                        <input
+                        type="text"
+                        placeholder="Enter Section79 Deduction Amount"
+                        class="input"
+                        formControlName="section79DeductionAmount"
+                        [ngClass]="{'input-validation':submitted && f['section79DeductionAmount'].errors}"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                        >
+                        <div *ngIf="submitted && f['section79DeductionAmount'].errors" class="error-message">
+                            <div *ngIf="f['section79DeductionAmount']['errors']['required']">Section79 Deduction Amount is required</div>
+                        </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="section79MaintenanceCharges" class="label">{{languageData?.menu_list?.section79_maintenance_charges}}<span class="mandatory-star">*</span>:</label>
+                        <input
+                        type="text"
+                        placeholder="Enter Section79 Maintenance Charges"
+                        class="input"
+                        formControlName="section79MaintenanceCharges"
+                        [ngClass]="{'input-validation':submitted && f['section79MaintenanceCharges'].errors}"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                        >
+                        <div *ngIf="submitted && f['section79MaintenanceCharges'].errors" class="error-message">
+                            <div *ngIf="f['section79MaintenanceCharges']['errors']['required']">Section79 Maintenance Charges is required</div>
+                        </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="Section79 UpKeep Charges" class="label">{{languageData?.menu_list?.section79_upKeep_charges}}<span class="mandatory-star">*</span>:</label>
+                        <input
+                        type="text"
+                        placeholder="Enter Section79 UpKeep Charges"
+                        class="input"
+                        formControlName="section79UpkeepCharges"
+                        [ngClass]="{'input-validation':submitted && f['section79UpkeepCharges'].errors}"
+                        oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                        >
+                        <div *ngIf="submitted && f['section79UpkeepCharges'].errors" class="error-message">
+                            <div *ngIf="f['section79UpkeepCharges']['errors']['required']">section79 Upkeep Charges is required</div>
+                        </div>
+                     </div>
+
+                     <div class="col-md-6">
+                        <label for="isUnderTaxRebate" class="label">{{languageData?.menu_list?.is_under_tax_rebate}}<span class="mandatory-star">*</span>:</label>
+                        <select 
+                        id="isUnderTaxRebate"
+                        class="droup"
+                        formControlName="isUnderTaxRebate"
+                        [ngClass]="{'input-validation':submitted && f['isUnderTaxRebate'].errors}">
+                        <option value="" selected>Select</option>
+                        <option value="Yes">Yes</option>
+                        <option value="No">No</option>
+                        </select>
+                        <div *ngIf="submitted && f['isUnderTaxRebate'].errors" class="error-message">
+                            <div *ngIf="f['isUnderTaxRebate']['errors']['required']">Is Under TaxRebate is required</div>
+                         </div>
+                     </div>
+                     
+
+                     <div class="col-md-6">
+                        <label for="rebateType" class="label">{{languageData?.menu_list?.rebate_type}}<span class="mandatory-star">*</span>:</label>
+                        <select
+                        id="rebateType"
+                        class="droup"
+                        formControlName="rebateType"
+                        [ngClass]="{'input-validation':submitted && f['rebateType'].errors}">
+                        <option value="" selected>Select</option>
+                        <option *ngFor="let r of rebatemasterData" value="{{r.propertyCategory}}">{{r.propertyCategory}}</option>
+                    </select>
+                        <div *ngIf="submitted && f['rebateType'].errors" class="error-message">
+                            <div *ngIf="f['rebateType']['errors']['required']">Rebate Type is required</div>
+                         </div>
+                     </div>
+                     
+
+
+                     <!-- <div class="col-md-6">
+                        <label for="dateOfAssessment" class="label">Date of Assessment<span class="mandatory-star">*</span>
+                            <span>{{" : "dateOfAssessment}}</span>
+                        </label>
+                     </div> -->
+
+                     <div class="col-md-6">
+                        <label for="dateOfAssessment" class="label">{{languageData?.menu_list?.date_of_assessment}}<span>*</span>:</label>
+                        <input
+                        type="date"
+                        placeholder="Enter Date Of Assessment"
+                       id="dateOfAssessment"
+                       name="dateOfAssessment"
+                       class="input"
+                      formControlName="dateOfAssessment"
+                      [ngClass]="{'input-validation':submitted && f['dateOfAssessment'].errors}" >
+                        <div *ngIf="submitted && f['dateOfAssessment'].errors" class="error-message">
+                            <div *ngIf="f['dateOfAssessment']['errors']['required']">Date Of Assessment is required</div>                           
+                        </div>  
+
+                    </div>
+
+
+                     <div class="col-md-6">
+                        <label for="floorDetails" class="label">{{languageData?.menu_list?.floor_details}}<span class="mandatory-star">*</span>:</label> 
+                         <select
+                          id="floorDetails"
+                          name="floorDetails"
+                          placeholder="select"
+                          class=" droup"
+                          formControlName="floorDetails"
+                          [ngClass]="{'input-validation':submitted && f['floorDetails'].errors}">
+                          <option value="" selected>Select</option>
+                          <option *ngFor="let f of floorlistData" value="{{f.floorId}}">{{f.floorName}}</option>
+                        </select>
+                         <div *ngIf="submitted && f['floorDetails'].errors" class="error-message">
+                          <div *ngIf="f['floorDetails']['errors']['required']">Floor Details is required</div>
+                         </div>
+                     </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="container">
+                    <label for="file" class="label">{{languageData?.menu_list?.upload_file}}<span class="mandatory-star">*</span>:</label>
+                    <input 
+                    type="file" 
+                    (change)="onFileSelected($event)"
+                    accept="application/pdf"
+                    class="file"
+                    enctype="multipart/form-data"
+                    formControlName="file"
+                    >
+                </div>
+                    <div *ngIf="submitted && f['file'].errors" class="error-message">
+                        <div *ngIf="f['file']['errors']['required']">File is required</div>
+                    </div>
+                 </div>
+                
+                <div class="row">
+                    <div class="btndiv">
+                        <button type="submit" class="btn-updated-pbmc btn"style="margin: 20px;">{{languageData?.menu_list?.save}} </button>        
+                    </div>
+                </div>
+   
+            </div>
+        </form>
+         
+</div>
+        <div class="list-group listdiv" style="margin-left: auto;margin-right: auto;margin-top: 5%;margin-bottom: 5%;" *ngIf="linkedProperties">
+            
+            <!-- <li class="list-group-item" >
+               Existing Assessment :
+            </li> -->
+
+            <li class="list-group-item">
+                {{languageData?.menu_list?.father_husband_name}}
+                <span class="float-end tabledat">{{linkedProperties.fatherName}}</span>
+            </li>
+           
+            <li class="list-group-item">
+                {{languageData?.menu_list?.address}}
+                <span class="float-end tabledat">{{linkedProperties.address}}</span>
+            </li>
+
+            <li class="list-group-item ">
+               {{languageData?.menu_list?.house_number}}
+                <span class="float-end tabledat">{{linkedProperties.houseNumber}}</span>
+            </li>
+
+            <li class="list-group-item">
+                {{languageData?.menu_list?.ward}}
+                <span class="float-end tabledat">{{linkedProperties. wardName}}</span>
+            </li>
+
+            <li class="list-group-item ">
+                {{languageData?.menu_list?.owner_name}}
+                <span class="float-end tabledata">{{linkedProperties. ownerName}}</span>
+            </li>
+            <div class="btndiv">
+                <button type="submit" class="btn-updated-pbmc btn"style="margin: 20px;"(click)="click(linkedProperties)">{{languageData?.menu_list?.edit}}</button>
+
+            </div>
+        </div>
+    
+    <!-- Spinner -->
+<div class="d-flex justify-content-center margin-top">
+    <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;margin-top: 50px;" *ngIf="loader.isLoading$ | async">
+      <span class="visually-hidden">{{languageData?.menu_list?.loading}}</span>
+    </div>
+    </div> 
+   <!-- /Spinner -->     
+
+   
+
+
+
+   

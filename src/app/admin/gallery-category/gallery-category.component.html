@@ -1,0 +1,80 @@
+<div class="card card-primary">
+    <div class="card-header">
+      <h5 class="card-title wow fadeInUp">Gallery Category</h5>
+    </div>
+
+<div class="card card-primary">
+    <div class="card-body">
+        <form [formGroup]="galleryCategoryForm" (ngSubmit)="onSubmit(galleryCategoryForm.value)">
+            <div class="row wow fadeInUp">
+                <div class="col-md-5">
+                    <label for="name">Title <span class="mandatory-star">*</span>:</label>
+                    <input name="title" id="title" class="form-control" maxlength="1000"
+                    placeholder="Enter Title"
+                    formControlName="title" 
+                    [ngClass]="{ 'is-invalid': submit && (f['title'].value == '') }"
+                    />
+
+                    <div *ngIf="submit && (f['title'].value == '')" class="invalid-feedback">
+                        <div *ngIf="submit && (f['title'].value == '')">Title is required</div>
+                   </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label for="photo">Photo<span class="mandatory-star">*</span>:</label>
+                    <input type="file" name="photo" id="vehiclePhoto" class="form-control"
+                    placeholder="Select File"
+                    formControlName="photo"                   
+                    id="photo" 
+                    accept="image/jpeg, image/png"
+                    (change)="onPhotoChange($event)"
+                    [ngClass]="{ 'is-invalid': submit && (f['photo'].value == '') }" />
+                    <div *ngIf="submit && (f['photo'].value == '')" class="invalid-feedback">
+                      <div *ngIf="submit && (f['photo'].value == '')">photo is required </div>
+                 </div>
+                </div>
+               
+
+             <div class="col-md-2 col-lg-2">
+              <label for="status">Status</label>
+              <select
+                class="form-control"
+                id="status"
+                formControlName="status"
+              >
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="INACTIVE">INACTIVE</option>
+              </select>
+            </div>
+
+                  <div class="col-md-2 mt-4">
+                    <div class="col-md-12 col-lg-12 text-center">
+                      <button type="submit" class="btn btn-primary">{{buttonName}}  </button>
+                    </div>
+
+            </div>
+</div>
+        </form>
+    </div>
+</div>
+</div>
+<!-- /.card -->
+<div class="card card-primary"style="margin-top:20px">
+  <div class="card-header">
+    <h5 class="card-title ">Gallery Category List</h5>
+  </div>
+    <div class="card-body">
+      <ag-grid-angular
+      style="height: 900px"
+      class="ag-theme-alpine"
+      [rowData]="rowData"
+      [columnDefs]="columnDefs"
+      rowSelection="multiple"
+      [animateRows]="true"
+      [pagination]="true"
+      [frameworkComponents]="frameworkComponents"
+      (gridReady)="onGridReady($event)"
+    >
+    </ag-grid-angular>
+</div>
+</div>

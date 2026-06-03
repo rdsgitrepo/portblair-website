@@ -1,0 +1,122 @@
+<div style="padding: 7%;">
+    <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+      <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">Calendar & Bookings</span></p>
+    </div>
+
+   
+
+    <div class="container mt-5"> 
+      <!-- <div class="row">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+          <li class="nav-item" role="presentation">
+            <button class="nav-link active" id="home-tab" data-bs-toggle="tab" data-bs-target="#home" type="button" role="tab" aria-controls="home" aria-selected="true">PresentEvents</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="profile-tab" data-bs-toggle="tab" data-bs-target="#profile" type="button" role="tab" aria-controls="profile" aria-selected="false">PastEvents</button>
+          </li>
+          <li class="nav-item" role="presentation">
+            <button class="nav-link" id="contact-tab" data-bs-toggle="tab" data-bs-target="#contact" type="button" role="tab" aria-controls="contact" aria-selected="false">FutureEvents</button>
+          </li>
+        </ul>
+        <div class="tab-content" id="myTabContent">
+          <div class="tab-pane fade show active wow fadeInUp" id="home" role="tabpanel" aria-labelledby="home-tab">
+            <div class="card" *ngFor="let event of presentList?.presentevents
+            ">
+              <div class="card-header wow fadeInUp">
+                {{event.title}}
+              </div>
+              <div class="card-body wow fadeInUp">
+                <div>
+                 
+                  
+                  <p class="descriptionparagraph"><span style="padding-left: 20px;"></span>{{event.description}}</p>
+                  <label class="startdate">Start Date :{{event.startDate| date:'dd-mm-yyyy'}}</label>
+                  <label class="enddate">End Date :{{event.endDate| date :'dd-mm-yyyy'}}</label>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade wow fadeInUp" id="profile" role="tabpanel" aria-labelledby="profile-tab">
+            <div class="card" *ngFor="let event of presentList?.pastEvents">
+              <div class="card-header wow fadeInUp">
+                {{event.title}}
+              </div>
+              <div class="card-body wow fadeInUp">
+                <div>
+                 
+                  
+                  <p class="descriptionparagraph"><span style="padding-left: 20px;"></span>{{event.description}}</p>
+                  <label class="startdate">Start Date :{{event.startDate| date:'dd-mm-yyyy'}}</label>
+                  <label class="enddate">End Date :{{event.endDate| date :'dd-mm-yyyy'}}</label>
+                  </div>
+              </div>
+            </div>
+          </div>
+          <div class="tab-pane fade wow fadeInUp" id="contact" role="tabpanel" aria-labelledby="contact-tab">
+            <div class="card" *ngFor="let event of presentList?.futureEvents">
+              <div class="card-header wow fadeInUp">
+                {{event.title}}
+              </div>
+              <div class="card-body wow fadeInUp">
+                <div>
+                 
+                  
+                  <p class="descriptionparagraph"><span style="padding-left: 20px;"></span>{{event.description}}</p>
+                  <label class="startdate">Start Date :{{event.startDate| date:'dd-mm-yyyy'}}</label>
+                  <label class="enddate">End Date :{{event.endDate| date :'dd-mm-yyyy'}}</label>
+                  </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        </div> -->
+        <full-calendar
+          [options]="calendarOptions">
+          <ng-template #eventContent let-arg>
+            <div style="    width: 100%;
+            background-color: #6dc2b8;
+            color: white;
+            font-size: 11px;
+            padding: 5px;" (click)="handleDateClick(arg)">{{ arg.event.title }}</div>
+          </ng-template>
+        </full-calendar>
+    </div>
+
+    <div class="modal fade bd-example-modal-md" id="eventViewModal" aria-labelledby="myExtraLargeModalLabel" aria-hidden>
+      <div class="modal-dialog modal-md">
+  
+          <div class="modal-content">
+              <div class="close" (click)="closeModal()">
+                  <i class="fas fa-times"></i>
+              </div>
+  
+              <div class="row">
+                  <div style="text-align: center;">
+                      <h3 style="text-align: center;">{{title}}</h3>
+                  </div>
+              </div>
+  
+              <div class="row" style=" margin-bottom: 35px;">
+                  <div class="col-md-12 txt-justify">
+                    <p>
+                      {{eventViewData?.description}}
+                    </p>
+  
+                  </div>
+              </div>
+              <div class="row">
+                <div class="col-md-6">
+                    <p style="text-align: center;">Satrt Date: {{eventViewData?.startDate | date:'dd-MM-yyyy'}}</p>
+                </div>
+                <div class="col-md-6">
+                  <p style="text-align: center;">End Date: {{eventViewData?.endDate | date:'dd-MM-yyyy'}}</p>
+              </div>
+            </div>
+              <div class="footer" style="text-align: right;padding: 5px;">  
+                <a target="_blank" href="{{eventViewData?.event_link}}">Open to Click Here</a>
+              </div>
+          </div>
+      </div>
+  </div>
+
+    

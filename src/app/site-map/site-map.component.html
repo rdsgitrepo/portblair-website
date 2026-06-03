@@ -1,0 +1,281 @@
+<div style="padding: 2%;">
+  <div class="section-heading wow fadeInUp" style="padding-left: 7%;" data-wow-delay="0s">
+    <p class="mt-4 ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.site_map}}</span></p>
+  </div>
+
+  <section>
+
+    <div class="container text-center text-md-start mt-5">
+      <div class="homecard">
+        <div class="row wow fadeInLeft" style="margin-bottom: 3%;">
+          <div class="card row-1 col-md-3 mx-auto ">
+            <div>
+              <p class="mt-4 headings"><span style="font-size:20px;font-weight:500">ONLINE SERVICES</span></p>
+            </div>
+            <div class="card-body">
+
+              <a target="_blank" class="line"
+                (click)="loginforServices() ? navigateToServices(): openLoginModal('services')">
+                <p class=" mb-1 footeranchors custom-bullet">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Services
+                </p>
+              </a>
+
+            </div>
+          </div>
+          <div class="card col-md-3 col-lg-3 col-xl-3 row-2 mx-auto " >
+            <div>
+              <p class="text-uppercase fw-bold mt-4 headings"><span style="font-size:20px;font-weight:500">DISCLAIMER</span></p>
+            </div>
+            <div class="card-body ">
+              <a target="_blank" class="line" (click)="disclaimer()">
+                <p class=" mb-2 footeranchors custom-bullet">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Disclaimer
+                </p>
+              </a>
+            </div>
+          </div>
+          <div class="card col-md-3 mx-auto row-1" >
+            <div>
+              <p class="text-uppercase fw-bold mt-4 headings"><span style="font-size:20px;font-weight:500">PRIVACY POLICY</span></p>
+            </div>
+            <div class="card-body">
+              <a target="_blank" class="line" (click)="privacyPolicy()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Privacy Policy
+                </p>
+              </a>
+            </div>
+
+          </div>
+
+        </div>
+        <div class="row wow fadeInRight">
+
+          <div class=" card col-md-3 col-lg-3 col-xl-3 row-2 mx-auto ">
+            <div>
+              <p class="text-uppercase fw-bold mt-4 headings"><span style="font-size:20px;font-weight:500">Contact</span></p>
+            </div>
+            <div class="card-body ">
+              <a target="_blank" class="line" (click)="contactUs()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Contact Us
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="contactForm()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Contact Form
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="socialmedia()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Social Media Links
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="feedback()">
+                <p class=" mb-4 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Feedback
+                </p>
+              </a>
+            </div>
+          </div>
+
+          <div class=" card col-md-3 col-lg-3 col-xl-3 row-1 mx-auto ">
+            <div>
+              <p class="text-uppercase fw-bold mt-4 headings"><span style="font-size:20px;font-weight:500">Opportunities</span></p>
+            </div>
+            <div class="card-body ">
+              <a target="_blank" class="line" (click)="investments()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Investments
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="showTenders()">
+                <p class=" mb-2 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Tenders
+                </p>
+              </a>
+
+              <a target="_blank" class="line" (click)="careers()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Careers
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="training()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Training
+                </p>
+              </a>
+
+              <a target="_blank" class="line" (click)="empanelment()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Empanelment
+                </p>
+              </a>
+
+            </div>
+          </div>
+
+          <div class=" card col-md-3 col-lg-3 col-xl-3  row-2 mx-auto ">
+            <div>
+              <p class="text-uppercase fw-bold  mt-4 headings"><span style="font-size:20px;font-weight:500">PBSPL</span></p>
+            </div>
+            <div class="card-body">
+              <a target="_blank" class="line" (click)="aboutUs()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> About us
+                </p>
+              </a>
+              <!-- <a target="_blank" class="line" (click)="corporation()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Corporation
+                </p>
+              </a> -->
+              <a target="_blank" class="line" (click)="msgfromceo()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Message From CEO
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="boDirectorsPage()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Board Of Directors
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="shareholdersPattern()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Shareholders Pattern
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="keyPersonnel()">
+                <p class=" mb-2 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Key Personal
+                </p>
+              </a>
+
+
+            </div>
+          </div>
+        </div>
+        <div class="row fadeInLeft">
+          <div class="card col-md-3 row-1 explore ">
+            <div>
+              <p class="text-uppercase fw-bold mt-4 headings"><span style="font-size:20px;font-weight:500">EXPLORE</span></p>
+            </div>
+            <div class="card-body ">
+              <a target="_blank" class="line" (click)="cityMap()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> City Map
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="masterPlan()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Master Plan
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="newsUpdates()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> News Updates
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="census()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Census
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="galleryPage()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Gallery
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="tourismPage()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Tourism
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="cityProfile()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> City Profile
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="events()">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Events
+                </p>
+              </a>
+              <a target="_blank" class="line" (click)="faq()">
+                <p class=" mb-2 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> FAQ
+                </p>
+              </a>
+            </div>
+          </div>
+
+          <div class="card col-md-3 row-2 importantlinks">
+            <div class="mt-4">
+              <p class="text-uppercase fw-bold headings"><span style="font-size:20px;font-weight:500">Important Links</span></p>
+            </div>
+            <div class="card-body ">
+              <a href="https://www.andamantourism.gov.in/" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Andaman Toursim
+                </p>
+              </a>
+              <a href="https://andaman.nic.in//" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Andaman NIC
+                </p>
+              </a>
+              <a href="https://www.india.gov.in//" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Government Of India
+                </p>
+              </a>
+              <a href="https://edistrict.andaman.gov.in/Home/Index" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> e-District Portal
+                </p>
+              </a>
+              <a href="https://www.andaman.gov.in/applyservices" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> List of e-Services
+                </p>
+              </a>
+              <a href="https://dss.andaman.gov.in/ShipETicketingWeb/Login.jsp" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> STARS e-Ticketing
+                </p>
+              </a>
+              <a href="https://ants.andaman.gov.in/" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> ANTS(Bus Ticket Booking)
+                </p>
+              </a>
+              <a href="http://andssw1.and.nic.in/apwdosp/" target="_blank" class="line">
+                <p class=" mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Water Tap Connection
+                </p>
+              </a>
+              <a href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml?statecd=Mzc2MzM2MzAzNjY0MzIzODM3NjIzNjY0MzY2MjM3NDE0ZQ=="
+                target="_blank" class="implinks">
+                <p class="mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> Road Tax Payment
+                </p>
+              </a>
+              <a href="https://ndhm.gov.in/" target="_blank" class="line">
+                <p class="mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> NDHM
+                </p>
+              </a>
+              <a href="https://onlineregistrationani.gov.in/" target="_blank" class="line footeranchors">
+                <p class="mb-1 footeranchors">
+                  <i class="fa fa-arrow-circle-right" aria-hidden="true"></i> NGDRS
+                </p>
+              </a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+</div>

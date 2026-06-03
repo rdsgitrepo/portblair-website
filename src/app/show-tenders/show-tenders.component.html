@@ -1,0 +1,58 @@
+<!-- <div class="card card-primary tendermaincard">
+    <div class="card-header">
+      <h5 class="card-title"> List of Tenders</h5>
+    </div>
+
+    <div class="card-body aggridcss">
+      <ag-grid-angular 
+      style="height: 500px" 
+      class="ag-theme-alpine" 
+      [rowData]="rowData"
+       [columnDefs]="columnDefs"
+        rowSelection="multiple"
+         [animateRows]="true"
+          [pagination]="true" 
+          [frameworkComponents]="frameworkComponents"
+        (gridReady)="onGridReady($event)">
+      </ag-grid-angular>
+    </div>
+  </div> -->
+
+<div style="padding: 4%;">
+  <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+    <p class="ribbon wow fadeInRight  rbnWidth" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.tenders}}</span></p>
+  </div>
+  <div style="width: 100%;text-align: center;" *ngIf="rowData.length==0">
+    <div>
+      <img src="assets/images/coming.jpeg" width="50%" />
+    </div>
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-lg-4 col-sm-12 cardspace" *ngFor="let tender of rowData">
+      <div class="card  wow fadeInUp">
+        <div class="card-header">
+          {{tender.title}}
+        </div>
+        <div class="card-body">
+          <div>
+
+            <!-- <h6 class="descriptionheading">description :</h6> -->
+            <div>
+
+              <!-- <h6 class="descriptionheading">description :</h6> -->
+              <p class="descriptionparagraph txt-justify"><span style="padding-left:30px"></span>{{tender.discription}}</p>
+              <div><label class="startdate">Start Date :{{tender.start_date|date:'short'}}</label></div>
+              <div><label>End Date :{{tender.end_date| date :'short'}}</label>
+              </div>
+            </div>
+            <button class="button">
+              <a href={{tender.tender_link}} target="_blank" class="card-link">Get Start</a>
+            </button>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- <button type="button" class="button" style="float: left;">{{tender.tender_link}}Get Start</button> -->

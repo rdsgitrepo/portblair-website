@@ -1,0 +1,109 @@
+<div class="card card-primary h-100">
+    <div class="row bg-white p-3">
+        <div class="col-12">
+            <div class="section-heading wow fadeInUp  rbnWidth" data-wow-delay="0s">
+                <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.contact_form}}</span></p>
+            </div>
+        </div>
+    <div class="card-body p-10">
+        <div class="row">
+            <div class="col-md-2 col-sm-12"></div>
+            <div class="col-md-8 col-sm-12">
+                <div class="card">
+                    <div class="card-header cardheader">
+                        <p class="card-title cardtitle wow fadeInUp"><span style="font-size:20px;font-weight:500">Contact Form</span></p>
+                    </div>
+                    <!-- /.card-header -->
+                    <div class="card-body">
+                        <div>
+                            <form [formGroup]="formGroup">
+                                <div class="form-group">
+                                    <div class="row">
+                                        <div class="col-12 wow fadeInUp mb-30">
+                                            <label for="name">Name<span class="mandatory-star star">*</span>:</label>
+                                            <input type="text" class="form-control" placeholder="Enter Name"
+                                                formControlName="name"
+                                                [ngClass]="{ 'is-invalid': submitted && f['name'].errors }" />
+                                            <div *ngIf="submitted && f['name'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['name']['errors']['required']">Name is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-lg-6 wow fadeInUp mb-3">
+                                            <label for="name">Mobile<span class="mandatory-star star">*</span>:</label>
+                                            <input 
+                                            type="text" 
+                                            name="message-name" 
+                                            class="form-control"
+                                            placeholder="Enter Number" 
+                                            formControlName="mobile"
+                                            oninput="this.value = this.value.replace(/[^0-9]/g, '').replace(/(\..*?)\..*/g, '$1').replace(/^0[^.]/, '0');"
+                                            maxlength="10"
+                                            [ngClass]="{ 'is-invalid': submitted && f['mobile'].errors }">
+                                            <div *ngIf="submitted && f['mobile'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['mobile']['errors']['required']">Mobile number is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-lg-6 wow fadeInUp mb-3">
+                                            <label for="name">Email<span class="mandatory-star star">*</span>:</label>
+                                            <input type="email" name="email" class="form-control"
+                                                placeholder="Enter Email" formControlName="email"
+                                                [ngClass]="{ 'is-invalid': submitted && f['email'].errors }">
+                                            <div *ngIf="submitted && f['email'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['email']['errors']['required']">Email is required</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 wow fadeInUp mb-30">
+                                            <label for="name">Description<span
+                                                    class="mandatory-star star">*</span>:</label>
+                                            <textarea name="description" class="form-control" placeholder="Description" formControlName="description" id="description"
+                                                [ngClass]="{ 'is-invalid': submitted && f['description'].errors }"  maxlength="5000" (keyup)="discriptionlength()"  (focusout)="lengthReset()"></textarea>
+                                                <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                                            <div *ngIf="submitted && f['description'].errors" class="invalid-feedback">
+                                                <div *ngIf="f['description']['errors']['required']">Description is
+                                                    required</div>
+                                                    <div *ngIf="f['description']['errors']['maxlength']">
+                                                        Please enter a valid value within the character limit.</div>
+                                            </div>
+                                        </div>
+                                        <re-captcha
+                                            (resolved)="resolvedCaptcha($event)"
+                                            [siteKey]="token"
+                                        ></re-captcha>
+                                        <div class="col-12 text-center wow fadeInUp">
+                                            <div style="text-align: center;">
+                                                <button type="submit" class="btn  btn-lg" id="submitbtn"
+                                                    (click)="submit(formGroup.value)">{{buttonName}}</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                <!-- <div class="card card-primary col-md-12 col-sm-12" style="margin-top: 40px;">
+                    <div class="card-header">
+                    <h5 class="card-title">Contact Form List</h5>
+                    </div>
+                    <div class="card-body">
+                    <ag-grid-angular
+                        style="height: 300px"
+                        class="ag-theme-alpine"
+                        [rowData]="rowData"
+                        [columnDefs]="columnDefs"
+                        rowSelection="multiple"
+                        [animateRows]="true"
+                        [pagination]="true"
+                        [frameworkComponents]="frameworkComponents"
+                        (gridReady)="onGridReady($event)"
+                    >
+                    </ag-grid-angular>
+                    </div>
+                </div> -->
+            </div>
+
+        
+        </div>
+</div>
+    </div>
+</div>

@@ -1,0 +1,54 @@
+<div style="padding:3%">
+  <!-- <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+  <h4><span class="ms-2 title">Board Of Directors Of PBSPL</span></h4>
+</div> -->
+  <!-- <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+  <h4><span class="ms-2  title">Board Of Directors Of PBSPL</span></h4>
+</div> -->
+  <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+    <h6 class="ribbon wow fadeInRight" data-wow-delay="0s"><span>{{languageData?.menu_list?.board_of_directors_of_pbspl}}</span></h6>
+  </div>
+</div>
+<div class="row" *ngFor="let d of chairman" class="col-sm-3 text-center">
+  <h4 style="padding-top:30px !important;">{{d.role}}</h4>
+  <div class="card hexagon ">
+
+    <img [src]="aapi.downloadFileByFileIdAndType(d?.id, 'BOARD_OF_DIRECTORS')" alt=""  class="avatar" >
+    <!-- <hr>
+      <label class="name">Shri.Keshav Chandra, IAS</label> -->
+  </div>
+  <div class="name div">{{d.name}}</div>
+  <label class="chairman">
+    {{d.designation}}
+  </label>
+
+</div>
+<h4>BOARD OF DIRECTORS</h4>
+<div class="row ">
+  <div *ngFor="let d of boardofdirectors" class="col-md-3 col-lg-3 text-center">
+    <div class="card hexagon">
+      <img [src]="aapi.downloadFileByFileIdAndType(d?.id, 'BOARD_OF_DIRECTORS')" alt=""  class="avatar" >
+      <!-- <img class="crd" src="assets/img/directors/person1.png" alt="..."> -->
+      <!-- <hr>
+      <label class="name">Shri.Keshav Chandra, IAS</label> -->
+    </div>
+    <div class="name div">{{d.name}}</div>
+    <label class="chairman">
+      {{d.designation}}
+    </label>
+
+  </div>
+</div>
+<div *ngFor="let d of ceo" class="col-sm-3 text-center">
+  <h4 class="ceo">{{d.role}}</h4>
+  <div class="card hexagon">
+    <img [src]="aapi.downloadFileByFileIdAndType(d?.id, 'BOARD_OF_DIRECTORS')" alt=""  class="avatar" >
+    <!-- <hr>
+      <label class="name">Shri.Keshav Chandra, IAS</label> -->
+  </div>
+  <div class="name div">{{d.name}}</div>
+  <label class="chairman">
+    {{d.designation}}
+  </label>
+
+</div>

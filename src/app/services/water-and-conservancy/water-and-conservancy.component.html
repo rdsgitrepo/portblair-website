@@ -1,0 +1,240 @@
+<div class="card card-primary h-100 newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.water_and_conservancy}}</span></p>
+    </div>
+
+    <div class="card-body">
+        <ul class="nav nav-tabs" id="myTab" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="current-tab" data-bs-toggle="tab" data-bs-target="#current" type="button" role="tab" aria-controls="current" aria-selected="true" (click)="backToCurrentSelection()">{{languageData?.menu_list?.current_bill}}</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="history-tab" data-bs-toggle="tab" data-bs-target="#history" type="button" role="tab" aria-controls="history" aria-selected="false" (click)="backToHistorySelection()">{{languageData?.menu_list?.history}}</button>
+            </li>
+        </ul>
+
+        <div class="tab-content mt-5">
+            <div class="tab-pane active" id="current" role="tabpanel" aria-labelledby="current-tab">
+                <form>
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label class="label" for="citizenId">{{languageData?.menu_list?.citizen_id}}<span class="mandatory-star">*</span>:</label>
+                                <input
+                                type="text"
+                                placeholder="Enter Citizen Id"
+                                id="citizenId"
+                                name="citizenId"
+                                class="input"
+                                required
+                                [(ngModel)]="citizenId"
+                                />
+                                <!-- Validation Message -->
+                                <div *ngIf="showCitizenError" class="text-danger mt-2">
+                                    Please enter a valid Citizen ID
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 getbtn">
+                                <button class="btn get-button" (click)="getPropertyData()">{{languageData?.menu_list?.get}}</button>
+                            </div>
+                        </div>                       
+                    </div>
+
+                    <!-- No Data Message for Current Tab -->
+                    <div *ngIf="noWaterData" class="alert alert-warning mt-3">
+                        No water and conservancy data found for the entered Citizen ID. Please enter a valid Citizen ID.
+                    </div>
+                    
+                    <div class="list-group listdiv" style="margin-left: auto;margin-right: auto;margin-top: 5%;" *ngIf="showPaymentForm && !showReceipt && waterConservancyData">
+                        <li class="list-group-item " style="background-color: #eceef1;">
+                          {{languageData?.menu_list?.bill_number}}:
+                            <span class="badge rounded-pill bg-primary float-end">{{waterConservancyData?.billNumber}} </span>
+                        </li>
+                        <li class="list-group-item" style="background-color: #eceef1;">
+                          {{languageData?.menu_list?.citizen_id}}:
+                            <span class="badge rounded-pill bg-primary float-end">{{waterConservancyData?.citizenId}}</span>
+                        </li>
+                        <li class="list-group-item" >
+                          {{languageData?.menu_list?.mobile}}
+                            <span class="float-end">
+                              <input 
+                                type="text" 
+                                placeholder="Enter Mobile"      
+                                id="mobile"
+                                name="mobile"
+                                class=""
+                                required=""
+                                [(ngModel)]="waterConservancyData.mobileNumber"                
+                                />
+                            </span>
+                          </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.conservancy_arrears}}
+                        <span class="float-end">{{waterConservancyData?.conservancyArrears}} </span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.conservancy_interest}}
+                          <span class="float-end">{{waterConservancyData?.conservancyInterest}}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.conservancy_charges}}
+                          <span class="float-end">{{waterConservancyData?.conservancyCharges}}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.previously_paid}}
+                          <span class="float-end">{{waterConservancyData?.previouslyPaidAdvance }}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.water_arrears}}
+                          <span class="float-end">{{waterConservancyData?.waterArrears }}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.water_charges}}
+                          <span class="float-end">{{waterConservancyData?.waterCharges }}</span>
+                        </li>
+                        <li class="list-group-item ">
+                          {{languageData?.menu_list?.water_connections_count}}
+                          <span class="float-end">{{waterConservancyData?.waterConnectionsCount }}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.water_interest}}
+                          <span class="float-end">{{waterConservancyData?.waterInterest}}</span>
+                        </li>
+                        <li class="list-group-item">
+                          {{languageData?.menu_list?.total_payable_amount}}
+                          <span class="float-end">{{waterConservancyData?.totalPayable }}</span>
+                        </li>
+                        
+                        <div class="btndiv">
+                          <button style="padding:0px;">
+                            <button type="button" class="btn-updated-pbmc btn" (click)="processPayment(waterConservancyData, $event)">{{languageData?.menu_list?.make_payment}}</button>
+                          </button>
+                        </div>
+                    </div>
+
+                    <!-- ✅ Receipt Table (shown after payment success) -->
+                    <div *ngIf="showReceipt" class="mt-5">
+                      <div style="font-family: Arial, sans-serif; margin: 40px; background-color: #f8f9fa;">
+                        <div style="background: #fff; border: 1px solid #ddd; padding: 30px; max-width: 700px; margin: auto; box-shadow: 0 0 8px rgba(0,0,0,0.1);">
+                          <h2 style="text-align: center; color: #2c3e50; margin-top: 0;">Port Blair Smart City</h2>
+                          <h3 style="text-align: center; color: #2c3e50; margin-bottom: 10px;">Water And Conservancy Receipt</h3>
+                          <hr style="border: none; border-top: 1px solid #ccc;">
+
+                          <table style="width: 100%; border-collapse: collapse; margin-top: 20px;">
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">ULB ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.ulbId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Citizen ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.citizenId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Bill Number</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.billNumber}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Receipt ID</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.receiptId}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Receipt Date</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.receiptDate}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Amount Paid</th><td style="border: 1px solid #ccc; padding: 10px;">₹ {{(receiptData?.amountPaid / 100).toFixed(2)}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Payment Mode</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.paymentMode}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Mobile No.</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.mobileNumber}}</td></tr>
+                            <tr><th style="border: 1px solid #ccc; padding: 10px; text-align: left; background-color: #e9ecef;">Owner Name</th><td style="border: 1px solid #ccc; padding: 10px;">{{receiptData?.ownerName}}</td></tr>
+                          </table>
+
+                          <div style="margin-top: 30px; text-align: center; font-size: 0.9em; color: #555;">
+                            <p style="margin: 5px 0; color: green; font-weight: bold;">Payment Successful ✅</p>
+                            <p style="margin: 5px 0;">This is a computer-generated receipt and does not require a signature.</p>
+                            <p style="margin: 5px 0;">For more details, visit 
+                              <a href="https://portblairsmartcity.com/" target="_blank" style="color: #007bff; text-decoration: none;">www.portblairsmartcity.com</a>
+                            </p>
+
+                            <!-- ✅ Print Button -->
+                            <button (click)="print(receiptData)" class="btn btn-primary mt-3">
+                              <i class="fa fa-print"></i> Print Receipt
+                            </button>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                </form>  
+            </div>
+
+            <div class="tab-pane" id="history" role="tabpanel" aria-labelledby="history-tab">
+                <form>
+                    <div class="form-group">
+                        <div class="row mt-5">
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label class="label" for="citizenId">{{languageData?.menu_list?.citizen_id}}<span class="mandatory-star">*</span>:</label>
+                                <input
+                                type="text"
+                                placeholder="Enter Citizen Id"
+                                id="citizenId"
+                                name="citizenId"
+                                class="input"
+                                required
+                                [(ngModel)]="citizenId"
+                                />
+                                <!-- Validation Message -->
+                                <div *ngIf="showHistoryError" class="text-danger mt-2">
+                                    Please enter a valid Citizen ID
+                                </div>
+                            </div>
+
+                            <div class="col-md-4 getbtn">
+                                <button class="btn get-button" (click)="getPropertytaxPaymentHistory()">{{languageData?.menu_list?.get_history}}</button>
+                            </div>
+                        </div>                       
+                    </div>
+                </form>
+
+                <!-- No Payment History Message -->
+                <div *ngIf="noPaymentHistory" class="alert alert-info mt-3">
+                    No payment history found for the entered Citizen ID.
+                </div>
+                
+                <div class="table-container" *ngIf="paymentHistory && paymentHistory.length > 0"> 
+                  <div class="row" >
+                    <div class="col-md-5 history" *ngFor="let ele of paymentHistory" >             
+                      <div class="card"   >
+                        <table class="historytable">
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.citizen_id}}</th>
+                            <td class="tabledata">{{ele?.citizenID}} </td>
+                          </tr>
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.owner_name}}</th>
+                            <td class="tabledata"> {{ele?.name}} </td>
+                          </tr>
+                          
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.bill_number}} </th>
+                            <td class="tabledata">{{ele?.billNumber}}</td>
+                          </tr>
+              
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.receipt_id}} </th>
+                            <td class="tabledata">{{ele?.receiptId}} </td>
+                          </tr>
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.financial_year}} </th>
+                            <td class="tabledata">{{ele?.financialYear}}</td>
+                          </tr>
+              
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.payment_date}}</th>
+                            <td class="tabledata">{{ele?.paymentDate}} </td>
+                          </tr>
+              
+                          <tr class="tablerow">
+                            <th class="tableheader">{{languageData?.menu_list?.bill_amount}}</th>
+                            <td class="tabledata">{{ele?.billAmount}} </td>
+                          </tr>
+                        </table>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+            </div>        
+          </div>
+    </div>
+</div>
+
+<!-- Spinner -->
+<div class="d-flex justify-content-center margin-top">
+  <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;margin-top: 50px;" *ngIf="loader.isLoading$ | async">
+    <span class="visually-hidden">Loading...</span>
+  </div>
+</div> 
+<!-- /Spinner -->

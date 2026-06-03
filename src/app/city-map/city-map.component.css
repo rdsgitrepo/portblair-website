@@ -1,0 +1,34 @@
+pdf-viewer {
+
+    height: 2000px;
+    width:100%;
+
+}
+.pdf-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background-color: #f2f2f2;
+    padding: 10px;
+  }
+  
+  .pdf-header-title {
+    font-size: 20px;
+    font-weight: bold;
+  }
+  
+  .pdf-header-icons {
+    display: flex;
+    align-items: center;
+  }
+  
+  .pdf-header-icon {
+    font-size: 24px;
+    cursor: pointer;
+    margin-left: 10px;
+  }
+
+  iframe {
+    overflow: hidden;
+  }
+  

@@ -1,0 +1,110 @@
+<!-- <div id="preloader">
+  <div class="loader"></div>
+</div> -->
+
+<div class="spinner text-center" *ngIf="spinner.isLoading">
+  <div class="spinner-inner">
+
+  </div>
+  <div class="pt-5">Loading...</div>  
+</div>
+
+<div [ngClass]="{blur: spinner.isLoading}">
+  <router-outlet ></router-outlet>
+</div>
+
+
+
+<!-- 
+<app-admin-dashboard *ngIf="showAdminDashBoard"></app-admin-dashboard>
+<app-login *ngIf="showLoginDashBoard"></app-login>
+<app-user-dashboard *ngIf="showUserDashBoard"></app-user-dashboard> -->
+
+<!-- <div [ngClass]="{blur: spinner.isLoading}">
+  <router-outlet ></router-outlet>
+</div> -->
+
+
+<!-- <ng-http-loader 
+    [backdrop]="false"
+    [backgroundColor]="'black'"
+    [debounceDelay]="100"
+    [extraDuration]="300"
+    [minDuration]="300"
+    [backdropBackgroundColor]="'#777777'"
+    [spinner]="spinkit.skThreeBounce">
+</ng-http-loader> -->
+
+<!-- <app-header></app-header>
+
+<div id="zoom">
+  <router-outlet ></router-outlet>
+</div>
+
+<app-footer></app-footer> -->
+
+
+
+
+  <!-- Button trigger modal -->
+  <button [hidden]="true" id="adminLoginButton" type="button" class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#adminLoginModal">
+    Login Modal
+  </button>
+  
+  <!-- Modal -->
+  <div class="modal fade" id="adminLoginModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true" >
+    <div class="modal-dialog ">
+      <div class="modal-content ">
+
+        <div class="modal-body">
+          <div class="container">
+            <div class="row justify-content-center">
+                <div class="col-md-12 col-lg-12">
+                    <div class="card p-4 card-bg text-center position-relative">
+                        <div><img src="./assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" class=" text-start" style="width:40%; height: auto;"></div>
+                        <span class="backHome"><a href="index.html"><i class="fas fa-home fa-lg"></i></a></span>
+                        <h4 class="mb-3">Admin-Login</h4>
+                        <form #form="ngForm" (ngSubmit)="login(form)" action="index.html" class="needs-validation text-start" novalidate>
+                            <div class="row g-3">
+                                <div class="col-12">
+                                    <label for="username" class="form-label">Username</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                                        <input type="text"  name="username"  class="form-control" id="username" placeholder="Username" ngModel required="">
+                                        <div class="invalid-feedback"> Your username is required. </div>
+                                    </div>
+                                </div>
+                                <div class="col-12">
+                                    <label for="password" class="form-label">Password</label>
+                                    <div class="input-group has-validation">
+                                        <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                                        <input type="password"  name="password"  class="form-control" id="password" placeholder="Password" ngModel required="">
+                                        <div class="invalid-feedback"> Your Password is required. </div>
+                                    </div>
+                                </div>
+                                <div class="form-group">
+                                    <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                                </div>
+                                <div class="form-group mt-3">
+                                    <div class="col-12 text-md-right d-flex justify-content-end">
+                                        <a href="#" class="text-dark">Forgot Password</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                    <p class="w-100 text-center text-white mt-2">— Or Don't have an account? —</p>
+                    <div class="social d-flex text-center justify-content-center">
+                        <a href="https://pbmc.gov.in/portblair/newRegistration" target="_blank" class="px-2 py-2 me-md-1 rounded"><span
+                                class="ion-logo-facebook mer-2"></span> Register</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        </div>
+        <div class="modal-footer">
+          <button [hidden]="true" id="adminLoginModalClose" type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+        </div>
+      </div>
+    </div>
+  </div>

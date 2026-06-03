@@ -1,0 +1,95 @@
+<div class="card card-primary tendermaincard spaceForCards">
+  <div class="card-header">
+    <p class="card-title  wow fadeInUp"><span style="font-size:20px;font-weight:500">Tenders</span></p>
+  </div>
+
+  <div class="card-body">
+    <section class="ftco-section">
+      <div class="container">
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+          <div class="form-group">
+            <div class="row wow fadeInUp">
+              <div class="col-md-4 col-lg-4 col-sm-12">
+                <label for="text">Title<span class="mandatory-star">*</span></label><br>
+                <input type="text" class="form-Control inputspace" formControlName="title" placeholder=" Enter title"
+                  [ngClass]="{'is-invalid': submitted && f['title'].errors}" maxlength="1000">
+                <div *ngIf="submitted && f['title'].errors" class="invalid-feedback">
+                  <div *ngIf="f['title']['errors']['required']">Title is required</div>
+                </div>
+              </div>
+              <div class="col-md-4 col-lg-4 col-sm-12">
+                <label for="fromdate">Start Date:</label><br>
+                <input type="datetime-local" class="form-Control inputspace" formControlName="start_date"
+                  [ngClass]="{'is-invalid': submitted && f['start_date'].errors}">
+                <!-- <div *ngIf="submitted && f['start_date'].errors" class="invalid-feedback">
+                  <div *ngIf="f['start_date']['errors']['required']">Start Date is required</div>
+                </div> -->
+              </div>
+              <div class="col-md-4 col-lg-4 col-sm-12">
+                <label>End Date :</label><br>
+                <input type="datetime-local" class="form-Control inputspace" formControlName="end_date"
+                  [ngClass]="{'is-invalid': submitted && f['end_date'].errors}"
+                  [min]="formGroup.get('start_date')?.value">
+                <!-- <div *ngIf="submitted && f['end_date'].errors" class="invalid-feedback">
+                  <div *ngIf="f['end_date']['errors']['required']">End Date is required</div>
+                </div> -->
+              </div>
+            </div>
+
+            <div class="row wow fadeInUp rowdiv">
+              <div class="col-md-12 col-lg-12 col-sm-12">
+                <label for="discription" class="ionlabel">Description :</label>
+                <textarea type="text" class="form-control inputspace" placeholder=" Enter description"
+                  formControlName="discription"
+                  [ngClass]="{ 'is-invalid': submitted && f['discription'].errors }" maxlength="5000" (keyup)="discriptionlength()"  (focusout)="lengthReset()"></textarea>
+                  <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                  <!-- <div *ngIf="submitted && f['discription'].errors" class="invalid-feedback">
+                  <div *ngIf="f['discription']['errors']['required']"> Description is required</div>
+                </div> -->
+              </div>
+            </div>
+
+            <div class="row wow fadeInUp rowdiv">
+              <div class="col-md-8 col-lg-8 col-sm-12">
+                <label for="tendersitelink">Tender Site Link :</label><br>
+                <input type="text" class="form-Control inputspace" formControlName="tender_link"
+                  placeholder=" Enter tender site link"
+                  [ngClass]="{'is-invalid': submitted && f['tender_link'].errors}">
+                <!-- <div *ngIf="submitted && f['tender_link'].errors" class="invalid-feedback">
+                  <div *ngIf="f['tender_link']['errors']['required']">Tender site link is required</div>
+                </div> -->
+              </div>
+              <div class="col-md-2 col-lg-2 col-sm-12">
+                <label for="status">Status :</label>
+                <select class="form-control inputspace" id="status" formControlName="status">
+                  <option value="ACTIVE">ACTIVE</option>
+                  <option value="INACTIVE">INACTIVE</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="row wow fadeInUp btndiv">
+              <div class="col-md-12 mt-12 col-sm-12">
+                <button type="submit" class="btn btn-primary" id="submitbtn" >{{button}}</button>
+              </div>
+            </div>
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- AG-GRID -->
+<div class="card card-primary tendermaincard">
+  <div class="card-header">
+    <p class="card-title"> <span style="font-size:20px;font-weight:500">List of Tenders</span></p>
+  </div>
+  <!-- /.card-header -->
+  <div class="card-body aggridcss">
+    <ag-grid-angular style="height: 500px;width:100%" class="ag-theme-alpine" [rowData]="rowData" [columnDefs]="columnDefs"
+      rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+      (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+  </div>
+</div>

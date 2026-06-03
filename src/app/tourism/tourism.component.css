@@ -1,0 +1,70 @@
+
+image{
+    align-items: center;
+}
+.row{
+    margin-top:15px;
+}
+
+.name{
+    text-align: center;
+  
+}
+
+.modal-content{
+    background-color: #f0f6f6;
+    margin: auto;
+    padding: 20px;
+    border: 1px solid #888;
+    width: 120%;
+    border-radius: 15px;
+    border-color: black;
+    
+}
+.close{
+    float: right;
+    margin-left: 95%;
+    border-radius: 8px;
+    cursor:pointer ;
+     color:red;   
+     width: 16%; 
+     
+}
+
+  .images{
+    height: 200px;
+    margin: 8px;
+    text-align: justify;
+   
+  }
+.imageDescription{
+    padding: 10px;
+    font-size: 21px;
+}
+
+.modalImage{
+    padding: 10px;
+    padding-top:50px;
+    text-align: justify;
+}
+
+.image-container {
+    height: 300px;
+    margin: 4px;
+    margin-left: 75px;
+    margin-top: 28px
+  }
+  
+  .image-container img {
+    width: 100%; 
+    height: 80%; 
+    object-fit: cover; 
+  }
+
+  .rbnWidth{
+    margin-left: 70px !important;
+    margin-right:70px;
+  }
+
+  
+  

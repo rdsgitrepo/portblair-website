@@ -1,0 +1,133 @@
+<div class="card card-primary newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title  wow fadeInUp"><span style="font-size:20px;font-weight:500">News Creation</span></p>
+    </div>
+    <div class="card-body">
+        <div class="container">
+            <div class="col-12 col-lg-4" style="width:32%">
+                <label for="type">Type <span class="mandatory-star">*</span>:</label>
+                <select name="type" 
+                     class="form-control"
+                     id="type"
+                     [ngClass]="{'is-invalid':submitted && selectedValue ==''}"
+                     [(ngModel)]="selectedValue">
+                    <option value="" hidden>Regular</option>
+                    <option value="REGULAR">Regular</option>
+                    <option value="POPULAR">Popular</option>
+                </select>
+                <div *ngIf="submitted && (selectedValue == '')" style="color: #df4554;">
+                    <div>Type is required</div>
+                </div>
+            </div>
+            <form [formGroup]="formGroup" >
+                <div class="form-group">
+                    <div class="row wow fadeInUp">
+                        <div class="col-md-8 col-lg-8 col-sm-12">
+                            <label for="name">Title <span class="mandatory-star">*</span>:</label>
+                            <input name="title" id="title" class="form-control" placeholder="Enter Title"
+                                formControlName="title" maxlength="1000"
+                                [ngClass]="{ 'is-invalid': submitted && (f['title'].value == '') }" />
+                            <div *ngIf="submitted && (f['title'].value == '')" class="invalid-feedback">
+                                <div *ngIf="submitted && (f['title'].value == '')">Title is required</div>
+                            </div>
+                        </div>
+                    
+                        <div class="col-md-4 col-lg-4 col-sm-12">
+                            <label for="photo">Photo :</label>
+                            <input type="file" name="photo" id="vehiclePhoto" class="form-control"
+                                placeholder="Select File" formControlName="photo" 
+                                (change)="onPhotoChange($event)"
+                                [ngClass]="{ 'is-invalid': submitted && (f['photo'].value == '') }">
+                            <!--accept="image/jpeg, image/png, "
+                                 <div *ngIf="submitted && (f['photo'].value == '')" class="invalid-feedback">
+                                <div *ngIf="submitted && (f['photo'].value == '')">Photo is required</div>
+                            </div> -->
+                        </div>
+                        <!-- <div class="col-md-3 col-lg-3 col-sm-12">
+                            <label for="datetime">Date:<span class="mandatory-star">*</span>:</label>
+                            <input type="datetime-local" class="form-control  inputspace" formControlName="date"
+                                [ngClass]="{ 'is-invalid': submitted && (f['date'].value == '') }">
+                            <div *ngIf="submitted && (f['date'].value == '')" class="invalid-feedback">
+                                <div *ngIf="submitted && (f['date'].value == '')">Date is required</div>
+                            </div>
+                        </div> -->
+                    </div>
+
+                        <!-- <div class="col-md-4 col-lg-4 col-sm-12">
+                            <label for="datetime">Date:<span class="mandatory-star">*</span>:</label>
+                            <input type="datetime-local" class="form-control  inputspace" formControlName="date"
+                                [ngClass]="{ 'is-invalid': submitted && (f['date'].value == '') }">
+                            <div *ngIf="submitted && (f['date'].value == '')" class="invalid-feedback">
+                                <div *ngIf="submitted && (f['date'].value == '')">Date is required</div>
+                            </div>
+                        </div> -->
+                        
+                        <div class="row wow fadeInUp rowdiv">
+                            <div class="col-md-12 col-lg-12 col-sm-12">
+                                <label for="description" class="ionlabel">Short Description :</label>
+                                <textarea type="text" class="form-control inputspace" placeholder=" Enter description"
+                                    formControlName="short_description" maxlength="1500" (keyup)="shortdiscription()" (focusout)="slengthReset()"
+                                    [ngClass]="{ 'is-invalid': submitted && f['short_description'].errors }"></textarea>
+                                    <div *ngIf="slen" class="text-end"> Remaining characters : {{slen}}</div>
+                                <!-- <div *ngIf="submitted && f['short_description'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['short_description']['errors']['required']"> Short description is
+                                        required</div>
+                                </div> -->
+                            </div>
+                        </div>
+                        <div class="row wow fadeInUp rowdiv">
+                            <!-- <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label for="datetime">Date:<span class="mandatory-star">*</span>:</label>
+                                <input type="datetime-local" class="form-control  inputspace" formControlName="date"
+                                    [ngClass]="{ 'is-invalid': submitted && (f['date'].value == '') }">
+                                <div *ngIf="submitted && (f['date'].value == '')" class="invalid-feedback">
+                                    <div *ngIf="submitted && (f['date'].value == '')">Date is required</div>
+                                </div>
+                            </div> -->
+                            <div class="row wow fadeInUp rowdiv">
+                                <div class="col-md-12 col-lg-12 col-sm-12">
+                                    <label for="description" class="ionlabel">Long Description :</label>
+                                    <textarea type="textarea" class="form-control inputspace"
+                                        placeholder=" Enter description" formControlName="long_description" maxlength="5000" (keyup)="longdiscription()" (focusout)="lengthReset()"
+                                        [ngClass]="{ 'is-invalid': submitted && f['long_description'].errors }"></textarea>
+                                        <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                                    <div *ngIf="submitted && f['long_description'].errors" class="invalid-feedback">
+                                        <div *ngIf="f['long_description']['errors']['required']">Long description is
+                                            required</div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                        
+
+                            <div class="col-md-2 col-lg-2 col-sm-12">
+                                <label for="status">Status :</label>
+                                <select class="form-control inputspace" id="status" formControlName="status">
+                                    <option value="ACTIVE">ACTIVE</option>
+                                    <option value="INACTIVE">INACTIVE</option>
+                                </select>
+                            </div>
+                        </div>
+                </div>              
+            </form>
+            <div class="row wow fadeInUp btndiv">
+                <div class="col-md-12 mt-12 col-sm-12">
+                    <button type="submit" class="btn btn-primary" id="submitbtn"   (click)="onSubmit(formGroup.value)">{{buttonName}}</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- AG-GRID -->
+<div class="card card-primary newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500">List of News Creation</span></p>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body aggridcss">
+        <ag-grid-angular style="height: 850px" class="ag-theme-alpine" [rowData]="rowData" [columnDefs]="columnDefs"
+            rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+            (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+    </div>
+</div>

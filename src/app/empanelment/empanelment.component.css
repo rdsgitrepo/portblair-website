@@ -1,0 +1,55 @@
+
+
+.card-header{
+    background-color:#2E4B83 !important;
+    color: white;
+}
+.card-title{
+    color: white;
+}
+
+
+/* cards css */
+.cardspace{
+    margin-top: 2%;
+}
+
+.startdate{
+text-align: start;
+}
+.enddate{
+float: right;
+}
+.descriptionheading{
+    margin-top: 2%;
+}
+
+.button{
+    background-color:#FD9C17;
+    color:black;
+    float:right;
+    border-radius: 5%;
+    margin-left: 5px;
+}
+.card-link{
+color: rgb(10, 10, 10);
+
+}
+
+.withoutContent{
+    padding-top:20px;
+    padding-bottom:20px;
+    font-size: 20px;
+    color:#2E4B83;
+    margin-left: 350px !important;;
+    margin-right:300px!important;
+    margin-top:50px;
+    background-color: rgb(241, 243, 243);
+    text-align: center;
+   
+  }
+
+  .rbnWidth{
+    margin-left:37px;
+    margin-right:37px;
+  }

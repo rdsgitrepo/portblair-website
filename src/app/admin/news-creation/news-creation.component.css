@@ -1,0 +1,29 @@
+.card-header{
+    background-color:#2E4B83;  
+}
+.card-title{
+  color: white;
+}
+#submitbtn{
+    text-align: center;
+    background-color:  #FD9C17 !important;
+    margin-top: 20px;
+    }
+.btndiv{
+    margin-top: 2%;
+    text-align: center;
+ }
+ .rowdiv{
+     margin-top: 3%;  
+ }
+ .newsupdatemaincard{
+    
+    margin-top: 15px;
+}
+
+.inputspace{
+    padding-inline-start: 5px; 
+}
+.ftco-section {
+    padding: 2rem 0;
+}

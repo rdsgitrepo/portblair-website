@@ -1,0 +1,12 @@
+.card-header{
+    background-color:#2E4B83!important;
+    color: white;
+}
+.card-title{
+    color:white;
+}
+#submitbtn{
+    text-align: center;
+    background-color:  #FD9C17 !important;
+    margin-top: 2px;
+    }

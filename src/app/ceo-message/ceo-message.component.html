@@ -1,0 +1,53 @@
+<div class="card card-primary tendermaincard" >
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500">Message From CEO</span></p>
+    </div>
+
+    <div class="card-body">
+        <!-- <section class="ftco-section"> -->
+            <div class="container">
+
+                <form [formGroup]="formGroup">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-12 col-lg-12">
+                                <label for="message">Message <span class="mandatory-star">*</span>:</label>
+                                <textarea type="text" class="form-control inputspace" placeholder=" Enter message"
+                                    formControlName="message" maxlength="5000" (keyup)="descriptionLength()" (focusout)="lengthReset()"
+                                    [ngClass]="{ 'is-invalid': submitted && f['message'].errors }"></textarea>
+                                    <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                                    <div *ngIf="submitted && f['message'].errors" class="invalid-feedback">
+                                    <div *ngIf="f['message']['errors']['required']"> description is required</div>
+                                    </div>
+                            </div>
+                            <div class="row"class="grid">
+                            <div class="col-md-2 col-lg-12 mt-4 wow fadeInUp"style="text-align:center">                 
+                                <button class="btn btn-primary" type="submit" (click)="onSubmit(formGroup.value)" id="submitbtn">Submit</button>
+                              </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </form>
+            </div>
+    </div>
+</div>
+
+<div class="card card-primary tendermaincard">
+    <div class="card-header">
+      <p class="card-title"> <span style="font-size:20px;font-weight:500">List of Messages</span></p>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body aggridcss">
+      <ag-grid-angular style="height: 500px" 
+         class="ag-theme-alpine"
+         [rowData]="rowData"
+         [columnDefs]="columnDefs"
+         rowSelection="multiple"
+         [animateRows]="true"
+         [pagination]="true"
+         [frameworkComponents]="frameworkComponents"
+         (gridReady)="onGridReady($event)">
+      </ag-grid-angular>
+    </div>
+  </div>

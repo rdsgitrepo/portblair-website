@@ -1,0 +1,2506 @@
+/* You can add global styles to this file, and also import other style files */
+@import "~ag-grid-community/styles//ag-grid.css";
+@import "~ag-grid-community/styles//ag-theme-alpine.css";
+
+.colorForHeader{
+    color:aliceblue;
+  }
+
+.loginContent {
+  flex: 0 0 auto;
+  width: 95%;
+  margin-top: 5%;
+  margin-bottom: 5%;
+}
+
+.modal-header, .modal-footer {
+  background-color: #2E4B83;
+}
+
+.modal-title {
+  color: #fff;
+}
+
+.navbar {
+  background-color: #2e4b83 !important;
+}
+
+.closeBtn {
+  text-align: center;
+  margin-top: 1.5rem !important;
+  --bs-btn-color: #000;
+  --bs-btn-bg: #fd9c17;
+  --bs-btn-border-color: #0DCAF0;
+  --bs-btn-hover-color: #F0F8F1 !important;
+  --bs-btn-hover-bg: #abcfff;
+  --bs-btn-hover-border-color: #25CFF2;
+  --bs-btn-focus-shadow-rgb: 11, 172, 204;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #3DD5F3;
+  --bs-btn-active-border-color: #25CFF2;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #000;
+  --bs-btn-disabled-bg: #0DCAF0;
+  --bs-btn-disabled-border-color: #0DCAF0;
+  color: #000 !important;
+}
+
+.msg {
+  width: 100%;
+  text-align: center;
+  color: red;
+}
+
+.profileContent {
+  flex: 0 0 auto;
+  width: 95%;
+  margin-top: 6%;
+  margin-bottom: 6%;
+}
+
+.label {
+  color: #2E4B83;
+  font-weight: bold;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+}
+
+/* ------------------------Property List Items----------------------- */
+li {
+  font-weight: 500;
+  color: #000;
+}
+
+.listdiv {
+  width: 100%;
+  border: 2px solid #ABCFFF;
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 5%;
+}
+
+.list-group-item {
+  background-color: rgb(245 248 252 / 96%);
+}
+
+.icon {
+  color: #FD9C17;
+}
+
+.profileimg {
+  width: 6rem;
+  height: auto;
+  border-radius: 50%;
+}
+
+.headerText {
+  font-weight: 400;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+/* Responsive navbar container display */
+@media (max-width: 767.98px) {
+  .navbar > .container, .navbar > .container-fluid, .navbar > .container-sm, .navbar > .container-md, .navbar > .container-lg, .navbar > .container-xl, .navbar > .container-xxl {
+    display: block !important;
+    flex-wrap: wrap;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar > .container, .navbar > .container-fluid, .navbar > .container-sm, .navbar > .container-md, .navbar > .container-lg, .navbar > .container-xl, .navbar > .container-xxl {
+    display: block !important;
+  }
+}
+
+@media (min-width: 1200px) {
+  .navbar > .container, .navbar > .container-fluid, .navbar > .container-sm, .navbar > .container-md, .navbar > .container-lg, .navbar > .container-xl, .navbar > .container-xxl {
+    display: flex !important;
+  }
+}
+
+.social-media-icon {
+  width: 22px !important;
+  border-radius: 50%;
+  margin-right: 2px;
+  cursor: pointer;
+  margin-top: 0px;
+}
+
+.social-media-icon:hover {
+  transition: transform 0.5s ease;
+  transform: scale(1.3);
+}
+
+.social-media-label {
+  padding-top: 12%;
+}
+
+.header-nav-bg {
+  padding: 0px;
+  border: unset !important;
+  background-color: #2e4b83 !important;
+}
+
+.img_title {
+  --color: #fff;
+  --padding: 4px 8px;
+  background: rgb(183, 135, 71);
+}
+
+.custom-tooltip {
+  background-color: #333;
+  color: #fff;
+  padding: 4px 8px;
+}
+
+.nav-item-color {
+  color: black !important;
+  text-decoration: none !important;
+  color: aliceblue !important;
+}
+
+.nav-item-color:hover {
+  background-color: #abcfff !important;
+}
+
+.card-nav-item-color {
+  color: black !important;
+  text-decoration: none !important;
+}
+
+.card-nav-item-color:hover {
+  background-color: #abcfff !important;
+}
+
+.dropdown-menu-border {
+  border-radius: 0 !important;
+}
+
+.dropdown-item:hover {
+  background-color: #abcfff !important;
+  text-decoration: none !important;
+  color: aliceblue;
+}
+
+/* FIXED: Dropdown menu behavior - hide by default, show on hover for desktop */
+.dropdown-menu {
+  display: none;
+}
+
+.nav-item:hover .dropdown-menu {
+  display: block;
+}
+
+.dropdown-item:hover > .nav-item-color {
+  background-color: #abcfff !important;
+}
+
+.container-fluid.full-width {
+  width: auto;
+}
+
+.left {
+  float: left;
+  margin-right: 20px;
+  list-style: none;
+}
+
+.padding {
+  padding-left: 10px;
+}
+
+/* Mobile-first responsive design - UPDATED FOR SIDE DRAWER */
+.collapse:not(.show) {
+  display: block !important;
+}
+
+@media (max-width: 767.98px) {
+  .collapse:not(.show) {
+    display: none !important;
+  }
+  
+  /* Side drawer styles for mobile */
+  .navbar-collapse {
+    position: fixed;
+    top: 0;
+    left: -100%;
+    width: 280px;
+    height: 100vh;
+    background-color: #2e4b83;
+    z-index: 1050;
+    transition: left 0.3s ease;
+    overflow-y: auto;
+    padding: 20px 0;
+  }
+  
+  .navbar-collapse.show {
+    left: 0;
+  }
+  
+  .navbar-nav > li {
+    display: block;
+    width: 100%;
+  }
+  
+  .navbar-nav > .nav-item > a {
+    display: block;
+    width: 100%;
+    padding: 12px 20px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  
+  /* FIXED: Mobile dropdown styles - properly hide/show dropdowns */
+  .dropdown-menu {
+    position: static !important;
+    float: none;
+    width: 100%;
+    margin-top: 0;
+    border: none;
+    box-shadow: none;
+    background-color: rgba(0,0,0,0.2);
+    transform: none !important;
+    display: none !important; /* Hide dropdowns by default on mobile */
+  }
+  
+  /* Show dropdown when parent has show class (Bootstrap behavior) */
+  .dropdown.show .dropdown-menu,
+  .nav-item.show .dropdown-menu {
+    display: block !important;
+  }
+  
+  .dropdown-item {
+    padding: 8px 15px;
+    color: white;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  
+  .dropdown-toggle::after {
+    float: right;
+    margin-top: 8px;
+  }
+  
+  /* Close button for mobile menu */
+  .mobile-menu-close {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    color: white;
+    font-size: 24px;
+    background: none;
+    border: none;
+    z-index: 1051;
+  }
+  
+  /* Overlay for mobile menu */
+  .mobile-menu-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0,0,0,0.5);
+    z-index: 1049;
+    display: none;
+  }
+  
+  .mobile-menu-overlay.show {
+    display: block;
+  }
+  
+  /* FIXED: Ensure desktop dropdown behavior doesn't affect mobile when switching views */
+  .navbar-collapse .nav-item:hover .dropdown-menu {
+    display: none !important;
+  }
+  
+  .navbar-collapse .dropdown.show .dropdown-menu {
+    display: block !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .navbar-nav > li {
+    display: inline-block;
+  }
+  
+  .navbar-nav > .nav-item > a {
+    display: inline;
+  }
+  
+  /* Hide mobile-specific elements on desktop */
+  .mobile-menu-close,
+  .mobile-menu-overlay {
+    display: none !important;
+  }
+  
+  /* FIXED: Reset any mobile-specific styles that might persist */
+  .navbar-collapse {
+    position: static !important;
+    width: auto !important;
+    height: auto !important;
+    background-color: transparent !important;
+    padding: 0 !important;
+    overflow-y: visible !important;
+  }
+  
+  .dropdown-menu {
+    display: none;
+  }
+  
+  .nav-item:hover .dropdown-menu {
+    display: block;
+  }
+}
+
+.headerTextTop {
+  cursor: pointer !important;
+  color: white !important;
+  padding: 0px !important;
+  font-size: 12px !important;
+}
+
+.headerTextTop:hover {
+  color: black !important;
+}
+
+.visitors_count {
+  color: white !important;
+  padding: 5px !important;
+  font-weight: 500;
+}
+
+/* Enhanced responsive utilities */
+@media (max-width: 576px) {
+  .hide-on-small {
+    display: none !important;
+  }
+  
+  .main-header-li-sitemap,
+  .main-header-li-visitors,
+  .main-header-google-div,
+  .main-header-socmedia-div {
+    margin-left: 0 !important;
+    width: 100%;
+    text-align: center;
+  }
+  
+  .header-top-section .col-md-6,
+  .header-top-section .col-md-2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 8px;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .header-top-section {
+    padding: 5px 0;
+  }
+  
+  .header-top-section .container-fluid {
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  .header-top-section .col-md-6,
+  .header-top-section .col-md-2 {
+    width: 100%;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  .tiles-container {
+    justify-content: center;
+    gap: 8px;
+  }
+}
+
+/* Tablet responsive adjustments */
+@media (min-width: 768px) and (max-width: 1199.98px) {
+  .navbar-nav {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  
+  .nav-item {
+    margin: 2px;
+  }
+}
+
+/* Second Header Icons */
+.arrowIcon {
+  width: 15%;
+  margin-left: -9px;
+  margin-right: 5px;
+}
+
+.opparrow {
+  width: 17%;
+  margin-left: -9px;
+  margin-right: 5px;
+}
+
+.onlinearrow {
+  width: 10%;
+  margin-left: -9px;
+  margin-right: 5px;
+}
+
+.imparrow {
+  width: 10%;
+  margin-left: -9px;
+  margin-right: 5px;
+}
+
+.scrollable-content {
+  max-height: 400px;
+  overflow-y: auto;
+}
+
+.speak {
+  background-color: rgb(6, 6, 6);
+  width: 20px;
+}
+
+.languageborder {
+  text-decoration: none;
+  color: white;
+  padding: 5px !important;
+}
+
+.languageborder:hover {
+  background-color: #fff32a;
+  color: #000;
+}
+
+.header-area {
+  position: fixed !important;
+  top: 0;
+  width: 100%;
+  z-index: 1030;
+  background-color: #abcfff;
+}
+
+.dropdown-menu-container {
+  max-height: 200px;
+  overflow-y: auto;
+}
+
+.tiles-container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+
+.tile {
+  transition: transform 0.3s ease-in-out;
+}
+
+.tile:hover {
+  transform: translateY(-5px);
+}
+
+.translator {
+  display: inline-flex !important;
+}
+
+.strip-border {
+  border-bottom: 6px solid #fd9c17;
+  transition: all 0.3s ease;
+}
+
+.menucard {
+  margin-top: 15px;
+  width: 100%;
+  max-width: 100%;
+}
+
+@media screen and (max-width: 280px) {
+  .menucard {
+    padding: 8px !important;
+    margin: 5px 0;
+  }
+  
+  .profileimg {
+    width: 4rem;
+  }
+}
+
+/* Dropdown widths for different screen sizes */
+@media (max-width: 767.98px) {
+  .pbspl,
+  .online_services,
+  .explore,
+  .live-tracking {
+    width: 100% !important;
+    max-width: 100vw;
+    position: static !important;
+    transform: none !important;
+  }
+}
+
+@media (min-width: 768px) {
+  .pbspl {
+    width: 250% !important;
+  }
+  
+  .online_services {
+    width: 180% !important;
+  }
+  
+  .explore {
+    width: 225% !important;
+  }
+  
+  .live-tracking {
+    width: 155% !important;
+  }
+}
+
+.linkspacing {
+  padding-top: 15px;
+  margin: 10px;
+}
+
+.linkname {
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  color: #f3f3fb;
+  text-decoration: underline;
+  font-size: 16px;
+}
+
+.linkicon {
+  padding: 5px;
+}
+
+.modal-backdrop {
+  z-index: 0px !important;
+}
+
+.modal .fade .show {
+  z-index: 999px !important;
+}
+
+/* Enhanced header responsive styles */
+.header-main-section {
+  transition: all 0.3s ease;
+}
+
+/* Fixed header behavior */
+.sticky-header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1020;
+  background-color: #abcfff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Logo responsive sizing */
+.navbar-brand img {
+  max-width: 100%;
+  height: auto;
+  transition: all 0.3s ease;
+}
+
+@media (max-width: 576px) {
+  .navbar-brand img {
+    width: 150px;
+    margin-top: 5px;
+  }
+}
+
+@media (min-width: 577px) and (max-width: 767.98px) {
+  .navbar-brand img {
+    width: 170px;
+  }
+}
+
+/* Main navigation responsive adjustments */
+@media (max-width: 991.98px) {
+  #pbmcNav {
+    margin-left: 0 !important;
+  }
+  
+  .navbar-nav {
+    text-align: center;
+  }
+}
+
+/* Card menu for mobile - FIXED DROPDOWN BEHAVIOR */
+@media (max-width: 767.98px) {
+  .menucard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    z-index: 1040;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    background-color: white;
+  }
+  
+  .menucard.d-none {
+    transform: translateX(-100%);
+  }
+  
+  .menucard:not(.d-none) {
+    transform: translateX(0);
+  }
+  
+  /* FIXED: Mobile card dropdown behavior */
+  .menucard .dropdown-menu {
+    display: none !important;
+    position: static !important;
+    float: none;
+    width: 100%;
+    border: none;
+    box-shadow: none;
+    background-color: rgba(0,0,0,0.05);
+  }
+  
+  .menucard .dropdown.show .dropdown-menu {
+    display: block !important;
+  }
+  
+  .menucard .dropdown-toggle::after {
+    float: right;
+    margin-top: 8px;
+  }
+  
+  /* Section headers in mobile card */
+  .menu-section-header {
+    background-color: #f8f9fa !important;
+    border-left: 4px solid #2e4b83;
+    padding: 10px 15px;
+    margin-top: 10px;
+  }
+  
+  /* Mobile dropdown items */
+  .menucard .dropdown-item {
+    padding: 8px 20px 8px 35px;
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+    color: #333;
+  }
+  
+  .menucard .dropdown-item:hover {
+    background-color: #e9ecef;
+  }
+}
+
+/* Large screen optimizations */
+@media (min-width: 1400px) {
+  .container-fluid {
+    max-width: 95%;
+  }
+}
+
+/* High-DPI screen optimizations */
+@media (-webkit-min-device-pixel-ratio: 2), (min-resolution: 192dpi) {
+  .social-media-icon {
+    image-rendering: -webkit-optimize-contrast;
+  }
+}
+
+/* Touch device optimizations */
+@media (hover: none) and (pointer: coarse) {
+  .dropdown-menu {
+    display: none;
+  }
+  
+  .dropdown.show .dropdown-menu {
+    display: block;
+  }
+  
+  .nav-item-color:hover,
+  .card-nav-item-color:hover {
+    background-color: transparent !important;
+  }
+}
+
+/* Fixed header styles */
+.sticky-logo-section {
+  transition: all 0.3s ease;
+  background-color: #abcfff;
+  height: 180px;
+  overflow: hidden;
+}
+
+.sticky-logo-section.sticky {
+  position: fixed;
+  top: 28px;
+  width: 100%;
+  z-index: 1025;
+  background-color: #abcfff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  height: 0 !important;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.sticky-logo-section.sticky .col-md-3,
+.sticky-logo-section.sticky .col-md-9 {
+  display: none;
+}
+
+.sticky-nav-section {
+  transition: all 0.3s ease;
+  background-color: #2e4b83;
+}
+
+.sticky-nav-section.sticky {
+  position: fixed;
+  top: 28px;
+  width: 100%;
+  z-index: 1020;
+  background-color: #2e4b83;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Ensure content doesn't jump when header becomes fixed */
+.main-content {
+  margin-top: 252px; /* Default height of header (28px + 180px + 44px) */
+}
+
+.main-content.sticky-header-active {
+  margin-top: 72px; /* Height when only navigation is sticky (28px + 44px) */
+}
+
+/* Logo section that will be hidden on scroll */
+.logo-section {
+  transition: all 0.3s ease;
+  height: 180px;
+  overflow: hidden;
+}
+
+.logo-section.hidden {
+  height: 0;
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* Welcome text background that will be hidden */
+.welcome-text {
+  transition: all 0.3s ease;
+}
+
+.logo-section.hidden .welcome-text {
+  opacity: 0;
+  visibility: hidden;
+}
+
+/* FIXED: Reset dropdown states when switching from mobile to desktop */
+@media (min-width: 768px) {
+  .navbar-collapse:not(.show) {
+    display: flex !important;
+  }
+  
+  /* Ensure all dropdowns are closed by default on desktop */
+  .dropdown-menu:not(.show) {
+    display: none !important;
+  }
+  
+  /* Only show on hover for desktop */
+  .nav-item:hover .dropdown-menu {
+    display: block !important;
+  }
+}
+
+/* NEW: Mobile layout adjustments - DESKTOP STYLE ON MOBILE */
+@media (max-width: 767.98px) {
+  .header-area {
+    background-color: #2e4b83 !important;
+  }
+  
+  /* Show the logo section on mobile */
+  .logo-section {
+    display: block !important;
+    height: auto !important;
+  }
+  
+  /* Adjust main content margin for mobile */
+  .main-content {
+    margin-top: 252px !important; /* Full header height */
+  }
+  
+  .main-content.sticky-header-active {
+    margin-top: 72px !important;
+  }
+  
+  /* Ensure the top navigation bar stays visible */
+  .header-nav-bg.navbar-expand-lg {
+    height: 28px !important;
+    min-height: 28px !important;
+  }
+  
+  /* Adjust the container layout for mobile */
+  .header-nav-bg .container-fluid {
+    display: flex !important;
+    flex-wrap: wrap;
+    align-items: center;
+    padding: 0 10px;
+  }
+  
+  /* First column - Screen reader and zoom controls */
+  .header-nav-bg .container-fluid .col-md-6 {
+    order: 1;
+    width: 50%;
+    display: flex;
+    justify-content: flex-start;
+    margin-bottom: 0;
+  }
+  
+  /* Second column - Social media icons */
+  .header-nav-bg .container-fluid .col-md-2:nth-child(2) {
+    order: 2;
+    width: 30%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 0;
+  }
+  
+  /* Third column - Google translator */
+  .header-nav-bg .container-fluid .col-md-2:nth-child(3) {
+    order: 3;
+    width: 20%;
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 0;
+    position: relative !important;
+    top: 0 !important;
+  }
+  
+  /* Make social media icons smaller on mobile */
+  .social-media-icon {
+    width: 18px !important;
+    margin-right: 1px;
+  }
+  
+  /* Adjust header text size for mobile */
+  .headerTextTop {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+  
+  /* Adjust translator position */
+  #google_translate_element_container {
+    position: relative !important;
+    top: 0 !important;
+  }
+  
+  /* MOBILE-SPECIFIC STYLES FOR DESKTOP-LIKE LAYOUT */
+  
+  /* Show main navigation on mobile */
+  .main-header-area.d-none.d-md-block {
+    display: block !important;
+    height: auto !important;
+  }
+  
+  /* Adjust main navigation container */
+  #pbmcNav {
+    margin-left: 0 !important;
+    width: 100%;
+  }
+  
+  /* Make navbar nav items wrap properly */
+  .navbar-nav.me-auto.mb-2.mb-lg-0.mt-2 {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    width: 100%;
+  }
+  
+  /* Style nav items for mobile */
+  .navbar-nav .nav-item {
+    margin: 2px;
+    position: relative;
+  }
+  
+  .navbar-nav .nav-item > .nav-link {
+    font-size: 12px !important;
+    padding: 6px 8px !important;
+    white-space: nowrap;
+  }
+  
+  /* Dropdown adjustments for mobile */
+  .dropdown-menu {
+    position: absolute !important;
+    background-color: #2e4b83;
+    border: 1px solid #abcfff;
+    z-index: 1000;
+  }
+  
+  .dropdown-menu li {
+    width: 100%;
+  }
+  
+  .dropdown-item {
+    font-size: 11px !important;
+    padding: 6px 12px !important;
+    white-space: nowrap;
+  }
+  
+  /* Adjust dropdown widths for mobile */
+  .pbspl,
+  .online_services,
+  .explore,
+  .live-tracking {
+    width: 200px !important;
+    max-height: 300px;
+    overflow-y: auto;
+  }
+  
+  /* Logo section adjustments for mobile */
+  .logo-section .row {
+    height: auto !important;
+    flex-direction: column;
+  }
+  
+  .logo-section .col-md-3,
+  .logo-section .col-md-9 {
+    width: 100% !important;
+    text-align: center;
+  }
+  
+  .logo-section .navbar-brand img {
+    width: 120px !important;
+    height: auto !important;
+    margin: 5px auto !important;
+  }
+  
+  .welcome-text {
+    height: auto !important;
+    padding: 10px !important;
+    background-size: cover !important;
+  }
+  
+  .welcome-text h1 {
+    font-size: 18px !important;
+    margin: 5px 0 !important;
+  }
+  
+  .welcome-text h3 {
+    font-size: 14px !important;
+    margin: 5px 0 !important;
+  }
+  
+  .welcome-text h5 {
+    font-size: 12px !important;
+    margin: 5px 0 !important;
+  }
+  
+  /* Hide the mobile menu card since we're using desktop layout */
+  .menucard {
+    display: none !important;
+  }
+  
+  /* Hide navbar toggler since we're showing full navigation */
+  .navbar-toggler {
+    display: none !important;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .header-nav-bg .container-fluid .col-md-6 {
+    width: 45%;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(2) {
+    width: 35%;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(3) {
+    width: 20%;
+  }
+  
+  .social-media-icon {
+    width: 16px !important;
+  }
+  
+  .headerTextTop {
+    font-size: 9px !important;
+  }
+  
+  /* Further adjustments for very small screens */
+  .navbar-nav .nav-item > .nav-link {
+    font-size: 10px !important;
+    padding: 4px 6px !important;
+  }
+  
+  .dropdown-item {
+    font-size: 10px !important;
+    padding: 4px 8px !important;
+  }
+  
+  .logo-section .navbar-brand img {
+    width: 100px !important;
+  }
+  
+  .welcome-text h1 {
+    font-size: 16px !important;
+  }
+  
+  .welcome-text h3 {
+    font-size: 12px !important;
+  }
+  
+  .welcome-text h5 {
+    font-size: 10px !important;
+  }
+}
+
+/* Mobile dropdown arrow rotation */
+.mobile-dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+.mobile-dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+/* Mobile dropdown content - hidden by default */
+.mobile-dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.mobile-dropdown-content.show {
+  max-height: 1000px; /* Adjust based on your content */
+}
+
+/* Menu section header styling */
+.menu-section-header {
+  background-color: #e9ecef !important;
+  border-left: 4px solid #2e4b83;
+  padding: 12px 15px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.menu-section-header:hover {
+  background-color: #dee2e6 !important;
+}
+
+.menu-section-header.active {
+  background-color: #d1ecf1 !important;
+}
+
+/* List group item styling for mobile */
+.menucard .list-group-item {
+  border: none;
+  padding: 8px 15px;
+}
+
+.menucard .list-group-item:not(.menu-section-header) {
+  padding-left: 30px;
+  border-bottom: 1px solid rgba(0,0,0,0.05);
+}
+
+/* Card nav item color adjustments */
+.menucard .card-nav-item-color {
+  color: #333 !important;
+  text-decoration: none !important;
+  display: block;
+  width: 100%;
+  padding: 8px 0;
+}
+
+.menucard .card-nav-item-color:hover {
+  color: #2e4b83 !important;
+  background-color: transparent !important;
+}
+
+/* Ensure proper spacing in mobile menu */
+.menucard .list-group-flush {
+  border-radius: 0;
+}
+
+/* Mobile menu card specific styles */
+@media (max-width: 767.98px) {
+  .menucard {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 280px;
+    height: 100vh;
+    z-index: 1040;
+    overflow-y: auto;
+    transform: translateX(-100%);
+    transition: transform 0.3s ease;
+    background-color: white;
+    margin-top: 0;
+    border-radius: 0;
+  }
+  
+  .menucard:not(.d-none) {
+    transform: translateX(0);
+  }
+  
+  /* Mobile dropdown content specific styles */
+  .mobile-dropdown-content {
+    background-color: #f8f9fa;
+  }
+  
+  .mobile-dropdown-content .list-group-item {
+    background-color: #f8f9fa;
+    border-bottom: 1px solid #e9ecef;
+  }
+  
+  .mobile-dropdown-content .list-group-item:last-child {
+    border-bottom: none;
+  }
+}
+
+#google_translate_element_container {
+  position: absolute !important;
+  top: 2px;
+  right: 10px; /* Add this line to move it from the right */
+}
+/* Social media alignment adjustments */
+@media (min-width: 768px) {
+  .tiles-container {
+    justify-content: flex-end !important;
+    gap: 8px;
+  }
+  
+  .main-header-google-div {
+    position: absolute !important;
+    right: 10px;
+    top: 2px;
+  }
+  
+  /* Adjust the column widths for better distribution */
+  .header-nav-bg .container-fluid .col-md-6 {
+    width: 40%;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(2) {
+    width: 45%;
+    display: flex;
+    justify-content: flex-end;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(3) {
+    width: 15%;
+  }
+}
+
+/* For larger screens - further optimization */
+@media (min-width: 992px) {
+  .header-nav-bg .container-fluid .col-md-6 {
+    width: 35%;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(2) {
+    width: 50%;
+  }
+  
+  .header-nav-bg .container-fluid .col-md-2:nth-child(3) {
+    width: 15%;
+  }
+}
+
+/* Extra adjustment for very large screens */
+@media (min-width: 1200px) {
+  .tiles-container {
+    gap: 5px;
+  }
+}
+
+/* Mobile Toggle Button */
+.mobile-menu-toggle {
+  position: fixed;
+  top: 10px;
+  right: 15px;
+  z-index: 1060;
+  background: #2e4b83;
+  border: 1px solid #abcfff;
+  border-radius: 4px;
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.mobile-menu-toggle .navbar-toggler-icon {
+  background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  width: 20px;
+  height: 20px;
+}
+
+/* Mobile Sidebar Styles */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 300px;
+  height: 100vh;
+  z-index: 1070;
+  overflow-y: auto;
+  transition: left 0.3s ease;
+  margin-top: 0;
+  border-radius: 0;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+}
+
+.mobile-sidebar:not(.d-none) {
+  left: 0;
+}
+
+/* Mobile Menu Header */
+.mobile-menu-header {
+  position: relative;
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  margin-bottom: 10px;
+}
+
+.mobile-close-btn {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  color: #2e4b83;
+  cursor: pointer;
+  padding: 5px;
+  z-index: 1071;
+}
+
+.mobile-close-btn:hover {
+  color: #fd9c17;
+}
+
+.mobile-logo-section {
+  text-align: center;
+  padding-top: 10px;
+}
+
+.mobile-logo {
+  width: 80px;
+  height: auto;
+  margin-bottom: 10px;
+}
+
+.mobile-logo-section .card-title {
+  font-size: 18px;
+  font-weight: bold;
+  color: #2e4b83;
+  margin-bottom: 5px;
+}
+
+.mobile-logo-section .card-text {
+  font-size: 14px;
+  color: #666;
+  margin-bottom: 0;
+}
+
+/* Mobile Menu Overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1060;
+  display: none;
+}
+
+.mobile-menu-overlay.show {
+  display: block;
+}
+
+/* Hide the existing navbar toggler and show our custom one */
+.navbar-toggler {
+  display: none !important;
+}
+
+.mobile-menu-toggle {
+  display: block !important;
+}
+
+/* Responsive adjustments */
+@media (min-width: 768px) {
+  .mobile-menu-toggle,
+  .mobile-menu-overlay {
+    display: none !important;
+  }
+  
+  .mobile-sidebar {
+    display: none !important;
+  }
+}
+
+/* Ensure proper scrolling on mobile */
+@media (max-width: 767.98px) {
+  body.menu-open {
+    overflow: hidden;
+  }
+  
+  .mobile-sidebar {
+    background-color: white;
+  }
+}
+
+/* Enhanced mobile dropdown styles */
+.mobile-dropdown-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background-color: #f8f9fa;
+}
+
+.mobile-dropdown-content.show {
+  max-height: 1000px;
+}
+
+.mobile-dropdown-arrow {
+  transition: transform 0.3s ease;
+}
+
+.mobile-dropdown-arrow.rotate {
+  transform: rotate(180deg);
+}
+
+.menu-section-header {
+  background-color: #e9ecef !important;
+  border-left: 4px solid #2e4b83;
+  padding: 12px 15px;
+  margin-top: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.menu-section-header:hover {
+  background-color: #dee2e6 !important;
+}
+
+.menu-section-header.active {
+  background-color: #d1ecf1 !important;
+}
+
+/* Fix mobile menu display */
+.mobile-sidebar {
+  position: fixed;
+  top: 0;
+  left: -100%;
+  width: 280px;
+  height: 100vh;
+  background-color: white;
+  z-index: 1070;
+  transition: left 0.3s ease;
+  box-shadow: 2px 0 10px rgba(0,0,0,0.3);
+  margin-top: 0;
+  border-radius: 0;
+}
+
+.mobile-sidebar.show {
+  left: 0;
+}
+
+.mobile-sidebar:not(.d-none) {
+  left: 0;
+}
+
+/* Ensure the menu is visible when open */
+.menucard:not(.d-none) {
+  display: block !important;
+}
+
+/* Fix overlay */
+.mobile-menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-color: rgba(0,0,0,0.5);
+  z-index: 1060;
+  display: none;
+}
+
+.mobile-menu-overlay.show {
+  display: block;
+}
+
+/* Fix toggle button positioning */
+.mobile-menu-toggle {
+  position: fixed;
+  top: 35px; /* Adjust based on your header height */
+  right: 15px;
+  z-index: 1080;
+  background: #2e4b83;
+  border: 1px solid #abcfff;
+  border-radius: 4px;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .mobile-menu-toggle {
+    display: block !important;
+  }
+  
+  /* Hide the original navbar toggler */
+  .navbar-toggler {
+    display: none !important;
+  }
+}
+/* Mobile Translator Styles */
+.mobile-translator-container {
+  position: fixed;
+  top: 35px; /* Same as mobile-menu-toggle */
+  right: 70px; /* Position to the left of the menu toggle */
+  z-index: 1080;
+  display: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .mobile-translator-container {
+    display: block !important;
+  }
+  
+  /* Adjust mobile menu toggle position to accommodate translator */
+  .mobile-menu-toggle {
+    right: 15px;
+  }
+  
+  /* Style the mobile translator */
+  .mobile-translator {
+    transform: scale(0.8);
+    transform-origin: right center;
+  }
+  
+  /* Hide the desktop translator on mobile */
+  #google_translate_element_container {
+    display: none !important;
+  }
+  
+  /* Ensure Google Translate dropdown appears properly */
+  .goog-te-menu-frame {
+    max-width: 100vw !important;
+    z-index: 9999 !important;
+  }
+  
+  .goog-te-menu2 {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+  }
+}
+
+/* Extra small devices adjustments */
+@media (max-width: 480px) {
+  .mobile-translator-container {
+    right: 60px;
+    transform: scale(0.9);
+  }
+  
+  .mobile-translator {
+    transform: scale(0.7);
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .mobile-translator-container {
+    right: 55px;
+  }
+  
+  .mobile-translator {
+    transform: scale(0.65);
+  }
+}
+/* Mobile Header Layout Fixes */
+@media (max-width: 767.98px) {
+  .header-nav-bg .container-fluid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    padding: 0 5px !important;
+    height: 28px !important;
+  }
+  
+  /* Left Section - Screen Reader & Zoom */
+  .mobile-left-section {
+    order: 1;
+    width: 40% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+  }
+  
+  .mobile-left-section .nav-item {
+    margin-right: 2px !important;
+    white-space: nowrap !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Center Section - Social Media Icons */
+  .mobile-center-section {
+    order: 2;
+    width: 35% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    justify-content: center !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 1px !important;
+  }
+  
+  /* Right Section - Translator & Toggle */
+  .mobile-right-section {
+    order: 3;
+    width: 25% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+  }
+  
+  /* Google Translator Adjustments */
+  #google_translate_element_container {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    transform: scale(0.8) !important;
+    transform-origin: right center !important;
+  }
+  
+  .goog-te-gadget-simple {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+  
+  .goog-te-menu-value span {
+    font-size: 10px !important;
+  }
+  
+  /* Mobile Toggle Button */
+  .mobile-menu-toggle {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    background: #2e4b83;
+    border: 1px solid #abcfff;
+    border-radius: 3px;
+    padding: 4px 6px;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+  
+  /* Hide the original navbar toggler */
+  .navbar-toggler {
+    display: none !important;
+  }
+}
+
+/* Extra small devices adjustments */
+@media (max-width: 480px) {
+  .mobile-left-section {
+    width: 45% !important;
+  }
+  
+  .mobile-center-section {
+    width: 30% !important;
+  }
+  
+  .mobile-right-section {
+    width: 25% !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  #google_translate_element_container {
+    transform: scale(0.7) !important;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 3px 5px;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .mobile-left-section {
+    width: 50% !important;
+  }
+  
+  .mobile-center-section {
+    width: 25% !important;
+  }
+  
+  .mobile-right-section {
+    width: 25% !important;
+    gap: 5px !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 7px !important;
+    padding: 1px 2px !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    gap: 2px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Ensure proper alignment */
+.header-nav-bg .navbar-nav {
+  align-items: center;
+}
+
+/* Hide scrollbar for left section on mobile */
+.mobile-left-section::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-left-section {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Mobile Header Layout Fixes */
+@media (max-width: 767.98px) {
+  .header-nav-bg .container-fluid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    padding: 0 5px !important;
+    height: 28px !important;
+  }
+  
+  /* Left Section - Screen Reader & Zoom */
+  .mobile-left-section {
+    order: 1;
+    width: 40% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+  }
+  
+  .mobile-left-section .nav-item {
+    margin-right: 2px !important;
+    white-space: nowrap !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Center Section - Social Media Icons */
+  .mobile-center-section {
+    order: 2;
+    width: 30% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    justify-content: center !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 1px !important;
+  }
+  
+  /* Translator Section */
+  .mobile-translator-section {
+    order: 3;
+    width: 15% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+  }
+  
+  /* Google Translator Adjustments */
+  #google_translate_element_container {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    transform: scale(0.8) !important;
+    transform-origin: center !important;
+  }
+  
+  .goog-te-gadget-simple {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+  }
+  
+  .goog-te-menu-value span {
+    font-size: 10px !important;
+  }
+  
+  /* Right Section - Toggle Button */
+  .mobile-right-section {
+    order: 4;
+    width: 15% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+  }
+  
+  /* Mobile Toggle Button */
+  .mobile-menu-toggle {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    background: #2e4b83;
+    border: 1px solid #abcfff;
+    border-radius: 3px;
+    padding: 4px 6px;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+  
+  /* Hide the original navbar toggler */
+  .navbar-toggler {
+    display: none !important;
+  }
+}
+
+/* Extra small devices adjustments */
+@media (max-width: 480px) {
+  .mobile-left-section {
+    width: 45% !important;
+  }
+  
+  .mobile-center-section {
+    width: 25% !important;
+  }
+  
+  .mobile-translator-section {
+    width: 15% !important;
+  }
+  
+  .mobile-right-section {
+    width: 15% !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  #google_translate_element_container {
+    transform: scale(0.7) !important;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 3px 5px;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .mobile-left-section {
+    width: 50% !important;
+  }
+  
+  .mobile-center-section {
+    width: 20% !important;
+  }
+  
+  .mobile-translator-section {
+    width: 15% !important;
+  }
+  
+  .mobile-right-section {
+    width: 15% !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 7px !important;
+    padding: 1px 2px !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    gap: 2px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Ensure proper alignment */
+.header-nav-bg .navbar-nav {
+  align-items: center;
+}
+
+/* Hide scrollbar for left section on mobile */
+.mobile-left-section::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-left-section {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/* Enhanced Google Translator Styles for Mobile */
+@media (max-width: 767.98px) {
+  /* Fix for Google Translator container */
+  #google_translate_element_container {
+    position: relative !important;
+    top: 0 !important;
+    left:20px !important;
+    transform: none !important;
+    display: block !important;
+    width: auto !important;
+    height: auto !important;
+      margin-top:20px;
+  }
+
+  /* Ensure Google Translate element is visible */
+  #google_translate_element1 {
+    display: block !important;
+    visibility: visible !important;
+    opacity: 1 !important;
+    width: 100% !important;
+  }
+
+  /* Fix Google Translate dropdown styles */
+  .goog-te-gadget {
+    font-size: 12px !important;
+    display: block !important;
+    visibility: visible !important;
+  }
+
+  .goog-te-gadget-simple {
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+    padding: 2px 8px !important;
+    border-radius: 3px !important;
+    font-size: 10px !important;
+    display: flex !important;
+    align-items: center !important;
+    height: 22px !important;
+  }
+
+  .goog-te-menu-value {
+    font-size: 10px !important;
+    color: white !important;
+    display: flex !important;
+    align-items: center !important;
+  }
+
+  .goog-te-menu-value span {
+    font-size: 10px !important;
+    color: white !important;
+  }
+
+  .goog-te-menu-value span:nth-child(3) {
+    display: none !important; /* Hide the downward arrow character */
+  }
+
+  .goog-te-menu-value::after {
+    content: "▼";
+    font-size: 8px;
+    margin-left: 4px;
+    color: white;
+  }
+
+  /* Google Translate dropdown menu */
+  .goog-te-menu-frame {
+    max-width: 100vw !important;
+    min-width: 200px !important;
+    z-index: 9999 !important;
+    position: fixed !important;
+    top: 50px !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+  }
+
+  .goog-te-menu2 {
+    max-width: 100% !important;
+    overflow-x: hidden !important;
+    background: white !important;
+    border: 1px solid #ccc !important;
+    border-radius: 4px !important;
+  }
+
+  /* Fix for the translator in the mobile header layout */
+  .mobile-translator-section {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: auto !important;
+    min-width: 80px !important;
+  }
+
+  /* Ensure proper spacing in the header */
+  .header-nav-bg .container-fluid {
+    padding: 0 8px !important;
+  }
+
+  /* Adjust the sections for better translator visibility */
+  .mobile-left-section {
+    width: 40% !important;
+    min-width: 120px !important;
+  }
+
+  .mobile-center-section {
+    width: 30% !important;
+    min-width: 100px !important;
+  }
+
+  .mobile-translator-section {
+    width: 20% !important;
+    min-width: 80px !important;
+  }
+
+  .mobile-right-section {
+    width: 10% !important;
+    min-width: 40px !important;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 480px) {
+  .goog-te-gadget-simple {
+    padding: 1px 6px !important;
+    font-size: 9px !important;
+  }
+
+  .goog-te-menu-value {
+    font-size: 9px !important;
+  }
+
+  .mobile-left-section {
+    width: 45% !important;
+    min-width: 110px !important;
+  }
+
+  .mobile-center-section {
+    width: 25% !important;
+    min-width: 90px !important;
+  }
+
+  .mobile-translator-section {
+    width: 20% !important;
+    min-width: 70px !important;
+  }
+
+  .mobile-right-section {
+    width: 10% !important;
+    min-width: 35px !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .goog-te-gadget-simple {
+    padding: 1px 4px !important;
+    font-size: 8px !important;
+  }
+
+  .goog-te-menu-value {
+    font-size: 8px !important;
+  }
+
+  .mobile-left-section {
+    width: 50% !important;
+    min-width: 100px !important;
+  }
+
+  .mobile-center-section {
+    width: 20% !important;
+    min-width: 80px !important;
+  }
+
+  .mobile-translator-section {
+    width: 20% !important;
+    min-width: 60px !important;
+  }
+
+  .mobile-right-section {
+    width: 10% !important;
+    min-width: 30px !important;
+  }
+}
+
+/* Ensure Google Translate doesn't get hidden by other elements */
+.goog-te-banner-frame {
+  z-index: 10000 !important;
+}
+
+.goog-te-menu-frame {
+  z-index: 10000 !important;
+}
+
+/* Hide the Google Translate top banner on mobile */
+.goog-te-banner-frame.skiptranslate {
+  display: none !important;
+}
+
+body {
+  top: 0 !important;
+}
+
+/* Fix for the translator dropdown positioning */
+#google_translate_element1 .goog-te-menu-value {
+  cursor: pointer !important;
+}
+
+
+
+/* Enhanced Mobile Header Layout - Social Icons on Right Side */
+@media (max-width: 767.98px) {
+  .header-nav-bg .container-fluid {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    padding: 0 8px !important;
+    height: 28px !important;
+    justify-content: space-between !important;
+  }
+  
+  /* Left Section - Screen Reader & Zoom Controls */
+  .mobile-left-section {
+    order: 1;
+    width: 45% !important;
+    display: flex !important;
+    justify-content: flex-start !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    min-width: 120px !important;
+  }
+  
+  .mobile-left-section .nav-item {
+    margin-right: 2px !important;
+    white-space: nowrap !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    white-space: nowrap !important;
+  }
+  
+  /* Center Section - Google Translator */
+  .mobile-translator-section {
+    order: 2;
+    width: 25% !important;
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    min-width: 80px !important;
+  }
+  
+  /* Right Section - Social Media Icons + Menu Toggle */
+  .mobile-right-section {
+    order: 3;
+    width: 30% !important;
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    margin-bottom: 0 !important;
+    gap: 8px !important;
+    min-width: 100px !important;
+  }
+  
+  /* Social Media Icons Container */
+  .mobile-center-section {
+    display: flex !important;
+    justify-content: flex-end !important;
+    align-items: center !important;
+    width: auto !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    justify-content: flex-end !important;
+    gap: 3px !important;
+    flex-wrap: nowrap !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 16px !important;
+    height: 16px !important;
+    margin-right: 0 !important;
+  }
+  
+  /* Google Translator Adjustments */
+  #google_translate_element_container {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    transform: scale(0.8) !important;
+    transform-origin: center !important;
+  }
+  
+  .goog-te-gadget-simple {
+    font-size: 10px !important;
+    padding: 2px 4px !important;
+    background-color: transparent !important;
+    border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  }
+  
+  .goog-te-menu-value {
+    font-size: 10px !important;
+    color: white !important;
+  }
+  
+  /* Mobile Toggle Button */
+  .mobile-menu-toggle {
+    position: relative !important;
+    top: 0 !important;
+    right: 0 !important;
+    background: #2e4b83;
+    border: 1px solid #abcfff;
+    border-radius: 3px;
+    padding: 4px 6px;
+    cursor: pointer;
+    display: flex !important;
+    align-items: center;
+    justify-content: center;
+    margin-left: 5px;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 16px;
+    height: 16px;
+    background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.95%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+  }
+}
+
+/* Extra small devices adjustments */
+@media (max-width: 480px) {
+  .mobile-left-section {
+    width: 50% !important;
+    min-width: 110px !important;
+  }
+  
+  .mobile-translator-section {
+    width: 20% !important;
+    min-width: 70px !important;
+  }
+  
+  .mobile-right-section {
+    width: 30% !important;
+    min-width: 90px !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  #google_translate_element_container {
+    transform: scale(0.7) !important;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 3px 5px;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 14px;
+    height: 14px;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .mobile-left-section {
+    width: 55% !important;
+    min-width: 100px !important;
+  }
+  
+  .mobile-translator-section {
+    width: 15% !important;
+    min-width: 60px !important;
+  }
+  
+  .mobile-right-section {
+    width: 30% !important;
+    min-width: 80px !important;
+    gap: 5px !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 7px !important;
+    padding: 1px 2px !important;
+  }
+  
+  .mobile-center-section .tiles-container {
+    gap: 2px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+}
+
+/* Hide scrollbar for left section on mobile */
+.mobile-left-section::-webkit-scrollbar {
+  display: none;
+}
+
+.mobile-left-section {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Ensure proper alignment */
+.header-nav-bg .navbar-nav {
+  align-items: center;
+}
+
+
+
+
+
+
+/* Mobile Header Height Fix */
+@media (max-width: 767.98px) {
+  .header-area {
+    background-color: #2e4b83 !important;
+  }
+  
+  /* Fix the top navigation bar height */
+  .header-nav-bg.navbar-expand-lg {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+  }
+  
+  /* Remove extra padding from container */
+  .header-nav-bg .container-fluid {
+    padding: 0 5px !important;
+    height: 28px !important;
+    min-height: 28px !important;
+  }
+  
+  /* Ensure sections don't add extra height */
+  .mobile-left-section,
+  .mobile-translator-section,
+  .mobile-right-section {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Fix social media section */
+  .mobile-center-section {
+    height: 28px !important;
+    min-height: 28px !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+  
+  /* Adjust header text items */
+  .mobile-left-section .headerTextTop {
+    font-size: 9px !important;
+    padding: 2px 4px !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Fix social media icons alignment */
+  .mobile-center-section .tiles-container {
+    align-items: center !important;
+    height: 28px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 16px !important;
+    height: 16px !important;
+    margin: 0 1px !important;
+  }
+  
+  /* Fix translator positioning */
+  #google_translate_element_container {
+    margin-top: 0 !important;
+    transform: scale(0.8) !important;
+  }
+  
+  /* Fix toggle button */
+  .mobile-menu-toggle {
+    padding: 3px 5px !important;
+    height: 20px !important;
+  }
+  
+  .mobile-menu-toggle .navbar-toggler-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+}
+
+/* Extra small devices - further height reduction */
+@media (max-width: 480px) {
+  .header-nav-bg.navbar-expand-lg {
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+  
+  .header-nav-bg .container-fluid {
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+  
+  .mobile-left-section,
+  .mobile-translator-section,
+  .mobile-right-section,
+  .mobile-center-section {
+    height: 26px !important;
+    min-height: 26px !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 8px !important;
+    padding: 1px 3px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 14px !important;
+    height: 14px !important;
+  }
+  
+  #google_translate_element_container {
+    transform: scale(0.7) !important;
+  }
+}
+
+/* Very small screens */
+@media (max-width: 360px) {
+  .header-nav-bg.navbar-expand-lg {
+    height: 24px !important;
+    min-height: 24px !important;
+  }
+  
+  .header-nav-bg .container-fluid {
+    height: 24px !important;
+    min-height: 24px !important;
+  }
+  
+  .mobile-left-section,
+  .mobile-translator-section,
+  .mobile-right-section,
+  .mobile-center-section {
+    height: 24px !important;
+    min-height: 24px !important;
+  }
+  
+  .mobile-left-section .headerTextTop {
+    font-size: 7px !important;
+    padding: 1px 2px !important;
+  }
+  
+  .mobile-center-section .social-media-icon {
+    width: 12px !important;
+    height: 12px !important;
+  }
+  
+  .mobile-menu-toggle {
+    padding: 2px 4px !important;
+    height: 18px !important;
+  }
+}

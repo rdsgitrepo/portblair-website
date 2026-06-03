@@ -1,0 +1,114 @@
+<div class="card card-primary tendermaincard">
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500">Board Of Directors</span></p>
+    </div>
+
+    <div class="card-body">
+        <!-- <section class="ftco-section"> -->
+            <div class="container">
+
+                <form [formGroup]="formGroup">
+                    <div class="form-group">
+                        <div class="row">
+                            <div class="col-12 col-lg-4">
+                                <label for="name">Name <span class="mandatory-star">*</span>:</label>
+                                <input type="text" class="form-control" placeholder="Enter full name"
+                                    formControlName="name"
+                                    [ngClass]="{ 'is-invalid': submitted && D['name'].errors }" />
+                                <div *ngIf="submitted && D['name'].errors" class="invalid-feedback">
+                                    <div *ngIf="D['name']['errors']['required']">Full name is required
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-12 col-lg-4">
+                                <label for="name">Designation<span class="mandatory-star">*</span>:</label>
+                                <input type="text" class="form-control" placeholder="Enter Designation name"
+                                    formControlName="designation"
+                                    [ngClass]="{ 'is-invalid': submitted && D['designation'].errors }" />
+                                <div *ngIf="submitted && D['designation'].errors" class="invalid-feedback">
+                                    <div *ngIf="D['designation']['errors']['required']">Designation
+                                        is required</div>
+                                </div>
+                            </div>
+                        
+                            <div class="col-12 col-lg-4">
+                                <label for="photo">Photo <span class="mandatory-star">*</span>:</label>
+                                <input type="file" id="myfile" name="myfile" class="form-control"
+                                    placeholder="upload photo" formControlName="photo" accept="image/jpeg, image/png"
+                                    (change)="onPhotoChange($event)"
+                                    [ngClass]="{ 'is-invalid': submitted && (D['photo'].value == '') }" />
+                                <div *ngIf="submitted && (D['photo'].value == '')" class="invalid-feedback">
+                                    <div *ngIf="submitted && (D['photo'].value == '')">photo is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+        <div class="row">
+                <div class="col-12 col-lg-4">       
+                    <label for="role">Role <span class="mandatory-star">*</span>:</label>      
+                    <select
+                        name="role"
+                        class="form-control"
+                        id="role"
+                        [ngClass]="{ 'is-invalid': submitted && selectedValue == '' }" 
+                        [(ngModel)]="selectedValue" >
+                        <option value="" hidden>Choose</option>
+                        <option value="CEO">CEO</option>
+                        <option value="Board Of Directors">Board Of Directors</option>
+                        <option value="Chairman">Chairman</option>
+                   
+                    </select>   
+                    <div *ngIf="submitted && (selectedValue == '')" class="invalid-feedback">
+                        <div >Role is required</div>
+                    </div>      
+                </div>
+
+
+                <div class="col-12 col-lg-2">       
+                    <label for="status">Status <span class="mandatory-star">*</span>:</label>      
+                    <select
+                        name="status"
+                        class="form-control"
+                        id="status"
+                        [ngClass]="{ 'is-invalid': submitted && status == '' }" 
+                        [(ngModel)]="status" >
+                        <option value="" hidden>Choose</option>
+                        <option value="ACTIVE">ACTIVE</option>
+                        <option value="INACTIVE">INACTIVE</option>
+                      
+                    </select>   
+                    <div *ngIf="submitted && (status == '')" class="invalid-feedback">
+                        <div >Role is required</div>
+                    </div>      
+                </div>
+            </div>
+                <div class="row">
+                    <div class="col-12">
+                        <div style="text-align: center;">
+                            
+                            <button type="submit" class="btn btn-primary" class="btn  btn-lg" id="submitbtn"
+                                (click)="onSubmit(formGroup.value)"> {{buttonName}} </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        <!-- </section> -->
+    </div>
+</div>
+
+
+<div class="card card-primary list">
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500">List of Board Of Directors</span> </p>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body">
+        <ag-grid-angular style="height: 850px" class="ag-theme-alpine" [rowData]="rowData" [columnDefs]="columnDefs"
+            rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+            (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+    </div>
+</div>

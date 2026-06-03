@@ -1,0 +1,21 @@
+.text{
+    /* color: rgb(7, 4, 82) !important; */
+    padding: 6px 12px;
+    border: 1px solid #C49551;
+    margin:4px;
+    color: #C49551;
+    
+}
+.text:hover{
+    /* background-color: azure; */
+    /* background-color: #007D65; */
+    /* background: linear-gradient(-135deg,#71b7e6,#9b59b6); */
+    background:#212224;
+
+}
+.asideBackground{
+    /* background: linear-gradient(-135deg,#71b7e6,#9b59b6); */
+    background:#212224;
+    color: #C49551;
+
+}

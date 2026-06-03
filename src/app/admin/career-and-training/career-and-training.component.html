@@ -1,0 +1,132 @@
+<div class="card card-primary tendermaincard  spaceForCards">
+  <div class="card-header">
+    <p class="card-title  wow fadeInUp"><span style="font-size:20px;font-weight:500">Careers</span></p>
+  </div>
+
+  <div class="card-body">
+    <section class="ftco-section">
+      <div class="container">
+        <form [formGroup]="formGroup" (ngSubmit)="onSubmit(formGroup.value)">
+          <div class="form-group">
+            <div class="row wow fadeInUp">
+              <div class="col-md-6 col-lg-6 col-sm-12">
+                <label for="text">Title<span class="mandatory-star">*</span>:</label><br>
+                <input type="text" class="form-Control inputspace" maxlength="1000" formControlName="title" placeholder=" Enter title"
+                  [ngClass]="{'is-invalid': submitted && f['title'].errors}">
+                <div *ngIf="submitted && f['title'].errors" class="invalid-feedback">
+                  <div *ngIf="f['title']['errors']['required']">Title is required</div>
+                </div>
+              </div>
+              <div class="col-md-6 col-lg-6 col-sm-12">
+                <label for="photo">Photo<span class="mandatory-star">*</span> :</label>
+                <input type="file" id="myfile" name="myfile" class="form-control"
+                    placeholder="upload photo" formControlName="photo" accept="image/jpeg, image/png"
+                    (change)="onPhotoChange($event)"
+                    [ngClass]="{ 'is-invalid': submitted && (f['photo'].value == '') }" />
+                <!-- <div *ngIf="submitted && (f['photo'].value == '')" class="invalid-feedback">
+                    <div *ngIf="submitted && (f['photo'].value == '')">photo is required
+                    </div>
+                </div> -->
+            </div>
+            </div>
+            <div  class="row wow fadeInUp">
+              <div class="col-md-6 col-lg-6 col-sm-12">
+                <label for="fromdate">Start Date<span class="mandatory-star">*</span> :</label><br>
+                <input type="date" class="form-Control inputspace" formControlName="start_date"
+                  [ngClass]="{'is-invalid': submitted && f['start_date'].errors}">
+                <div *ngIf="submitted && f['start_date'].errors" class="invalid-feedback">
+                  <div *ngIf="f['start_date']['errors']['required']">Start Date is required</div>
+                </div>
+              </div>
+
+              <div class="col-md-6 col-lg-6 col-sm-12">
+                <label>End Date<span class="mandatory-star">*</span> :</label><br>
+                <input type="date" class="form-Control inputspace" formControlName="end_date"
+                  [ngClass]="{'is-invalid': submitted && f['end_date'].errors}">
+                <div *ngIf="submitted && f['end_date'].errors" class="invalid-feedback">
+                  <div *ngIf="f['end_date']['errors']['required']">End Date is required</div>
+                </div>
+                
+              </div>
+              
+               </div>
+
+               
+
+            <div class="row wow fadeInUp rowdiv">
+              <div class="col-md-12 col-lg-12 col-sm-12">
+                <label for="discription" class="ionlabel">Description :</label>
+                <textarea type="text" class="form-control inputspace" placeholder=" Enter discription"
+                  formControlName="description" maxlength="5000" (keyup)="descriptionLength()" (focusout)="lengthReset()"
+                  [ngClass]="{ 'is-invalid': submitted && f['description'].errors }"></textarea>
+                  <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                <!-- <div *ngIf="submitted && f['description'].errors" class="invalid-feedback">
+                  <div *ngIf="f['description']['errors']['required']"> description is required</div>
+                </div> -->
+              </div>
+            </div>
+            <div class="row wow fadeInUp rowdiv">
+              <div class="col-md-4 col-lg-4 col-sm-12">
+                <label for="text">Department :</label><br>
+                <input type="text" class="form-Control inputspace" maxlength="1000" formControlName="department" placeholder=" Enter department"
+                  [ngClass]="{'is-invalid': submitted && f['department'].errors}">
+                <!-- <div *ngIf="submitted && f['department'].errors" class="invalid-feedback">
+                  <div *ngIf="f['department']['errors']['required']">Department is required</div>
+                </div> -->
+              </div>
+
+              <div class="col-md-4 col-lg-4 col-sm-12">
+                <label for="Careersitelink">Career Site Link<span class="mandatory-star">*</span></label><br>
+                <input type="text" class="form-Control inputspace" formControlName="link"
+                  placeholder=" Enter career site link" [ngClass]="{'is-invalid': submitted && f['link'].errors}">
+                <div *ngIf="submitted && f['link'].errors" class="invalid-feedback">
+                  <div *ngIf="f['link']['errors']['required']">Career site link is required</div>
+                </div>
+              </div>
+            
+            <div class="col-md-4 col-lg-4 col-sm-12">
+              <label for="status">Status :</label>
+              <select class="form-control inputspace" id="status" formControlName="status">
+                <option value="ACTIVE">ACTIVE</option>
+                <option value="INACTIVE">INACTIVE</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- <div class="row wow fadeInUp rowdiv"> 
+            <div class="col-md-5 col-lg-5 col-sm-12">
+              <label for="Careersitelink">Career Site Link<span class="mandatory-star">*</span></label><br>
+              <input type="text" class="form-Control inputspace" formControlName="link"
+                placeholder=" Enter career site link" [ngClass]="{'is-invalid': submitted && f['link'].errors}">
+              <div *ngIf="submitted && f['link'].errors" class="invalid-feedback">
+                <div *ngIf="f['link']['errors']['required']">Career site link is required</div>
+              </div>
+            </div>
+          </div> -->
+
+            <div class="row wow fadeInUp btndiv">
+              <div class="col-md-12 mt-12 col-sm-12">
+                <button type="submit" class="btn btn-primary" id="submitbtn">{{button}}</button>
+              </div>
+            </div>
+
+          </div>
+        </form>
+      </div>
+    </section>
+  </div>
+</div>
+
+<!-- AG-GRID -->
+<div class="card card-primary tendermaincard">
+  <div class="card-header">
+    <p class="card-title"><span style="font-size:20px;font-weight:500">List of Careers</span> </p>
+  </div>
+  <!-- /.card-header -->
+  <div class="card-body aggridcss">
+    <ag-grid-angular style="height: 500px" class="ag-theme-alpine" [rowData]="rowData" [columnDefs]="columnDefs"
+      rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+      (gridReady)="onGridReady($event)">
+    </ag-grid-angular>
+  </div>
+</div>

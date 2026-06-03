@@ -1,0 +1,52 @@
+.spinner {
+    width: 40px;
+    height: 40px;
+    position: fixed;
+    /* margin: 0 auto; */
+    margin-top:40vh;
+    margin-left:48vw;
+    /* bottom:50; */
+   
+
+  }
+  
+  .spinner-inner {
+    box-sizing: border-box;
+    display: block;
+    position: absolute;
+    width: 32px;
+    height: 32px;
+    margin: 0 auto;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    right: 0;
+    /* border: 4px solid yellow; */
+    border: 4px solid rgb(105 216 203);
+    /* border-top-color: green; */
+    border-top-color: #303025;
+    border-radius: 50%;
+    animation: spinner 1s ease-in-out infinite;
+    /* background-color: skyblue; */
+    background-color: #c7d8f0ba;
+    margin-left: 12px;
+  }
+  
+  @keyframes spinner {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .loading {
+    pointer-events: none;
+    opacity: 0.5;
+  }
+
+  .blur {
+    /* filter: blur(12px);  */
+    pointer-events: none;
+    /* opacity: 0.25; */
+    opacity: 0.5;
+  }
+

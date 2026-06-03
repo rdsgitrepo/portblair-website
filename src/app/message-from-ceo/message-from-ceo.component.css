@@ -1,0 +1,40 @@
+#card {
+  width: 90%;
+  height: 70%;
+  margin-left: 70%;
+  margin-right: 70%;
+}
+
+h5 {
+
+  margin-right: 60px;
+  padding-left: 30px;
+}
+
+.card {
+  padding-left: 15px;
+  padding-right: 15px;
+}
+
+.namediv {
+  background-color: #fd9c17;
+  margin-top: 10px;
+  padding: 5px;
+  border-radius: 6px;
+
+}
+
+.image {
+  width: 220px;
+}
+
+.section-heading {
+  margin-bottom: 0px;
+  position: relative;
+  z-index: 1;
+}
+
+.txt-justify{
+  text-align: justify;
+}
+

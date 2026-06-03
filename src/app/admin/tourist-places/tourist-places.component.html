@@ -1,0 +1,177 @@
+<div class="card card-primary tendermaincard">
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500">Tourist places</span></p>
+    </div>
+
+    <div class="card-body">
+        <div class="container">
+            <form [formGroup]="formGroup">
+                <div class="form-group">
+                    <div class="row wow fadeInUp rowdiv">
+                        <div class="col-md-5 col-lg-5 col-sm-12">
+                            <label for="placename">Place Name <span class="mandatory-star">*</span>:</label>
+                            <input type="text" class="form-control" placeholder="Enter full Place Name"
+                                formControlName="placename"
+                                [ngClass]="{ 'is-invalid': submitted && D['placename'].errors }" />
+                            <div *ngIf="submitted && D['placename'].errors" class="invalid-feedback">
+                                <div *ngIf="D['placename']['errors']['required']">Place name is required
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-7 col-lg-7 col-sm-12">
+                            <label for="name">Title<span class="mandatory-star">*</span>:</label>
+                            <input type="text" class="form-control" placeholder="Enter Title name"
+                                formControlName="title" [ngClass]="{ 'is-invalid': submitted && D['title'].errors }" maxlength="1000"/>
+                            <div *ngIf="submitted && D['title'].errors" class="invalid-feedback">
+                                <div *ngIf="D['title']['errors']['required']">Title name is required</div>
+                            </div>
+                        </div>
+
+                        <div class="row wow fadeInUp rowdiv">
+                            <div class="col-md-12 col-lg-12 col-sm-12">
+                                <label for="description" class="ionlabel">Description<span
+                                        class="mandatory-star">*</span>:</label>
+                                <textarea type="text" class="form-control inputspace" placeholder=" Enter description"
+                                    formControlName="description"
+                                    [ngClass]="{ 'is-invalid': submitted && D['description'].errors }"  maxlength="5000" (keyup)="discriptionlength()"  (focusout)="lengthReset()"></textarea>
+                                    <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                                <div *ngIf="submitted && D['description'].errors" class="invalid-feedback">
+                                    <div *ngIf="D['description']['errors']['required']"> Description is
+                                        required</div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="row wow fadeInUp rowdiv">
+                            <div  class="col-md-4 col-lg-4 col-sm-12">
+                                <label for="name">Latitude<span class="mandatory-star">*</span>:</label>
+                                <input type="number" class="form-control" placeholder="Enter Latitude"
+                                    formControlName="latitude"
+                                    [ngClass]="{ 'is-invalid': submitted && D['latitude'].errors }">
+                                <div *ngIf="submitted && D['latitude'].errors" class="invalid-feedback">
+                                    <div *ngIf="D['latitude']['errors']['required']">Latitude is required</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label for="name">Longitude<span class="mandatory-star">*</span>:</label>
+                                <input type="number" class="form-control" placeholder="Enter Longitude"
+                                    formControlName="longitude"
+                                    [ngClass]="{ 'is-invalid': submitted && D['longitude'].errors }">
+                                <div *ngIf="submitted && D['longitude'].errors" class="invalid-feedback">
+                                    <div *ngIf="D['longitude']['errors']['required']">Longitude is required</div>
+                                </div>
+                            </div>
+                            <div class="col-md-4 col-lg-4 col-sm-12">
+                                <label for="photo">Photo <span class="mandatory-star">*</span>:</label>
+                                <input type="file" id="myfile" name="myfile" class="form-control"
+                                    placeholder="upload photo" formControlName="photo" accept="image/jpeg, image/png"
+                                    multiple (change)="onPhotoChange($event)"
+                                    [ngClass]="{ 'is-invalid': submitted && (D['photo'].value == '') }" />
+                                <div *ngIf="submitted && (D['photo'].value == '')" class="invalid-feedback">
+                                    <div *ngIf="submitted && (D['photo'].value == '')">photo is required
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </form>
+
+            <div class="col-md-2 col-lg-2 col-sm-12" >
+                <label for="status">Status <span class="mandatory-star">*</span>:</label>
+                <select name="status" class="form-control" id="status"
+                    [ngClass]="{'is-invalid':submitted && selectedValue == ''}" [(ngModel)]="selectedValue">
+                    <option value="" hidden>Choose</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+                </select>
+                <div *ngIf="submitted && (selectedValue == '')" class="invalid-feedback">
+                    <div>Status is required</div>
+                </div>
+            </div>
+
+            <div class="col-md-12">
+                <div class="row">
+                    <div class="col-md-4 " *ngFor="let img of uploadedFile; let i = index;">
+                        <img class="image" *ngIf="uploadedFile" [src]="img" width="100px" />
+                        <br>
+                        <i class="fa fa-trash mt-3 deleteIcon" style="margin-left:22%;" aria-hidden="true"
+                            (click)="deletePhotoFromupload(i)"></i>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-12" style="padding-top: 20px;">
+                <div class="row">
+                    <div class="col-md-4" *ngFor="let ele of photoList;let i = index;">
+                        <img class="imagess" [src]="aapi.downloadFileByFileIdAndType(editedCellData?.data?.id, 'TOURIST_PLACES_'+i)" alt="" style="width:100%">
+                        <br>
+                        <i class="fa fa-trash mt-3  deleteIcon" aria-hidden="true" (click)="deletePhotoFromList(i)"></i>
+                    </div>
+                </div>
+            </div>
+
+            <!-- <div class="col-md-8">
+                <div class="row">
+                   <div class="col-md-3 text-center" *ngFor="let img of uploadedFile;let i = index;">
+                    <img *ngIf="uploadedFile" [src]="img" width="100px" />
+                    <br>
+                    <i class="fa fa-trash mt-3  deleteIcon"aria-hidden="true" (click)="deletePhotoFromList(i)"></i>
+                   </div>
+                </div>
+            </div> -->
+
+            <div class="row">
+                <div class="col-12">
+                    <div style="text-align: center;">
+                        <button type="submit" class="btn btn-primary" class="btn  btn-lg" id="submitbtn"
+                            (click)="onSubmit(formGroup.value)">{{buttonName}} </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<div class="card card-primary list">
+    <div class="card-header">
+        <p class="card-title"><span style="font-size:20px;font-weight:500"> List Of Tourist Places</span></p>
+    </div>
+    <!-- /.card-header -->
+    <div class="card-body">
+        <ag-grid-angular style="height: 500px" class="ag-theme-alpine" [rowData]="newRowData" [columnDefs]="columnDefs"
+            rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+            (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+
+    </div>
+</div>
+
+<div class="modal fade bd-example-modal-md" id="myModal" aria-labelledby="myExtraLargeModalLabel" aria-hidden>
+    <div class="modal-dialog modal-md">
+
+        <div class="modal-content">
+            <div class="close" (click)="closeModal()">
+                <i class="fas fa-times"></i>
+            </div>
+
+            <div class="row">
+                <div style="text-align: center;">
+                    <h3 style="text-align: center;">{{modeldisplay?.title}}</h3>
+                </div>
+            </div>
+            
+
+            <div class="row" style=" margin-bottom: 35px;">
+                <div class="col-md-4" *ngFor="let ele of imagelist; let i = index">
+                    <img class="images" [src]="aapi.downloadFileByFileIdAndType(modeldisplay?.id, 'TOURIST_PLACES_'+i)" alt="" style="width:100%">
+
+
+                </div>
+            </div>
+            <!-- <div class="footer">  
+            </div> -->
+        </div>
+    </div>
+</div>

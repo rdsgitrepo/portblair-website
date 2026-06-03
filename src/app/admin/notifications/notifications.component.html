@@ -1,0 +1,79 @@
+<div class="card card-primary tendermaincard">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"><span style="font-size:20px;font-weight:500">Notifications</span></p>
+    </div>
+
+    <div class="card-body">
+        <div class="container">
+            <form [formGroup]="formGroup">
+                <div class="form-group">
+                    <div class="row  wow fadeInUp">
+                        <div class="col-md-7 col-lg-7 col-sm-12">
+                            <label for="title">Title <span class="mandatory-star">*</span>:</label>
+                            <input type="text" class="form-control" placeholder="Enter full Title"
+                                formControlName="title" [ngClass]="{ 'is-invalid': submitted && D['title'].errors }"
+                                maxlength="1000" />
+                            <div *ngIf="submitted && D['title'].errors" class="invalid-feedback">
+                                <div *ngIf="D['title']['errors']['required']">Title is required
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-12 col-lg-12 col-sm-12">
+                            <label for="description" class="ionlabel">Description<span
+                                    class="mandatory-star">*</span>:</label>
+                            <textarea type="text" class="form-control inputspace" placeholder=" Enter description"
+                                formControlName="description"
+                                [ngClass]="{ 'is-invalid': submitted && D['description'].errors }" maxlength="5000"
+                                (keyup)="discriptionlength()" (focusout)="lengthReset()"></textarea>
+                            <div *ngIf="len" class="text-end">Remaining characters : {{len}}</div>
+                            <div *ngIf="submitted && D['description'].errors" class="invalid-feedback">
+                                <div *ngIf="D['description']['errors']['required']"> Description is
+                                    required</div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            
+
+            <div class="col-md-2 col-lg-2 col-sm-12">
+                <label for="status">Status <span class="mandatory-star">*</span>:</label>
+                <select name="status" class="form-control" id="status" formControlName="status">
+                    <option value="" hidden>Choose</option>
+                    <option value="ACTIVE">ACTIVE</option>
+                    <option value="INACTIVE">INACTIVE</option>
+
+                    <!-- <div *ngIf="(selectedValue == '')" class="invalid-feedback">
+                        <div *ngIf=" (selectedValue  == '')">Status is required</div>
+                    </div> -->
+                </select>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div style="text-align: center;">
+
+                        <button type="submit" class="btn btn-primary" class="btn  btn-lg" id="submitbtn"
+                            (click)="onSubmit(formGroup.value)"> {{buttonName}} </button>
+                    </div>
+                </div>
+            </div>
+            </form>
+        </div>
+        <!-- </section> -->
+    </div>
+
+</div>
+
+<!-- AG-GRID -->
+<div class="card card-primary tendermaincard">
+    <div class="card-header">
+        <p class="card-title"> <span style="font-size:20px;font-weight:500">List of Notifications</span></p>
+    </div>
+    <div class="card-body aggridcss">
+        <ag-grid-angular style="height: 500px" class="ag-theme-alpine" [rowData]="rowData" [columnDefs]="columnDefs"
+            rowSelection="multiple" [animateRows]="true" [pagination]="true" [frameworkComponents]="frameworkComponents"
+            (gridReady)="onGridReady($event)">
+        </ag-grid-angular>
+    </div>
+</div>

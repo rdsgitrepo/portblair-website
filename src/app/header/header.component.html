@@ -1,0 +1,860 @@
+<header class="header-area">
+  <!-- Add this mobile toggle button in the header area -->
+<!-- <div class="mobile-menu-toggle d-md-none" (click)="toggleCard()">
+  <span class="navbar-toggler-icon"></span>
+</div> -->
+<!-- Add Google Translator beside the toggle button on mobile -->
+<!-- <div class="mobile-translator-container d-md-none">
+  <div id="google_translate_element_mobile" class="mobile-translator"></div>
+</div> -->
+<!-- Update the mobile menu card with close button -->
+<div class="card menucard mobile-sidebar" [class.d-none]="!isCardOpen">
+  <div class="card-body">
+    <!-- Close button for mobile menu -->
+    <div class="mobile-menu-header">
+      <button class="mobile-close-btn" (click)="toggleCard()">
+        <i class="fas fa-times"></i>
+      </button>
+      <div class="mobile-logo-section">
+        <img src="assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" class="mobile-logo">
+        <h5 class="card-title">Port Blair Smart City</h5>
+        <p class="card-text">Port Blair Municipal Council</p>
+      </div>
+    </div>
+    
+    <!-- Rest of your mobile menu content remains the same -->
+    <div class="row">
+      <div class="col-12">
+        <ul class="list-group list-group-flush">
+          <!-- Your existing mobile menu items -->
+          <li class="nav-item mb-2" *ngFor="let i of linksListMobileApp;">
+            <a [href]="i.linkAddress" target="_blank" class="linkname"><i class="fab fa-google-play linkicon"></i>{{i?.name}}</a>
+          </li>
+          <!-- ... rest of your mobile menu content ... -->
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mobile menu overlay -->
+<div class="mobile-menu-overlay" [class.show]="isCardOpen" (click)="toggleCard()"></div>
+  <!-- Top Navigation Bar (Screen Reader, Zoom, Social Media) -->
+  <nav class="navbar header-nav-bg navbar-expand-lg navbar-light  main-header-area" style="height: 28px !important;"
+       [class.sticky]="isSticky">
+    <div class="container-fluid">
+      <!-- Left Section: Screen Reader & Zoom Controls -->
+      <div class="col-md-6 mobile-left-section">
+        <li class="nav-item left">
+          <a class="nav-link active nav-item-color headerTextTop" (click)="screenReader()">
+            <i class="fa fa-volume-up"></i>
+            Screen Reader</a>
+        </li>
+        <li class="nav-item left">
+          <a class="nav-link active nav-item-color headerTextTop" (click)="zoomIn()">A +</a>
+        </li>
+        <li class="nav-item left">
+          <a class="nav-link active nav-item-color headerTextTop" (click)="resetZoom()">A</a>
+        </li>
+        <li class="nav-item left padding">
+          <a class="nav-link active nav-item-color headerTextTop" (click)="zoomOut()">A -</a>
+        </li>
+      </div>
+      
+      <!-- Center Section: Social Media Icons -->
+      <div class="col-md-2 mobile-center-section">
+        <div class="tiles-container">
+              <img class="social-media-icon wow fadeInUp tile notif " ion-tooltip content="Hover message"
+                data-wow-delay="1.5s" (click)="notifications()" src="assets/images/socialmediaicons/notification1.svg"
+                title="Notification" TooltipClass="custom-tooltip" />
+              <img class="social-media-icon wow fadeInUp tile" style="width: 22px !important;" data-wow-delay="1.5s" (click)="faceBookPage()"
+                src="./assets/images/socialmediaicons/facebook-brands.svg" title="Facebook" />
+
+              <img class="social-media-icon wow fadeInLeft tile" style="width: 22px !important;" ion-tooltip content="Instagram"
+                data-wow-delay="1.75s" (click)="instagramPage()" src="./assets/images/socialmediaicons/instagram-brands.svg"
+                title="Instagram" />
+              <img class="social-media-icon wow fadeInDown tile" style="width: 22px !important;" ion-tooltip content="Pinterest" data-wow-delay="1s"
+                (click)="pintrestPage()" src="./assets/images/socialmediaicons/pinterest-brands.svg" title="Pinterest" />
+                <img class="social-media-icon wow fadeInDown tile" style="width: 22px !important;" ion-tooltip content="Snap Chat" data-wow-delay="1s"
+                (click)="snapchatPage()" src="./assets/images/socialmediaicons/snapchat-brands.svg" title="Snap Chat" />
+              <img class="social-media-icon wow fadeInLeft tile" style="width: 22px !important;" ion-tooltip content="xTwutter"
+                data-wow-delay="1.5s" (click)="xtwitterPage()" src="./assets/images/socialmediaicons/x-twitter-brands.svg"
+                title="xTwitter" />
+            </div>
+      </div>
+      
+      <!-- Translator Section -->
+      <div class="col-md-2 mobile-translator-section">
+        <!-- Google Translator -->
+        <div class="main-header-google-div" id="google_translate_element_container">
+          <div id="google_translate_element1" class="d-flex">
+            <div class="translator"></div>
+          </div>
+        </div>
+      </div>
+      
+      <!-- Right Section: Mobile Toggle -->
+      <div class="col-md-2 mobile-right-section">
+        <!-- Mobile Toggle Button -->
+        <div class="mobile-menu-toggle d-md-none" (click)="toggleCard()">
+          <span class="navbar-toggler-icon"></span>
+        </div>
+      </div>
+      
+      <div class="col-12 text-end navbar-toggler">
+        <button class="navbar-toggler" type="button" aria-label="Toggle navigation" (click)="toggleCard()">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+      </div>
+    </div>
+  </nav>
+  
+  
+  <!-- Logo Section - HIDDEN ON MOBILE -->
+  <div class="d-none d-md-block">
+    <div class="logo-section" [class.hidden]="isSticky">
+      <div class="strip-border" id="myHeader">
+        <div class="row" style="height: 180px !important;">
+          <div class="col-md-3" style="background-color: #abcfff;">
+            <a class="navbar-brand" href="index.html">
+              <img src="assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo" style="width: 190px; height: 150px; margin-top: 5px;">
+            </a>
+          </div>
+          <div class="col-md-9" style="background-color: #abcfff;">
+           <img src="assets/images/hed title2.png" alt="hed cover" style="width: 1766px; height: 190px; margin-top: -10px;">
+            <div class="welcome-text" style="background-image: url('assets/images/background/header-bg.png'); background-size: cover; background-repeat: no-repeat; height: 180px; padding: 20px;">
+              <h1 class="text-center" style="color: #2e4b83; font-weight: bold; font-size: 30px;">{{languageData?.portBlairSmartCity}}</h1>
+              <h3 class="text-center" style="color: #2e4b83; font-weight: bold; font-size: 20px;">{{languageData?.portBlairMunicipalCouncil}}</h3>
+              <h5 class="text-center" style="color: #2e4b83; font-weight: bold; font-size: 16px;">{{languageData?.andamanAndNicobarIslands}}</h5>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <!-- Main Navigation Bar (Home, Login, etc.) - HIDDEN ON MOBILE -->
+  <nav class="navbar header-nav-bg navbar-expand-lg navbar-light main-header-area d-none d-md-block" style="height: 44px !important;"
+       [class.sticky]="isSticky">
+    <div class="container-fluid" id="pbmcNav" style="margin-left: 13% !important;">
+      <div class="navbar-collapse text-md-right d-flex">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0 mt-2" style="color:black !important;">
+          <li class="nav-item">
+            <a class="nav-link active nav-item-color" (click)="homePage()" aria-current="page"
+              style="cursor: pointer !important;"><i class="fal fa-home fa-fw"></i>
+              {{languageData?.menu_list?.home}}</a>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.pbspl}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border pbspl" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="aboutPbspl()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.about_pbspl}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="msgFromCeo()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.message_from_ceo}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="shareHolders()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.shareholders_pattern}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="siteMap()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.site_map}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="vissionMission()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span> {{languageData?.menu_list?.vision_mission}}</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.online_services}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border online_services" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="loginforServices() ? propertyTax(): openLoginModal('user-dashboard/property-tax')"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.property_tax}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="loginforServices() ? waterAndConservancy(): openLoginModal('user-dashboard/water-and-conservancy')"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.water_and_conservancy}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="loginforServices() ? commercialWater(): openLoginModal('user-dashboard/commercial-water')"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.commercial_water}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="loginforServices() ? shopRent(): openLoginModal('user-dashboard/shop-rent')"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.shop_rent}}</a></li>
+              <!-- <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="loginforServices() ? assessment(): openLoginModal('user-dashboard/assessment')"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.property_assesssment}}</a></li> -->
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.water_connections_list}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                href="https://pbmc.gov.in/portblair/searchshop"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.serach_market}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  href="https://pbmc.gov.in/applyonline"><span><img src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.apply_online}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList"><span><img
+                        src="./assets/images/header_icons/arrow.svg"
+                        class="onlinearrow"></span>{{languageData?.menu_list?.onlinewater_connectionlist}}</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.explore}}
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-border explore" aria-labelledby="navbarDropdown">
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="newsUpdates()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.news_updates}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="census()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.census}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="galleryPage()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.gallery}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="tourismPage()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.tourist_places}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="cityProfile()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.city_profile}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="events()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.events}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="cityMap()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.city_map}}</a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="masterPlan()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.master_plan}} </a>
+              </li>
+              <li>
+                <a class="dropdown-item" style="cursor: pointer !important;" (click)="faq()"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="arrowIcon"></span>{{languageData?.menu_list?.faq}}</a>
+              </li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.opportunities}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="investments()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.investments}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="careers()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.careers}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="training()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.training}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="showTenders()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.tenders}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="empanelment()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.empanelment}}</a></li>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.important_links}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown" >
+              <div class="scrollable-content">
+              <li><a class="dropdown-item" href="https://pbmc.gov.in/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>PBMC</a></li>
+              <li><a class="dropdown-item" href="https://andaman.gov.in/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>Andaman</a></li>
+              <li><a class="dropdown-item" href="https://www.andamantourism.gov.in/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.andaman_tourism}}</a></li>
+              <li><a class="dropdown-item" href="https://andaman.nic.in//" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.andaman_NIC}}</a></li>
+              <li><a class="dropdown-item" href="https://www.india.gov.in//" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.government_of_india}}</a></li>
+              <li><a class="dropdown-item" href="https://edistrict.andaman.gov.in/Home/Index"
+                  target="_blank"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.e_district_portal}}</a></li>
+              <li><a class="dropdown-item" href="https://andaman.gov.in/applyservices"
+                  target="_blank"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.list_of_e_services}}</a></li>
+              <li><a class="dropdown-item" href="https://dss.andaman.gov.in/ShipETicketingWeb/Login.jsp"
+                  target="_blank"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="onlinearrow"></span>{{languageData?.menu_list?.stars_e_ticketing}}</a></li>
+              <li><a class="dropdown-item" href="https://ants.andaman.gov.in/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.ants_bus_ticket_booking}}</a></li>
+              <li><a class="dropdown-item" href="http://andssw1.and.nic.in/apwdosp/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.water_tap_connection}}</a></li>
+              <li><a class="dropdown-item"
+                  href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml?statecd=Mzc2MzM2MzAzNjY0MzIzODM3NjIzNjY0MzY2MjM3NDE0ZQ=="
+                  target="_blank"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.road_tax_payment}}</a></li>
+              <li><a class="dropdown-item" href="https://ndhm.gov.in/" target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.ndhm}}</a></li>
+              <li><a class="dropdown-item" href="https://onlineregistrationani.gov.in/"
+                  target="_blank"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="imparrow"></span>{{languageData?.menu_list?.ngdrs}}</a></li>
+              <li><a class="dropdown-item" href="https://pbmc-obpas.com/ " target="_blank"><span><img
+                      src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>Building Plan
+                  Approval(OBPAS)</a></li>
+              <li><a class="dropdown-item" href="https://urjapay.andaman.gov.in/ " target="_blank"><span><img
+                src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>URJA PAY</a></li>
+              </div>
+            </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              Live Tracking
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border live-tracking" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" href="https://millitrack.com/" target="_blank"><span><img
+                          src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>PBMC</a></li>
+              <li><a class="dropdown-item" href="https://vlts.and.nic.in/" target="_blank"><span><img
+                          src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>Transport</a></li>
+                          <li><a class="dropdown-item" href="https://riseq.seismo.gov.in/riseq/earthquake" target="_blank"><span><img
+                            src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>Disaster Management</a></li>
+              <li><a class="dropdown-item" href="https://112.gov.in/" target="_blank"><span><img
+                src="./assets/images/header_icons/arrow.svg" class="imparrow"></span>Police</a></li>
+          </ul>
+          </li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle  nav-item-color" href="#" id="navbarDropdown" role="button"
+              data-bs-toggle="dropdown" aria-expanded="false">
+              {{languageData?.menu_list?.contact}}
+            </a>
+            <ul class="dropdown-menu dropdown-menu-border" aria-labelledby="navbarDropdown">
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="contactUs()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.contact_us}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="contactform()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.contact_form}}</a></li>
+              <li><a class="dropdown-item" target="_blank" style="cursor: pointer !important;"
+                  (click)="feedback()"><span><img src="./assets/images/header_icons/arrow.svg"
+                      class="opparrow"></span>{{languageData?.menu_list?.feedback}}</a></li>
+            </ul>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active nav-item-color" style="cursor: pointer !important;" data-bs-toggle="modal"
+              data-bs-target="#profileModal"
+              *ngIf="!checkUserLoginforProfile()">{{languageData?.menu_list?.profile}} |</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active nav-item-color" style="cursor: pointer !important;"
+              (click)="checklogin().val ? logOut(): openLoginModal('home')">{{checklogin().dat}}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+</header>
+
+<!-- Mobile Menu Card -->
+<div class="card menucard" [class.d-none]="!isCardOpen">
+  <div class="card-body">
+    <div class="row">
+      <div class="col-12">
+        <h5 class="card-title text-center">Port Blair Smart City</h5>
+        <p class="card-text text-center">Port Blair Municipal Council</p>
+      </div>
+    </div>
+    <div class="row">
+      <div class="col-12">
+        <ul class="list-group list-group-flush">
+          <!-- Mobile Links List -->
+          <li class="nav-item mb-2" *ngFor="let i of linksListMobileApp;">
+            <a [href]="i.linkAddress" target="_blank" class="linkname"><i class="fab fa-google-play linkicon"></i>{{i?.name}}</a>
+          </li>
+          <li class="nav-item mb-2" *ngFor="let i of linksList;">
+            <a [href]="i.linkAddress" target="_blank" class="linkname"><i class="fas fa-book linkicon"></i>{{i?.name}}</a>
+          </li>
+          
+          <!-- Home -->
+          <li class="list-group-item">
+            <a class="nav-link active card-nav-item-color" (click)="homePage()">{{languageData?.menu_list?.home}}</a>
+          </li>
+          
+          <!-- PBSPl Section -->
+          <li class="list-group-item menu-section-header" 
+              (click)="toggleMobileDropdown('pbspl')">
+            <strong class="text-primary">{{languageData?.menu_list?.pbspl}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['pbspl']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['pbspl']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="aboutPbspl()">{{languageData?.menu_list?.about_pbspl}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="corporation()">{{languageData?.corporation}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="msgFromCeo()">{{languageData?.menu_list?.message_from_ceo}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="bOD()">{{languageData?.boardOfDirectors}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="shareHolders()">{{languageData?.menu_list?.shareholders_pattern}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="keyPersonnel()">{{languageData?.keyPersonnel}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="siteMap()">{{languageData?.menu_list?.site_map}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="vissionMission()">{{languageData?.menu_list?.vision_mission}}</a>
+            </li>
+          </div>
+          
+          <!-- Online Services Section -->
+          <li class="list-group-item menu-section-header" 
+              (click)="toggleMobileDropdown('onlineServices')">
+            <strong class="text-primary">{{languageData?.menu_list?.online_services}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['onlineServices']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['onlineServices']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="loginforServices() ? propertyTax(): openLoginModal('user-dashboard/property-tax')">{{languageData?.menu_list?.property_tax}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="loginforServices() ? waterAndConservancy(): openLoginModal('user-dashboard/water-and-conservancy')">{{languageData?.menu_list?.water_and_conservancy}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="loginforServices() ? commercialWater(): openLoginModal('user-dashboard/commercial-water')">{{languageData?.menu_list?.commercial_water}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="loginforServices() ? shopRent(): openLoginModal('user-dashboard/shop-rent')">{{languageData?.menu_list?.shop_rent}}</a>
+            </li>
+            <!-- <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="loginforServices() ? assessment(): openLoginModal('user-dashboard/assessment')">{{languageData?.menu_list?.property_assesssment}}</a>
+            </li> -->
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList" target="_blank">{{languageData?.menu_list?.water_connections_list}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc.gov.in/portblair/searchshop" target="_blank">{{languageData?.menu_list?.serach_market}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc.gov.in/applyonline" target="_blank">{{languageData?.menu_list?.apply_online}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc.gov.in/portblair/OnlineWaterConnectionList" target="_blank">{{languageData?.menu_list?.onlinewater_connectionlist}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="masterInformation()">{{languageData?.masterInformation}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="searchshop()">{{languageData?.searchShop}}</a>
+            </li>
+          </div>
+          
+          <!-- Explore Section -->
+          <li class="list-group-item menu-section-header dropdown-toggle-mobile" 
+              (click)="toggleMobileDropdown('explore')" 
+              [class.active]="mobileDropdownStates['explore']">
+            <strong class="text-primary">{{languageData?.menu_list?.explore}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['explore']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['explore']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="newsUpdates()">{{languageData?.menu_list?.news_updates}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="census()">{{languageData?.menu_list?.census}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="galleryPage()">{{languageData?.menu_list?.gallery}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="tourismPage()">{{languageData?.menu_list?.tourist_places}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="cityProfile()">{{languageData?.menu_list?.city_profile}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="events()">{{languageData?.menu_list?.events}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="cityMap()">{{languageData?.menu_list?.city_map}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="masterPlan()">{{languageData?.menu_list?.master_plan}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="faq()">{{languageData?.menu_list?.faq}}</a>
+            </li>
+          </div>
+          
+          <!-- Opportunities Section -->
+          <li class="list-group-item menu-section-header dropdown-toggle-mobile" 
+              (click)="toggleMobileDropdown('opportunities')" 
+              [class.active]="mobileDropdownStates['opportunities']">
+            <strong class="text-primary">{{languageData?.menu_list?.opportunities}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['opportunities']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['opportunities']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="investments()">{{languageData?.menu_list?.investments}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="careers()">{{languageData?.menu_list?.careers}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="training()">{{languageData?.menu_list?.training}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="showTenders()">{{languageData?.menu_list?.tenders}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="empanelment()">{{languageData?.menu_list?.empanelment}}</a>
+            </li>
+          </div>
+          
+          <!-- Important Links Section -->
+          <li class="list-group-item menu-section-header dropdown-toggle-mobile" 
+              (click)="toggleMobileDropdown('importantLinks')" 
+              [class.active]="mobileDropdownStates['importantLinks']">
+            <strong class="text-primary">{{languageData?.menu_list?.important_links}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['importantLinks']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['importantLinks']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc.gov.in/" target="_blank">PBMC</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://andaman.gov.in/" target="_blank">Andaman</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://www.andamantourism.gov.in/" target="_blank">{{languageData?.menu_list?.andaman_tourism}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://andaman.nic.in//" target="_blank">{{languageData?.menu_list?.andaman_NIC}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://www.india.gov.in//" target="_blank">{{languageData?.menu_list?.government_of_india}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://edistrict.andaman.gov.in/Home/Index" target="_blank">{{languageData?.menu_list?.e_district_portal}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://andaman.gov.in/applyservices" target="_blank">{{languageData?.menu_list?.list_of_e_services}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://dss.andaman.gov.in/ShipETicketingWeb/Login.jsp" target="_blank">{{languageData?.menu_list?.stars_e_ticketing}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://ants.andaman.gov.in/" target="_blank">{{languageData?.menu_list?.ants_bus_ticket_booking}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="http://andssw1.and.nic.in/apwdosp/" target="_blank">{{languageData?.menu_list?.water_tap_connection}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://vahan.parivahan.gov.in/vahanservice/vahan/ui/statevalidation/homepage.xhtml?statecd=Mzc2MzM2MzAzNjY0MzIzODM3NjIzNjY0MzY2MjM3NDE0ZQ==" target="_blank">{{languageData?.menu_list?.road_tax_payment}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://ndhm.gov.in/" target="_blank">{{languageData?.menu_list?.ndhm}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://onlineregistrationani.gov.in/" target="_blank">{{languageData?.menu_list?.ngdrs}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://pbmc-obpas.com/" target="_blank">Building Plan Approval(OBPAS)</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://urjapay.andaman.gov.in/" target="_blank">URJA PAY</a>
+            </li>
+          </div>
+          
+          <!-- Live Tracking Section -->
+          <li class="list-group-item menu-section-header dropdown-toggle-mobile" 
+              (click)="toggleMobileDropdown('liveTracking')" 
+              [class.active]="mobileDropdownStates['liveTracking']">
+            <strong class="text-primary">Live Tracking</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['liveTracking']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['liveTracking']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://millitrack.com/" target="_blank">PBMC</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://vlts.and.nic.in/" target="_blank">Transport</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://riseq.seismo.gov.in/riseq/earthquake" target="_blank">Disaster Management</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" href="https://112.gov.in/" target="_blank">Police</a>
+            </li>
+          </div>
+          
+          <!-- Contact Section -->
+          <li class="list-group-item menu-section-header dropdown-toggle-mobile" 
+              (click)="toggleMobileDropdown('contact')" 
+              [class.active]="mobileDropdownStates['contact']">
+            <strong class="text-primary">{{languageData?.menu_list?.contact}}</strong>
+            <i class="fas fa-chevron-down float-end mobile-dropdown-arrow" 
+               [class.rotate]="mobileDropdownStates['contact']"></i>
+          </li>
+          <div class="mobile-dropdown-content" [class.show]="mobileDropdownStates['contact']">
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="contactUs()">{{languageData?.menu_list?.contact_us}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="contactform()">{{languageData?.menu_list?.contact_form}}</a>
+            </li>
+            <li class="list-group-item">
+              <a class="nav-link active card-nav-item-color" (click)="feedback()">{{languageData?.menu_list?.feedback}}</a>
+            </li>
+          </div>
+          
+          <li class="list-group-item">
+            <a class="nav-link active card-nav-item-color" data-bs-toggle="modal" data-bs-target="#profileModal" *ngIf="!checkUserLoginforProfile()">{{languageData?.menu_list?.profile}}</a>
+          </li>
+          <li class="list-group-item">
+            <a class="nav-link active card-nav-item-color" (click)="checklogin().val ? logOut(): openLoginModal('home')">{{checklogin().dat}}</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Button trigger modal -->
+<button [hidden]="isLoginButtonHidden" id="loginButton" type="button" class="btn btn-primary" data-bs-toggle="modal"
+  data-bs-target="#exampleModal">
+  Login Modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="exampleModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog ">
+    <div class="modal-content ">
+      <!-- <div class="modal-header login-header">
+        <h5 class="modal-title text-center" id="exampleModalLabel">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div> -->
+      <div class="modal-body">
+
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4 loginContent">
+              <div class="card p-4 card-bg text-center position-relative">
+                <div><img src="./assets/img/Port_Blair_Smart_Projects_LOGO.png" alt="PBMC Logo"
+                    style="width:40%; height: auto;"></div> <span class="backHome"><a href="index.html"><i
+                          class="fas fa-home fa-lg"></i></a></span>
+                <h4 class="mb-3 text-start">Login</h4>
+                <form #form="ngForm" (ngSubmit)="login(form)" action="index.html" class="needs-validation text-start"
+                  novalidate>
+                  <div class="row g-3">
+                    <div class="col-12">
+                      <label for="username" class="form-label">Username</label>
+                      <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                        <input type="text" name="mobile" class="form-control" id="mobile" placeholder="Username"
+                          [(ngModel)]="loginForm.mobile" required="">
+                      </div>
+                      <div class="msg" *ngIf="submitted && !loginForm.mobile"> Your username is required. </div>
+                    </div>
+                    <div class="col-12">
+                      <label for="password" class="form-label">Password</label>
+                      <div class="input-group has-validation">
+                        <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                        <input type="password" name="password" class="form-control" id="password"
+                          placeholder="Password" [(ngModel)]="loginForm.password" required="">
+                      </div>
+                      <div class="msg" *ngIf="submitted && !loginForm.password" >Your Password is required.</div>
+                    </div>
+
+            
+                    <div class="d-flex justify-content-center margin-top">
+                      <div class="spinner-border text-info" role="status" *ngIf="loader.isLoading$ | async">
+                        <span class="visually-hidden">Loading...</span>
+                      </div>
+                    </div>
+                
+
+                    <div class="form-group">
+                      <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                    </div>
+                    <div class="form-group mt-3">
+                      <div class="col-12 text-md-right d-flex justify-content-end">
+                        <a  class="text-dark" (click)="showForgotPasswordMessage = true">Forgot Password</a>
+                      </div>
+                    </div>
+                    <div *ngIf="showForgotPasswordMessage">
+                   
+                      <label class="msg">Password reset instructions sent to your email.</label>
+                    </div>
+                    
+                    <div *ngIf="!submitted">
+                      <label class="msg">Enter Valid Username or Password</label>
+                    </div>
+                    {{errTxt}}
+                  </div>
+                </form>
+
+              </div>
+              <p class="w-100 text-center text-white mt-2">— Or Don't have an account? —</p>
+              <div class="social d-flex text-center justify-content-center">
+                <a href="https://pbmc.gov.in/portblair/newRegistration" target="_blank"
+                  class="px-2 py-2 me-md-1 rounded"><span class="ion-logo-facebook mer-2"></span> Register</a>
+              </div>
+              <div class="text-center justify-content-center">
+                <button type="button" id="modalCloseButton" class="btn btn-secondary closeBtn"
+                  data-bs-dismiss="modal">Close</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+      </div> -->
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+
+<!-- Button trigger modal -->
+<button [hidden]="isProfileButtonHidden" id="profileButton" type="button" class="btn btn-primary"
+  data-bs-toggle="modal" data-bs-target="#exampleModal">
+  Profile Modal
+</button>
+
+<!-- Modal -->
+<div class="modal fade" id="profileModal" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="exampleModalLabel">Profile</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+
+        <div class="container">
+          <div class="row justify-content-center">
+            <div class="col-md-6 col-lg-4 profileContent">
+              <div class="text-center position-relative">
+                <div><img src="./assets/img/team3.jpg" alt="User Profile" class="profileimg"></div>
+
+                <h4 class="mb-3 text-center label">{{userProfile?.name}}</h4>
+
+              </div>
+              <div class="list-group listdiv">
+                <li class="list-group-item">
+                  <i class="far fa-user fa-fw fa-fw me-4 icon"></i>
+                  <label class="label">User Id</label>
+
+                  <span class="float-end">{{userProfile?.userId}}</span>
+                </li>
+                <li class="list-group-item">
+                  <i class="far fa-address-card fa-fw me-4 icon"></i>
+                  <label class="label">Name</label>
+                  <span class="float-end">{{userProfile?.name}}</span>
+                </li>
+
+                <li class="list-group-item">
+                  <i class="fas fa-mobile-alt fa-fw me-4 icon"></i>
+                  <label class="label">Mobile Number</label>
+                  <span class="float-end">{{userProfile?.mobile}}</span>
+                </li>
+                <li class="list-group-item">
+                  <i class="far fa-envelope fa-fw me-4 icon"></i>
+                  <label class="label">Email</label>
+                  <span class="float-end">{{userProfile?.email}}</span>
+                </li>
+                <li class="list-group-item ">
+                  <i class="fas fa-male fa-fw me-4 icon"></i>
+                  <label class="label"> Guardian Name</label>
+                  <span class="float-end">{{userProfile?.fatherHusbandName}}</span>
+                </li>
+                <li class="list-group-item">
+                  <i class="far fa-building fa-fw me-4 icon"></i>
+                  <label class="label">City</label>
+
+                  <span class="float-end">{{userProfile?.city}}</span>
+                </li>
+                <li class="list-group-item ">
+                  <i class="fas fa-map-marker-alt fa-fw me-4 icon"></i>
+
+                  <label class="label"> Address</label>
+
+                  <span class="float-end">{{userProfile?.address}}</span>
+                </li>
+
+              </div>
+
+              <div class="text-center justify-content-center" style="margin-top: 28px;">
+                <button type="button" id="modalCloseButton" class="btn btn-secondary closeBtn"
+                  data-bs-dismiss="modal">Close</button>
+              </div>
+
+
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Profile Modal -->
+<!-- <button type="button" class="btn btn-primary" data-toggle="modal" data-target=".bd-example-modal-sm">Small modal</button>
+
+<div class="modal fade bd-example-modal-sm" tabindex="-1" role="dialog" aria-labelledby="mySmallModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-sm">
+    <div class="modal-content">
+      ...
+    </div>
+  </div>
+</div> -->

@@ -1,0 +1,29 @@
+<div style="padding: 3%;">
+    <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+        <h6 class="ribbon wow fadeInRight" data-wow-delay="0s"><span class="ms-2">{{languageData?.menu_list?.details_of_key_personnel}}</span></h6>
+    </div>
+        <div class="card-body">
+            <div class="card">
+                <div class="card-header">
+                    <b>The Key Personnel of PBSPL</b>
+                </div>
+                <div class="card-body wow fadeInRight">
+                    <div class="row">
+                        <div class="col-8 col-md-8">
+                            <b>{{keyPersonnel.keyperson.name}}</b>  
+                            <div>{{keyPersonnel.keyperson.designation}}</div>
+                            <div> 
+                                <p [innerHTML]="getSafeHtml(keyPersonnel.description)"></p>
+                            </div>
+                        </div>
+                        <div class="col-4 col-md-4">
+                            <img style="height: unset !important;width: 160px;border: 1px solid grey" src="https://portblairsmartcity.com/portblair/api/v1/file-upload/{{keyPersonnel.keyperson.id}}/type/BOARD_OF_DIRECTORS/download" class="wow fadeInUp">
+                        </div>
+                    </div>
+                </div>
+
+                
+            </div>
+        </div>
+    
+</div>

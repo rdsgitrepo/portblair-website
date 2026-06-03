@@ -1,0 +1,149 @@
+<div class="wow fadeInRight" data-wow-delay=".5s" style="background-image:url(assets/img/city/portblair1.jpg);padding-bottom: 45px;">
+    <div class="container wow fadeInLeft">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                    <h2 class="page-title colorForHeader">Gallery</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<section>
+    <div style="width: 100%;text-align: center;"  *ngIf="gallary.length==0">
+        <div>
+          <img src="assets/images/coming.jpeg" width="50%"/>
+        </div>      
+      </div>
+    <div class="container mt-5">
+        <div class="container-sm">
+            <div class="row">
+                <div *ngFor="let img of gallary" class="col-12 col-md-6 col-lg-4">
+                    {{img?.fileType}}
+                    <div class="single-post-area wow fadeInUp"  *ngIf="img?.fileType == 'IMAGE'">
+                        <a class="post-thumbnail">
+                            <img [src]="aapi.downloadFileByFileId(img.id)" alt="" />
+                        </a>
+                    </div>
+                    <div class="single-post-area wow fadeInUp"  *ngIf="img?.fileType == 'VIDEO'">
+                        <div class="col-md-6 mb-2 mt-2">
+                            <video width="300"controls [src]="aapi.downloadFileByFileId(img.id)">
+                                Your browser does not support the video tag.
+                            </video>
+                        </div> 
+                    </div>
+                </div>
+            </div>
+            <br/>
+            <!-- <div class="row">
+                <div class="col-md-6 mb-2 mt-2">
+                <video width="70%" height="70%" controls>
+                    <source [src]="aapi.downloadFileByFileId(1)" type="video/mp4">
+                    Your browser does not support the video tag.
+                   </video>
+                </div> 
+            </div> -->
+        </div>
+    </div>
+</section>
+
+
+
+
+<!-- <-------------*-below code is used for selected categories of  images--*------> -->
+
+<!-- <p>gallery works!</p> -->
+<!-- <div class="breadcrumb-area bg-img jarallax bg-overlay" style="background-image:url(assets/img/gallery/gallery1.jpg);height:40vh">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                    <h2 class="page-title">Gallery</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<!-- <div class="wow fadeInRight"  data-wow-delay=".5s" style="background-image:url(assets/img/gallery/1.jpeg)">
+  <div class="container wow fadeInLeft">
+      <div class="row">
+          <div class="col-12">
+              <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                  <h2 class="page-title colorForHeader">Gallery</h2>
+                  <nav aria-label="breadcrumb">
+                      <ol class="breadcrumb justify-content-center">
+                          <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                          <li class="breadcrumb-item active" aria-current="page">Gallery</li>
+                      </ol>
+                  </nav>
+              </div>
+          </div>
+      </div>
+  </div>
+</div>
+
+<section>
+    <div class="container mt-5"> 
+      <div class="row">
+        <nav>
+          <div class="nav nav-tabs" id="nav-tab" role="tablist">
+            <ng-container *ngFor="let category of categories">
+              <button class="nav-link" 
+                      [class.active]="category === selectedCategory" 
+                      [id]="'nav-' + category.title + '-tab'" 
+                      data-bs-toggle="tab" 
+                      [attr.data-target]="'#nav-' + category.title" 
+                      type="button" 
+                      role="tab" 
+                      [attr.aria-controls]="'nav-' + category.title" 
+                      [attr.aria-selected]="category === selectedCategory" 
+                      (click)="filesBySelectedCategory(category)" 
+                      style="color:blue;">
+                {{ category.title }}
+              </button>
+            </ng-container>
+          </div>
+        </nav>
+      </div>
+      
+      <div class="row"*ngFor="let category of categories;let ind = index;">
+        <div *ngIf="category.id == selectedCategory" class=" mt-5 mb-5">
+          
+            <div class="container-sm">
+               <div class="row">
+                <div *ngFor="let img of filesList" class="col-12 col-md-6 col-lg-4">
+                    <div class="single-post-area wow fadeInUp">
+                        <a class="post-thumbnail">
+                            <img [src]="aapi.downloadFileByFileId(img.id)" alt="" />
+                        </a>
+                    </div>
+                </div>
+
+               </div>
+            </div>
+
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  
+   -->
+  
+
+
+<!-- commit -->

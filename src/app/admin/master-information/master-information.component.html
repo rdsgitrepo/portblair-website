@@ -1,0 +1,628 @@
+<div class="card card-primary h-100 newsupdatemaincard">
+    <div class="card-header">
+        <p class="card-title wow fadeInUp"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.revenue_information}}</span></p>
+    </div>
+
+    
+    <!-- <form>
+        <div class="row">
+            <div class="form-group">
+                <div style="color:rgba(20, 110, 120, 0.956);padding-top: 10px ;">
+                    <h5 class="card-title Name">Charge Name</h5>  
+                </div> 
+        <div class="col-4 col-4">
+            <select
+                class="dropdown"
+                id="chargeName"
+                name="selectedMaster"
+                required=""
+                [(ngModel)]="selectedMaster"
+                (change)="getSelectedMaster()"
+               ><br>
+                <option value="" hidden>Select</option>
+                <option *ngFor="let mst of masterData ;" [value]="mst.chargeId" >{{mst?.chargeName }}</option>
+              </select>
+               
+        </div>
+     </div>
+        </div>
+        <br>
+        <div class="form-group" *ngFor="let master of selectedMasterData ;">
+            <div class="row">
+                
+                <div class="col-md-4 col-6" *ngIf="master.address=='Y'">
+                    <label class="label" for="address">Address<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Address"
+                    id="address"
+                    name="address"
+                    class="input"
+                    required
+                    [(ngModel)]="master.address_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.amount=='Y'">
+                    <label class="label" for="amountId">Amount<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Amount"
+                    id="amount"
+                    name="amount"
+                    class="input"
+                    required
+                    [(ngModel)]="master.amount_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.cautionMoney=='Y'">
+                    <label class="label" for="cautionMoney">Caution Money<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter cautionMoney"
+                    id="cautionMoney"
+                    name="cautionMoney"
+                    class="input"
+                    required
+                    [(ngModel)]="master.cautionMoney_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.chargeId=='Y'">
+                    <label class="label" for="chargeId">Charge<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter chargeId"
+                    id="chargeId"
+                    name="chargeId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.chargeId_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.citizenId=='Y'">
+                    <label class="label" for="citizenId">Citizen<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter citizenId"
+                    id="citizenId"
+                    name="citizenId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.citizenId_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.dateFromTo=='Y'">
+                    <label class="label" for="DateFromTo">DateFromTo<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="date"
+                    placeholder="Enter DateFromTo"
+                    id="dateFromTo"
+                    name="dateFromTo"
+                    class="input"
+                    required
+                    [(ngModel)]="master.dateFromTo_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.gst=='Y'">
+                    <label class="label" for="gst">Gst<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter gst"
+                    id="gst"
+                    name="gst"
+                    class="input"
+                    required
+                    [(ngModel)]="master.gst_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.head=='Y'">
+                    <label class="label" for="head">Head<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Head"
+                    id="head"
+                    name="head"
+                    class="input"
+                    required
+                    [(ngModel)]="master.head_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.location=='Y'">
+                    <label class="label" for="location">Location<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter location"
+                    id="location"
+                    name="location"
+                    class="input"
+                    required
+                    [(ngModel)]="master.location_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.manualReceiptNumber=='Y'">
+                    <label class="label" for="manualReceiptNumber">Manual Number<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter manual Number"
+                    id="manualReceiptNumber"
+                    name="manualReceiptNumber"
+                    class="input"
+                    required
+                    [(ngModel)]="master.manualReceiptNumber_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.mobile=='Y'">
+                    <label class="label" for="mobile">Mobile<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter mobile"
+                    id="mobile"
+                    name="mobile"
+                    class="input"
+                    required
+                    [(ngModel)]="master.mobile_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.name=='Y'">
+                    <label class="label" for="name">Name<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Name"
+                    id="name"
+                    name="name"
+                    class="input"
+                    required
+                    [(ngModel)]="master.name_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.remarks=='Y'">
+                    <label class="label" for="remarks">Remarks<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter remarks"
+                    id="remarks"
+                    name="remarks"
+                    class="input"
+                    required
+                    [(ngModel)]="master.remarks_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.stateId =='Y'">
+                    <label class="label" for="StateId">State<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter StateId"
+                    id="stateId"
+                    name="stateId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.stateId_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.tds=='Y'">
+                    <label class="label" for="Tds">Tds<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Tds"
+                    id="Tds"
+                    name="Tds"
+                    class="input"
+                    required
+                    [(ngModel)]="master.Tds_value"
+                    />
+                </div>
+
+                <div class="col-md-4 col-6" *ngIf="master.tenderName=='Y'">
+                    <label class="label" for="TenderName">Tender Name<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter TenderName"
+                    id="TenderName"
+                    name="TenderName"
+                    class="input"
+                    required
+                    [(ngModel)]="master.TenderName_value"
+                    />
+                </div>
+                <div class="col-md-4 col-6" *ngIf="master.totalAmount=='Y'">
+                    <label class="label" for="totalamount">Total Amount<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Total Amount"
+                    id="totalamount"
+                    name="totalamount"
+                    class="input"
+                    required
+                    [(ngModel)]="master. totalAmount_value"
+                    />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" style="text-align: center;">
+                    <button class="btn get-button" (click)="onSubmit(master)">Save</button>
+                </div>
+        </div>
+        <br>
+    </div>
+    </form> -->
+
+    <form>
+        <div class="row">
+            <div class="form-group">
+                <div style="color:rgba(20, 110, 120, 0.956);padding-top: 10px ;">
+                    <h5 class="card-title Name"> {{languageData?.menu_list?.charge_name}}</h5>  
+                </div> 
+        <div class="col-4 col-4">
+            <select
+                class="dropdown"
+                id="chargeName"
+                name="selectedMaster"
+                required=""
+                [(ngModel)]="selectedMaster"
+                (change)="getSelectedMaster()"
+               ><br>
+                <option value="" hidden>Select</option>
+                <option *ngFor="let mst of masterData ;" [value]="mst.chargeId" >{{mst?.chargeName }}</option>
+              </select>
+               
+        </div>
+     </div>
+        </div>
+        <br>
+        <div class="form-group" *ngFor="let master of selectedMasterData ;">
+            <div class="row">
+                
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.address=='Y'">
+                    <label class="label" for="address"> {{languageData?.menu_list?.address}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Address"
+                    id="address"
+                    name="address"
+                    class="input"
+                    required
+                    [(ngModel)]="master.address_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.amount=='Y'">
+
+                    <label class="label" for="amountId"> {{languageData?.menu_list?.amount}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Amount"
+                    id="amount"
+                    name="amount"
+                    class="input"
+                    required
+                    [(ngModel)]="master.amount_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.cautionMoney=='Y'">
+
+                    <label class="label" for="cautionMoney">{{languageData?.menu_list?.caution_money}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter cautionMoney"
+                    id="cautionMoney"
+                    name="cautionMoney"
+                    class="input"
+                    required
+                    [(ngModel)]="master.cautionMoney_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.chargeId=='Y'">
+
+                    <label class="label" for="chargeId">{{languageData?.menu_list?.charge}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter chargeId"
+                    id="chargeId"
+                    name="chargeId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.chargeId_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.citizenId=='Y'">
+
+                    <label class="label" for="citizenId">{{languageData?.menu_list?.citizen}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter citizenId"
+                    id="citizenId"
+                    name="citizenId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.citizenId_value"
+                    />
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.dateFromTo=='Y'">
+
+                    <label class="label" for="DateFromTo">{{languageData?.menu_list?.date_from}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="date"
+                    placeholder="Enter DateFrom"
+                    id="dateFrom"
+                    name="dateFrom"
+                    class="input"
+                    required
+                    [(ngModel)]="master.dateFrom_value"
+                    />
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.dateFromTo=='Y'">
+
+                    <label class="label" for="DateTo">{{languageData?.menu_list?.date_to}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="date"
+                    placeholder="Enter DateTo"
+                    id="dateTo"
+                    name="dateTo"
+                    class="input"
+                    required
+                    [(ngModel)]="master.dateTo_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.gst=='Y'">
+
+                    <label class="label" for="gst">{{languageData?.menu_list?.gst}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter gst"
+                    id="gst"
+                    name="gst"
+                    class="input"
+                    required
+                    [(ngModel)]="master.gst_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.head=='Y'">
+                    <label class="label" for="head"> {{languageData?.menu_list?.head}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Head"
+                    id="head"
+                    name="head"
+                    class="input"
+                    required
+                    [(ngModel)]="master.head_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.location=='Y'">
+                    <label class="label" for="location"> {{languageData?.menu_list?.location}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter location"
+                    id="location"
+                    name="location"
+                    class="input"
+                    required
+                    [(ngModel)]="master.location_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.manualReceiptNumber=='Y'">
+
+                    <label class="label" for="manualReceiptNumber"> {{languageData?.menu_list?.manual_number}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter manual Number"
+                    id="manualReceiptNumber"
+                    name="manualReceiptNumber"
+                    class="input"
+                    required
+                    [(ngModel)]="master.manualReceiptNumber_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.mobile=='Y'">
+
+                    <label class="label" for="mobile">{{languageData?.menu_list?.mobile}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter mobile"
+                    id="mobile"
+                    name="mobile"
+                    class="input"
+                    required
+                    [(ngModel)]="master.mobile_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.name=='Y'">
+                    <label class="label" for="name"> {{languageData?.menu_list?.name}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Name"
+                    id="name"
+                    name="name"
+                    class="input"
+                    required
+                    [(ngModel)]="master.name_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.remarks=='Y'">
+                    <label class="label" for="remarks"> {{languageData?.menu_list?.remarks}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter remarks"
+                    id="remarks"
+                    name="remarks"
+                    class="input"
+                    required
+                    [(ngModel)]="master.remarks_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.stateId =='Y'">
+
+                    <label class="label" for="StateId">{{languageData?.menu_list?.state}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter StateId"
+                    id="stateId"
+                    name="stateId"
+                    class="input"
+                    required
+                    [(ngModel)]="master.stateId_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.tds=='Y'">
+
+                    <label class="label" for="Tds"> {{languageData?.menu_list?.tds}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Tds"
+                    id="Tds"
+                    name="Tds"
+                    class="input"
+                    required
+                    [(ngModel)]="master.Tds_value"
+                    />
+                </div>
+
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.tenderName=='Y'">
+
+                    <label class="label" for="TenderName">{{languageData?.menu_list?.tender_name}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter TenderName"
+                    id="TenderName"
+                    name="TenderName"
+                    class="input"
+                    required
+                    [(ngModel)]="master.TenderName_value"
+                    />
+                </div>
+                    <div class="col-lg-3 col-md-6 col-sm-12" *ngIf="master.totalAmount=='Y'">
+                    <label class="label" for="totalamount">{{languageData?.menu_list?.total_amount}}<span class="mandatory-star">*</span>:</label>
+
+                    <input
+                    type="text"
+                    placeholder="Enter Total Amount"
+                    id="totalamount"
+                    name="totalamount"
+                    class="input"
+                    required
+                    [(ngModel)]="master.totalAmount_value"
+                    />
+                </div>
+            </div>
+            <div class="row">
+                <div class="col-12" style="text-align: center;">
+                    <button class="btn get-button" (click)="onSubmit(master)">{{languageData?.menu_list?.Process_Payment}}</button>
+                </div>
+        </div>
+        <br>
+    </div>
+    </form>
+           
+     <div style="color:rgba(20, 110, 120, 0.956); ;"><h5 class="card-title Name">{{languageData?.menu_list?.payment_history}}</h5> 
+        </div> 
+                <div class="row " >
+                  <div class="col-md-5 history" *ngFor="let pay of paymentHistory" > 
+                    <div style="padding-left:10px">
+                    <h6 class="card-title">{{pay.dateFrom}}</h6>    
+                </div>       
+                <div class="rowdata" >
+                  <table class="historytable">
+                    <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.name}}</th>
+                        <td class="tabledata">{{pay.name}} </td>
+                      </tr>
+                      <tr class="tablerow">
+                        <th class="tableheader"> {{languageData?.menu_list?.receipt}} </th>
+                        <td class="tabledata"> {{pay.receiptId}} </td>
+                      </tr>
+                    <tr class="tablerow">
+                      <th class="tableheader"> {{languageData?.menu_list?.charge}}</th>
+                      <td class="tabledata">{{pay.chargeId}} </td>
+                    </tr>                   
+                    
+                    <tr class="tablerow">
+                      <th class="tableheader">{{languageData?.menu_list?.charge_name}}</th>
+                      <td class="tabledata">{{pay.chargeName}}</td>
+                    </tr>
+        
+                    <tr class="tablerow">
+                      <th class="tableheader"> {{languageData?.menu_list?.date_from}}</th>
+                      <td class="tabledata">{{pay.dateFrom}} </td>
+                    </tr>
+                    <tr class="tablerow">
+                      <th class="tableheader">{{languageData?.menu_list?.date_to}}</th>
+                      <td class="tabledata">{{pay.dateTo}}</td>
+                    </tr>
+        
+                    <tr class="tablerow">
+                      <th class="tableheader">{{languageData?.menu_list?.date_of_payment}}</th>
+                      <td class="tabledata">{{pay.dateofPayment}}</td>
+                    </tr>
+                    <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.ulb}}</th>
+                        <td class="tabledata"> {{pay?.ulbId}} </td>
+                      </tr>
+  
+                      <tr class="tablerow">
+                        <th class="tableheader">{{languageData?.menu_list?.total_amount}}</th>
+                        <td class="tabledata"> {{pay.totalamount}} </td>
+                      </tr>      
+                   
+                  </table>
+                
+                </div>
+                </div>
+                <br>
+              </div>
+              
+          </div>
+
+
+          <!-- Spinner -->
+<div class="d-flex justify-content-center margin-top">
+    <div class="spinner-border text-info" role="status" style="width: 3rem; height: 3rem;margin-top: 50px;" *ngIf="loader.isLoading$ | async">
+      <span class="visually-hidden">{{languageData?.menu_list?.loading}}</span>
+    </div>
+    </div> 
+   <!-- /Spinner -->     
+   
+  
+
+

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>::Portblair::</title>
+  <!-- <base href="/portblair/"> -->
+  <base href="/" id="baseHref">
+<script>
+  // (function() {
+  //   document.getElementById('baseHref').href = '/' + window.location.pathname.split('/')[1] + "/";
+  // })();
+</script>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- <link rel="icon" type="image/x-icon" href="favicon.ico"> -->
+  <link rel=icon href="assets/img/PBMC_Fav.svg" type=image/png />
+
+  <link rel="stylesheet" href="assets/css/style.css" />
+    <link rel="stylesheet" href="assets/css/bootstrap.css" />
+    <link rel="stylesheet" href="assets/css/custom.css" />
+
+
+  <link rel='stylesheet' href='./assets/new/css/vendors-style.min.css' type='text/css' media='all' />
+  <link rel="stylesheet" href="./assets/new/css/fontawesome.5.15.4.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/perfect-scrollbar.min.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/slick.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/feather.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/woosw-icons.min.css" type="text/css" media="all">
+
+  <link rel="stylesheet" href="./assets/new/css/caseicon.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/flaticon.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/animations.min.css" type="text/css" media="all">
+  <link rel="stylesheet" href="./assets/new/css/theme.css"  type="text/css" media="all">
+  
+</head>
+<body>
+  <app-root></app-root>
+
+  <script src="assets/js/jquery-3.6.1.js"></script>
+
+
+      
+<script type="text/javascript">
+  function googleTranslateElementInit() {
+    new google.translate.TranslateElement({pageLanguage: 'en',includedLanguages: 'en,hi'}, 'google_translate_element1');
+  }
+  </script>
+<script type="text/javascript" src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="assets/js/bootstrap.bundle.js"></script>
+    <script src="assets/js/pbmc.bundle.js"></script>
+    <script src="assets/js/default-assets/active.js"></script>
+    <script src="assets/js/lightgallery/lightgallery.js"></script>
+    <script src="assets/js/lightgallery/lg-zoom.umd.js"></script>
+    <script src="assets/js/lightgallery/jquery.justifiedGallery.js"></script>
+    <script src="assets/js/lightgallery/lg-thumbnail.umd.js"></script>
+    <script>
+        // Example starter JavaScript for disabling form submissions if there are invalid fields
+        (function () {
+            'use strict'
+
+            // Fetch all the forms we want to apply custom Bootstrap validation styles to
+            var forms = document.querySelectorAll('.needs-validation')
+
+            // Loop over them and prevent submission
+            Array.prototype.slice.call(forms)
+                .forEach(function (form) {
+                    form.addEventListener('submit', function (event) {
+                        if (!form.checkValidity()) {
+                            event.preventDefault()
+                            event.stopPropagation()
+                        }
+
+                        form.classList.add('was-validated')
+                    }, false)
+                })
+        })();
+
+        jQuery("#animated-thumbnails-gallery")
+            .justifiedGallery({
+                captions: true,
+                lastRow: "hide",
+                rowHeight: 180,
+                margins: 5
+            })
+            .on("jg.complete", function () {
+                window.lightGallery(
+                    document.getElementById("animated-thumbnails-gallery"), {
+                    autoplayFirstVideo: true,
+                    pager: true,
+                    galleryId: "nature",
+                    plugins: [lgZoom, lgThumbnail],
+                    mobileSettings: {
+                        controls: true,
+                        showCloseIcon: true,
+                        download: true,
+                        rotate: true
+                    }
+                }
+                );
+            });
+
+    </script>
+
+  <script async src="https://platform.twitter.com/widgets.js" charset="utf-8"></script>
+
+
+
+</body>
+</html>

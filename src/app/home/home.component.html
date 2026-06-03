@@ -1,0 +1,617 @@
+<section class="welcome-area d-none d-md-block" style="margin-left: 0px !important;">
+    <div class="welcome-slides owl-carousel" style="width: 100% !important;">
+        <div class="single-welcome-slide transition-element" 
+            style="width: 100% !important;
+            background-image: url(assets/images/carousel_imgs/smart.jpg);
+            background-repeat: no-repeat;
+            background-size: cover !important;
+            background-position: center;"
+            >
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-12">
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="single-welcome-slide transition-element"
+            style="width: 100% !important;
+            background-image: url(assets/images/carousel_imgs/governance.jpg);
+            background-repeat: no-repeat;
+            background-size: cover !important;
+            background-position: center"
+            >
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-12">
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="single-welcome-slide transition-element"
+            style="width: 100% !important;background-image: url(assets/images/carousel_imgs/intelligent.jpg);
+            background-repeat: no-repeat;
+            background-size: cover !important;
+            background-position: center"
+            >
+                <div class="container">
+                    <div class="row align-items-center">
+                        <div class="col-12">
+                        </div>
+                    </div>
+                </div>
+        </div>
+        <div class="single-welcome-slide transition-element"
+            style="width: 100% !important;
+            background-image: url(assets/images/carousel_imgs/fibernet.jpg);
+            background-repeat: no-repeat;
+            background-size: cover !important;
+            background-position: center"
+            >
+            <div class="welcome-content h-100">
+                <div class="container h-100">
+                    <div class="row align-items-center">
+                        <div class="col-12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="single-welcome-slide transition-element"
+            style="width: 100% !important;
+            background-image: url(assets/images/carousel_imgs/smartportblair.jpg);
+            background-repeat: no-repeat;
+            background-size: cover !important;
+            background-position: center;"
+            >
+            <div class="welcome-content h-100">
+                <div class="container h-100">
+                    <div class="row align-items-center">
+                        <div class="col-12">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Mobile Carousel for small screens -->
+<section class="welcome-area d-block d-md-none">
+    <div class="carousel-sm-device">
+        <div class="single-welcome-slide"
+            style="width: 100% !important; height: 200px;
+            background-image: url(assets/images/carousel_imgs/smart.jpg);
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-position: center;">
+        </div>
+    </div>
+</section>
+
+<!-- News Strip Section -->
+<div class="row newsstripMainDiv">
+    <div class="newsstripDiv">
+        News:
+    </div>
+    <div class="newsstripMarquee">
+        <marquee>
+            <span *ngFor="let ns of news">
+                *{{ns.title}} : {{ns.short_description}}&nbsp;&nbsp;&nbsp;
+            </span>
+        </marquee>
+    </div>
+</div>
+
+<!-- Search Section -->
+<div class="hotel-search-form-area">
+    <div class="container-fluid" id="search">
+        <form action="#" method="post">
+            <div class="row justify-content-between align-items-end">
+                <div class="col-12 col-sm-10 col-lg-11 hotel-search-form">
+                    <div class="row">
+                        <div class="col-12 search-bottom">
+                            <label for="search">Search</label>
+                            <input type="search" name="search" id="search" class="form-control"
+                                [(ngModel)]="searchQuery" (input)="filterList()" (focusout)="clearData()"
+                                placeholder="Type your keyword ..." />
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-sm-2 col-lg-1 p-0 mt-2 mt-sm-0">
+                    <div class="col">
+                        <button type="submit" class="btn pbmc-btn w-100 searchButton-new">Search</button>
+                    </div>
+                </div>
+            </div>
+            <div class="search-list">
+                <ul class="list-group">
+                    <li class="list-group-item searchItem"  *ngFor="let ele of filteredList"
+                        (click)="navigateToPage(ele.path)">
+                        {{ele?.title}}
+                    </li>
+                </ul>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- Making a City Smart Section -->
+<div class="container mt-md-3 mt-3">
+    <div class="row align-items-center mb-4">
+        <div class="col-12 col-lg-12">
+            <div class="section-heading text-center mb-0 wow fadeInRight" data-wow-delay="2s">
+                <h2 class="m-0 text-center">Making a City Smart</h2>
+            </div>
+            <div class="about-us-content mb-3">
+                <p class="wow fadeInLeft m-0 text-center" data-wow-delay="3s">
+                    Making a City Smart encapsulates learnings from the Smart Cities
+                    Mission to outline the WHAT, WHY and HOW a Smart City
+                </p>
+                <p class="wow fadeInRight m-0 text-center" data-wow-delay="3s">
+                    It is structured as a workbook with tasks in each section to
+                    help cities chart out their own smart city journeys.
+                </p>
+            </div>
+        </div>
+        <div class="col-12 col-lg-12">
+            <div class="projects-slides owl-carousel wow fadeInLeft" data-wow-delay="2s">
+                <div (click)="cityMap()">
+                    <div class="single-project-slide bg-img transZoom"
+                        style="background-image: url(assets/images/vision_mission/citymap.jpg)">
+                        <div class="project-content">
+                            <div class="text">
+                                <h5 class="wow fadeInLeft" data-wow-delay="3s">City Map</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div (click)="newsUpdates()">
+                    <div class="single-project-slide bg-img transZoom"
+                        style="background-image: url(assets/images/vision_mission/newsupdate.jpeg)">
+                        <div class="project-content">
+                            <div class="text">
+                                <h5 class="wow fadeInDown" data-wow-delay="3s">News Updates</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div (click)="onlineservices()">
+                    <div class="single-project-slide bg-img transZoom"
+                        style="background-image: url(assets/images/vision_mission/onlineservices.jpg)">
+                        <div class="project-content">
+                            <div class="text">
+                                <h5 class="wow fadeInUp" data-wow-delay="3s">Online Services</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div (click)="census()">
+                    <div class="single-project-slide bg-img transZoom"
+                        style="background-image: url(assets/images/vision_mission/census.jpg)">
+                        <div class="project-content">
+                            <div class="text">
+                                <h5 class="wow fadeInUp" data-wow-delay="3s">Census</h5>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vision & Mission Section -->
+<section class="mb-4">
+    <div class="container mt-md-1 mt-3">
+        <div class="row align-items-center mb-2">
+            <div class="col-12 col-lg-12">
+                <div class="section-heading text-center mb-0 wow fadeInRight" data-wow-delay="2s">
+                    <h2 class="m-0 text-center">Vision & Mission</h2>
+                </div>
+                <div class="about-us-content mb-3">
+                    <p class="wow fadeInLeft m-0 text-center" data-wow-delay="3s">
+                        To make Port Blair a vibrant and Eco-friendly tourist destination, focusing on economic
+                        development, efficient urban services,
+                    </p>
+                    <p class="wow fadeInLeft m-0 text-center" data-wow-delay="3s">
+                        participatory social development and connectivity.
+                    </p>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2" (click)="openMision(missionAndVission[0])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/Economic-Sustainability.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    To double the tourist inflow in the next five years through provision of hard and
+                                    soft tourist-centric infrastructure, Digital Marketing (Social Media) and leverage
+                                    tourism growth with new livelihood avenues for the citizens.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2 mt-4" (click)="openMision(missionAndVission[1])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/Livability.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    To improve mobility by increasing the modal share of public transport and
+                                    encouraging NMT in congested areas of the city.
+                                    To improve availability of open spaces and parks.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2 mt-4" (click)="openMision(missionAndVission[2])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/EnvironmentalConservation.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    To protect the marine coastline through 100% treatment of all types of wastes.
+                                    To reduce carbon footprint by switching to green energy sources.
+                                    To conserve water resources and power.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 col-sm-6 col-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2 mt-4" (click)="openMision(missionAndVission[3])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/EfficientUrbanServices.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    24 x 7 water supply meeting the quality standards as per CPHEEO manual.
+                                    Ensure uninterrupted power supply through efficient load management.
+                                    Introduce smartness in the water and energy sectors to improve efficiency.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-md-6 col-sm-6 col-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2 mt-4" (click)="openMision(missionAndVission[4])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/socialdevandsecurity.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    To promote inclusive development by bringing slum dwellers into the city mainstream.
+                                    To protect property and life of the citizens in the event of natural disasters.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-sm-6 col-12">
+                <div class="d-flex justify-content-center">
+                    <div class="card2 mt-4" (click)="openMision(missionAndVission[5])">
+                        <div class="front">
+                            <img src="assets/images/vision_mission/CyberConnectivity.jpeg" alt="Card Image">
+                        </div>
+                        <div class="back card">
+                            <div class="scrollable-content">
+                                <p>
+                                    Improve digital connectivity to strengthen e-governance and deliver various IT
+                                    enabled services to the citizens and tourists.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Discover Our Insights Section -->
+<section class="pbmc-tabs discover">
+    <div class="container" style="padding-top:20px;">
+        <div class="row align-items-center mb-4">
+            <div class="col-12 col-lg-12">
+                <div class="section-heading wow fadeInUp text-center mb-0" data-wow-delay=".5s">
+                    <h2>Discover Our Insights</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-12">
+                <div class="tabs tabs-bottom tabs-center tabs-simple custom-tabs-style-1 wow fadeInLeft"
+                    data-wow-delay=".5s">
+                    <ul class="nav nav-tabs d-flex justify-content-between flex-wrap">
+                        <li class="nav-item square has-transition wow fadeInRight" data-wow-delay="1s"
+                            (click)="gallery()">
+                            <a class="nav-link pb-2 colorone shake-rotate-card">
+                                <span class="p-0 m-0 transition-element">
+                                    <img width="40" height="40" src="assets/img/tabs_Icons/camera.png" alt="" class="imgFilter"/>
+                                    <h4 class="positive-ls-3 font-weight-bold text-3 discoverheadings">
+                                        Gallery
+                                    </h4>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item square has-transition wow fadeInRight" data-wow-delay="1s">
+                            <a class="nav-link pb-2 colortwo shake-rotate-card" href="https://pbmc.gov.in/download">
+                                <span class="p-0 m-0">
+                                    <img width="40" height="40" src="assets/img/tabs_Icons/downloads.png" alt="" class="imgFilter" />
+                                    <h4 class="positive-ls-3 font-weight-bold text-3 discoverheadings">
+                                        Downloads
+                                    </h4>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item square has-transition wow fadeInRight" data-wow-delay="1s"
+                            (click)="census()">
+                            <a class="nav-link pb-2 colorone shake-rotate-card">
+                                <span class="p-0 m-0">
+                                    <img width="40" height="40" src="assets/img/tabs_Icons/tourism.png" alt="" class="imgFilter" />
+                                    <h4 class="positive-ls-3 font-weight-bold text-3 discoverheadings">
+                                        Census
+                                    </h4>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item square has-transition wow fadeInRight" data-wow-delay="1s"
+                            (click)="loginforServices() ? navigateToServices(): openLoginModal('services')">
+                            <a class="nav-link pb-2 colortwo shake-rotate-card" data-bs-toggle="tab">
+                                <span class="p-0 m-0">
+                                    <img width="40" height="40" src="assets/img/tabs_Icons/services.png" alt="" class="imgFilter" />
+                                    <h4 class="positive-ls-3 font-weight-bold text-3 discoverheadings">
+                                        Services
+                                    </h4>
+                                </span>
+                            </a>
+                        </li>
+                        <li class="nav-item square has-transition wow fadeInRight" data-wow-delay="1s"
+                            (click)="tourism()">
+                            <a class="nav-link pb-2 colorone shake-rotate-card">
+                                <span class="p-0 m-0">
+                                    <img width="40" height="40" src="assets/img/tabs_Icons/feedback.png" alt="" class="imgFilter" />
+                                    <h4 class="positive-ls-3 font-weight-bold text-3 discoverheadings">
+                                        Tourism
+                                    </h4>
+                                </span>
+                            </a>
+                        </li>
+                    </ul>
+                    <div class="tab-content">
+                        <div class="tab-pane active" id="galleryTab">
+                            <!-- Gallery tab content removed as requested -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Online Services Section -->
+<section class="pbmc-tabs onlineServicesBg">
+    <div class="container" style="padding:20px;">
+        <div class="row align-items-center mb-4">
+            <div class="col-12 col-lg-12">
+                <div class="section-heading wow fadeInUp text-center mb-0" data-wow-delay=".5s">
+                    <h2 class="wht-clr">Online Services</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row">
+            <div class="col-xl-2 col-md-4 col-sm-6 col-6" *ngFor="let item of cardOnlineServices">
+                <div class="d-flex justify-content-center mb-4">
+                    <a (click)="loginforServices() ? navigate(item?.navigate): openLoginModal(item?.navigate)"
+                       class="service-link">
+                        <div class="align-items-center text-center servicesCard">
+                            <img [src]="item.src" width="80" height="80" class="mb-3 transZoom service-icon">
+                            <h6 class="wow fadeInLeft wht-clr service-title" data-wow-delay=".5s">{{item?.title}}</h6>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- Message from CEO Section -->
+<div style="margin-bottom: 2%; padding: 1%;">
+    <div class=" wow fadeInLeft" data-wow-delay=".5s">
+        <h4 style="text-align: center;">Message From CEO</h4>
+    </div>
+    <div class="card-body">
+        <div class="card cardshadow ">
+            <div class="card-body wow fadeInDown cbg"
+            >
+                <div class="row">
+                    <div class="col-12 col-md-3">
+                        <div style="text-align: center;" >
+                            
+                            <!-- <img class="crd" src="assets/img/directors/person1.png" alt="..."> -->
+                            <img [src]="aapi.downloadFileByFileIdAndType(ceo[0]?.id, 'BOARD_OF_DIRECTORS')" alt="">
+                        </div>
+                        <div class="namediv" style="text-align: center;" *ngIf="ceo[0]?.name">
+                            <div class="ceoname" style="font-size: 12px;font-weight: 500;text-align: center;">
+                                {{ceo[0]?.name}} <br>
+                                IAS
+                                <!-- Shri.Kishore Kshirsagar Lakshman, -->
+
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-md-9" style="padding-top: 3%;">
+                        <p class="wow fadeInDown " data-wow-delay="1s" style="text-align: justify !important;">
+                             <strong>Message from CEO</strong> : {{lastMessage?.message}}
+                        </p>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Login Modal -->
+<button [hidden]="isLoginButtonHidden" id="loginButtonHome" type="button" class="btn btn-primary" data-bs-toggle="modal"
+    data-bs-target="#exampleModalHome">
+    Login Modal
+</button>
+
+<div class="modal fade" id="exampleModalHome" tabindex="-1" aria-labelledby="exampleModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="container">
+                    <div class="row justify-content-center">
+                        <div class="col-md-8 col-lg-6 col-xl-5 loginContent">
+                            <div class="card p-4 card-bg text-center position-relative">
+                                <div class="modal-logo">
+                                    <img src="img/PBMC_Logo.png" alt="PBMC Logo" class="logo-img">
+                                </div>
+                                <span class="backHome"><a href="index.html"><i class="fas fa-home fa-lg"></i></a></span>
+                                <h4 class="mb-3 text-start">Login</h4>
+                                <form #form="ngForm" (ngSubmit)="login(form)" action="index.html"
+                                    class="needs-validation text-start" novalidate>
+                                    <div class="row g-3">
+                                        <div class="col-12">
+                                            <label for="username" class="form-label">Username</label>
+                                            <div class="input-group has-validation">
+                                                <span class="input-group-text"><i class="fal fa-fw fa-user"></i></span>
+                                                <input type="text" name="mobile" class="form-control" id="mobile"
+                                                    placeholder="Username" [(ngModel)]="loginForm.mobile" required>
+                                                <div class="invalid-feedback">Your username is required.</div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12">
+                                            <label for="password" class="form-label">Password</label>
+                                            <div class="input-group has-validation">
+                                                <span class="input-group-text"><i class="fal fa-fw fa-eye"></i></span>
+                                                <input type="password" name="password" class="form-control"
+                                                    id="password" placeholder="Password"
+                                                    [(ngModel)]="loginForm.password" required>
+                                                <div class="invalid-feedback">Your Password is required.</div>
+                                            </div>
+                                        </div>
+                                        <div class="d-flex justify-content-center margin-top">
+                                            <div class="spinner-border text-info" role="status"
+                                                *ngIf="loader.isLoading$ | async">
+                                                <span class="visually-hidden">Loading...</span>
+                                            </div>
+                                        </div>
+                                        <div class="form-group">
+                                            <button type="submit" class="w-100 btn btnPbmc submit px-3">Sign In</button>
+                                        </div>
+                                        <div class="form-group mt-3">
+                                            <div class="col-12 text-md-right d-flex justify-content-end">
+                                                <a href="#" class="text-dark">Forgot Password</a>
+                                            </div>
+                                        </div>
+                                        <div *ngIf="submitted" class="error-message">
+                                            <label class="msg text-danger">Enter Valid Username or Password</label>
+                                        </div>
+                                        <div class="error-text">{{errTxt}}</div>
+                                    </div>
+                                </form>
+                                <p class="w-100 text-center text-muted mt-2">— Or Don't have an account? —</p>
+                                <div class="social d-flex text-center justify-content-center">
+                                    <a href="https://pbmc.gov.in/portblair/newRegistration" target="_blank"
+                                        class="px-3 py-2 me-md-1 rounded register-btn">
+                                        <span class="ion-logo-facebook mer-2"></span>
+                                        Register
+                                    </a>
+                                </div>
+                                <div class="text-center justify-content-center mt-3">
+                                    <button type="button" id="modalCloseButtonHome" class="btn btn-secondary closeBtn"
+                                        data-bs-dismiss="modal">Close</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- Vision Mission Detail Modal -->
+<div class="modal fade bd-example-modal-md" id="myModal" tabindex="-1" role="dialog"
+    aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-md">
+        <div class="modal-content">
+            <div class="close closing" (click)="closeModal()">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="row">
+                <div class="col-12 text-center">
+                    <h3>{{vission?.title}}</h3>
+                </div>
+            </div>
+            <div class="modal-body">
+                <div class="modal-display" *ngIf="vission?.description">
+                    <p><span style="padding-left: 40px;"></span>{{vission?.description}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.description1">
+                    <p>{{vission?.description1}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.goal">
+                    <h5><b>{{vission?.goal}}</b></h5>
+                </div>
+                <div class="modal-display" *ngIf="vission?.goal1">
+                    <p>{{vission?.goal1}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.goal2">
+                    <p>{{vission?.goal2}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.goal3">
+                    <p>{{vission?.goal3}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlan">
+                    <h5><b>{{vission?.achievementPlan}}</b></h5>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlanA">
+                    <p>{{vission?.achievementPlanA}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlanB">
+                    <p>{{vission?.achievementPlanB}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlanC">
+                    <p>{{vission?.achievementPlanC}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlanD">
+                    <p>{{vission?.achievementPlanD}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.achievementPlanE">
+                    <p>{{vission?.achievementPlanE}}</p>
+                </div>
+                <div class="modal-display" *ngIf="vission?.metrics">
+                    <p>{{vission?.metrics}}</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

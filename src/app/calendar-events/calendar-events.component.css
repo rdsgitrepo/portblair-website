@@ -1,0 +1,21 @@
+ tr, td,th{
+     border-color: inherit;
+     border-style: solid; 
+    border: 1px solid black !important;
+    height: 8vh;
+    padding: 8px;
+ }  
+
+/* #jqxs {
+    border: 1px solid #010000;
+  }  */
+
+  /* .jqx-scheduler {
+    border: 2px solid #ccc;
+     border-radius: 5px; 
+  }  */
+
+  .jqx-widget-header{
+    display: none !important;
+  
+  }

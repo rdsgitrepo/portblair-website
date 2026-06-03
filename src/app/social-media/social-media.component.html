@@ -1,0 +1,43 @@
+<div class="card card-primary h-100">
+  <!-- <div class="card-header">
+    <h5 class="card-title">Social Media</h5>
+</div> -->
+</div>
+<div class="row bg-white p-3">
+  <div class="col-12">
+    <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+      <p class="ribbon wow fadeInRight rbnWidth" data-wow-delay="0s"><span
+          style="font-size:20px;font-weight:500">{{languageData?.menu_list?.social_media_links}}</span></p>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="row">
+      <div class="col-md-12 d-flex flex-row justify-content-center">
+
+        <div class="tiles-container">
+          
+
+          <img class="social-media-icon wow fadeInUp tile" style="width: 200px;" data-wow-delay="1.5s" (click)="faceBookPage()"
+            src="./assets/images/socialmediaicons/facebook-brands.svg" title="Facebook" />
+
+          <img class="social-media-icon wow fadeInLeft tile" style="width: 200px;" ion-tooltip content="Instagram"
+            data-wow-delay="1.75s" (click)="instagramPage()" src="./assets/images/socialmediaicons/instagram-brands.svg"
+            title="Instagram" />
+
+          <img class="social-media-icon wow fadeInDown tile" style="width: 200px;" ion-tooltip content="Pinterest" data-wow-delay="1s"
+            (click)="pintrestPage()" src="./assets/images/socialmediaicons/pinterest-brands.svg" title="Pinterest" />
+
+            <img class="social-media-icon wow fadeInDown tile" style="width: 200px;" ion-tooltip content="Snap Chat" data-wow-delay="1s"
+            (click)="snapchatPage()" src="./assets/images/socialmediaicons/snapchat-brands.svg" title="Snap Chat" />
+
+          <img class="social-media-icon wow fadeInLeft tile" style="width: 200px;" ion-tooltip content="xTwutter"
+            data-wow-delay="1.5s" (click)="xtwitterPage()" src="./assets/images/socialmediaicons/x-twitter-brands.svg"
+            title="xTwitter" />
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+<div style="margin:20%;"></div>

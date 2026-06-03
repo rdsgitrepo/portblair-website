@@ -1,0 +1,27 @@
+<div style="padding: 4%;">
+  <div class="section-heading wow fadeInUp" data-wow-delay="0s">
+    <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">Notifications</span></p>
+  </div>
+  <div style="width: 100%;text-align: center;"  *ngIf="rowData.length==0">
+    <div>
+      <img src="assets/images/coming.jpeg" width="50%"/>
+    </div>      
+  </div>
+  <div class="row">
+    <div class="col-md-4 col-lg-4 col-sm-12 cardspace" *ngFor="let not of rowData">
+      <div class="card  wow fadeInUp">
+        <div class="card-header">
+          {{not.title}}
+        </div>
+        <div class="card-body">
+          <div>
+            <p class="descriptionparagraph txt-justify">{{not.description}}</p>
+          </div>
+          <div>
+            <label class="date"> {{not.createdDate|date:'medium'}}</label>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

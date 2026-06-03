@@ -1,0 +1,21 @@
+.card-header {
+    background-color: #FD9C17 !important;
+    color: white;
+}
+
+.card-title {
+    color: white;
+}
+
+/* cards css */
+.cardspace {
+    margin-top: 2%;
+}
+
+.descriptionheading {
+    margin-top: 2%;
+}
+
+.date {
+    font-size: 12px;
+}

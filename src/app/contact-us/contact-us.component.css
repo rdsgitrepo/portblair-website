@@ -1,0 +1,49 @@
+.tables{
+    background-color: #2e4b83 !important;
+    color: white;
+}
+.tablehead{
+    color: white;
+}
+.icons{
+    /* width: 10px;
+    height: 10px; */
+    /* margin: 5px; */
+    color: #2e4b83;
+}
+/* .s{
+   margin:10px
+}
+.l{
+    margin-left: -5%;
+} */
+.head{
+margin-top: 20px;
+}
+.space{
+   margin-bottom: 5px;
+}
+.discover{
+    padding: 15px;
+    /* background-color: rgb(232, 232, 224); */
+    border: 1px solid #ABCFFF;
+    margin:5px;
+    margin-top: 58px;
+  }
+  .heading{
+    margin-top: 10px !important;
+  }
+
+  .rbnWidth{
+    margin-left:110px;
+    margin-right:110px;
+    margin-top:40px;
+  }
+
+  .officialwbsite{
+
+    margin-top: 15px;
+    color:black;
+    font-size:20px;
+  }
+

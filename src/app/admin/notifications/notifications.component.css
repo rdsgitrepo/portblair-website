@@ -1,0 +1,41 @@
+.card-header{
+    background-color:#2E4B83!important;
+    color: white;
+}
+.card-title{
+    color:white;
+}
+#submitbtn{
+    text-align: center;
+    background-color:  #FD9C17 !important;
+    margin-top: 20px;
+    }
+
+.tendermaincard {
+    width: 70%;
+    margin-left: 15%;
+    margin-bottom: 2%;
+}
+
+.list {
+    width: 70%;
+    margin-left: 5%;
+}
+
+.inputspace{
+    padding-inline-start: 5px; 
+}
+.ftco-section {
+    padding: 2rem 0;
+}
+.btndiv{
+   margin-top: 2%;
+   text-align: center;
+}
+.rowdiv{
+    margin-top: 3%;  
+}
+
+.spaceForCards{
+    margin-bottom:5%;
+}

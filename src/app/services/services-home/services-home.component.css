@@ -1,0 +1,49 @@
+
+.card-body{
+  padding-top: 30px;
+  padding-bottom: 30px;
+  text-align: center;
+  border-radius: 5px;
+  margin: 20px;
+}
+.cardnames{
+  text-align: center;
+}
+
+.colorone{
+  background-color:#2e4b83;
+}
+.colortwo{
+  background-color:  #FD9C17 ;
+}
+
+.shake-rotate-card {
+  position: relative;
+  transition: transform 0.3s ease;
+}
+
+.shake-rotate-card:hover {
+  animation: shake-rotate 1s infinite;
+}
+
+@keyframes shake-rotate {
+  0% {
+    transform: rotate(0deg) translateX(0);
+  }
+  25% {
+    transform: rotate(-10deg) translateX(-5px);
+  }
+  50% {
+    transform: rotate(10deg) translateX(5px);
+  }
+  75% {
+    transform: rotate(-10deg) translateX(-5px);
+  }
+  100% {
+    transform: rotate(360deg) translateX(0);
+  }
+}
+
+.container{
+  margin-right: 20px;
+}

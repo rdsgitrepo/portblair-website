@@ -1,0 +1,42 @@
+.icon-img{
+    text-align: center;
+    box-shadow: 1px 1px 4px #989aa2;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f2f2f2;
+    height: 100%;
+}
+.icon-img>img{
+    width: 60px;
+    margin: 6px;
+}
+
+.icon-img>div{
+    width: 100%;
+    text-align: center;
+}
+.side_menu_icons {
+    vertical-align: middle;
+    border-style: none;
+    width: 32px;
+}
+.text { 
+    color:#38a99e;
+    font-weight: 500;
+ }
+ p{
+    
+    margin-top: 0;
+    margin-bottom: 1rem;
+    margin-left: -61px;
+    
+ }
+
+
+ .loginContent {
+    flex: 0 0 auto;
+    width: 95%;
+    margin-top: 5%;
+    margin-bottom: 5%;
+}
+ 

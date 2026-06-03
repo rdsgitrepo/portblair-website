@@ -1,0 +1,17 @@
+.icon-img{
+    text-align: center;
+    box-shadow: 1px 1px 4px #989aa2;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #f2f2f2;
+    height: 100%;
+}
+.icon-img>img{
+    width: 60px;
+    margin: 6px;
+}
+
+.icon-img>div{
+    width: 100%;
+    text-align: center;
+}

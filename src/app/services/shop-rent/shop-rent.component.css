@@ -1,0 +1,214 @@
+.nav-tabs .nav-item .nav-link:not(.active) {
+    background-color: #eceef1;
+}
+
+.nav-tabs .nav-item .nav-link {
+    border: 0;
+    border-radius: 0;
+}
+
+.nav-tabs .nav-link.active, .nav-tabs .nav-item.show .nav-link {
+    color: #fff;
+    border-color: #dee2e6 #dee2e6 #fff;
+    background-color: #2e4b83;
+    border-color: var(--bs-nav-tabs-link-active-border-color);
+}
+
+.label{
+    color: #2a303b;
+    font-size: 16px;
+    font-weight: 500;
+    
+    /* padding: 30px; */
+}
+
+.input{    
+    
+    padding: 0.375rem 0.75rem;
+    font-size: 1rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #212529;
+    background-color: #fff;
+    background-clip: padding-box;
+    border: 1px solid #ced4da;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    appearance: none;
+    border-radius: 0.375rem;
+    transition: border-color 0.15s ease-in-out, box-shadow 0.15s ease-in-out;
+}
+
+.get-button {
+  margin-top: 1.5rem !important;
+  /* width: 110px; */
+  --bs-btn-color: #000;
+  --bs-btn-bg: #fd9c17;
+  --bs-btn-border-color: #0DCAF0;
+  --bs-btn-hover-color: #F0F8F1 !important;
+  --bs-btn-hover-bg: #abcfff;;
+  --bs-btn-hover-border-color: #25CFF2;
+  --bs-btn-focus-shadow-rgb: 11, 172, 204;
+  --bs-btn-active-color: #000;
+  --bs-btn-active-bg: #3DD5F3;
+  --bs-btn-active-border-color: #25CFF2;
+  --bs-btn-active-shadow: inset 0 3px 5px rgba(0, 0, 0, 0.125);
+  --bs-btn-disabled-color: #000;
+  --bs-btn-disabled-bg: #0DCAF0;
+  --bs-btn-disabled-border-color: #0DCAF0;
+  color: #000 !important;
+}
+
+
+th.label{
+    color: rgba(20, 110, 120, 0.956);
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+    text-align: left;
+    padding: 8px;
+    font-size: 16px;
+  }
+  .tablediv{
+    width: 100%;
+    text-align: center;
+    padding:3%;
+    margin-top: 5%;
+  }
+
+  th{
+    text-align: left;
+    padding: 8px;
+    font-size: 12px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  
+    
+  }
+  td{
+    text-align: right;
+    padding-right: 10px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+  
+  }
+  
+  tr{
+    border: 1px solid black;
+  }
+  table{   
+    width: 100%;   
+  }
+  
+  .btndiv{
+    width: 100%;
+    text-align: center;
+    margin-top: 20px;
+    margin-bottom: 40px;
+  }
+ 
+  .table-container{
+    width: 100%;
+    text-align: center;
+    padding:3%;
+    margin-top: 5%;
+  } 
+
+  .paymentHistory{
+    list-style-type: none;
+  }
+    
+  .historyCard{
+    box-shadow: 2px 2px 8px 2px #2e4b83; 
+    text-align: center;
+    --background: #f2f2f2;
+      margin: 5%;
+      padding:5%;
+      height: 40%;      
+  }
+  .btn-updated-pbmc{
+    background: var(--secondary-color);
+    font-weight: 700;
+    text-transform: uppercase;
+    height: 52px;
+    min-width: 150px;
+    width: 250px;
+    align-items: center;
+    justify-content: center;
+    color: #000 !important;
+  }
+
+  input#mobile {
+    text-align: right;
+    border-color: #2e4b83;
+    border-radius: 8px;
+    padding-right: 5px;
+    margin-right: -7px;
+    padding: 3px;
+    width: 120px;
+    margin-top: 2px;
+    margin-bottom:2px;
+}
+
+/* --------------------------------------------- */
+.tableheader{
+  text-align: left;
+  padding: 8px;
+  font-size: 15px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+  
+}
+.tabledata{
+  text-align: right;
+  padding-right: 16px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+.tablerow{
+  border:2px solid #2e4b83;
+}
+.historytable{
+  
+  width: 100%; 
+  
+}
+.history{
+  text-align: center;
+  margin-bottom: 16px;
+  margin-right: 20px;
+  margin-left: 20px;
+  
+}
+/* ------------------------Shop Rent List Items----------------------- */
+
+
+li{
+  font-weight: 500;
+  color: #000;
+}
+.listdiv{
+  width: 75%;
+}
+@media screen and (max-width:480px){
+  .listdiv{
+    width: 100%;
+  }
+}
+
+@media screen and (max-width:480px) {
+  .getbtn{
+    width:100%;
+    text-align: center;
+   }
+}
+.newsupdatemaincard{
+  width: 85%;
+  margin-left: 8%;
+  margin-top: 4%;
+  margin-bottom: 6%;
+}
+.card-header{
+  background-color: #2e4b83 !important;
+  color: white;
+}
+.card-title{
+  color: white;
+}

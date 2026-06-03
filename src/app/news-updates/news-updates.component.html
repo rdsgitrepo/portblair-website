@@ -1,0 +1,102 @@
+<div style="background-image : url(assets/img/city/portblair1.jpg);padding-bottom: 45px;">
+    <div class="container">
+        <div class="row">
+            <div class="col-12">
+                <div class="breadcrumb-content text-center mt-sm-2 mt-md-5">
+                    <h2 class="page-title colorForHeader" style="color: white;">News</h2>
+                    <nav aria-label="breadcrumb">
+                        <ol class="breadcrumb justify-content-center">
+                            <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                            <li class="breadcrumb-item active" aria-current="page">News</li>
+                        </ol>
+                    </nav>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="pbmc-news-area pt-md-5 pt-3 mb-30">
+    <div class="container">
+        <div class="row">
+            <div class="col-12" style="margin-top: -3%;">
+                <div class="section-heading wow fadeInUp mb-0" data-wow-delay="100ms">
+                    <p class="ribbon wow fadeInRight" data-wow-delay="0s"><span style="font-size:20px;font-weight:500">{{languageData?.menu_list?.news_and_updates}}</span></p>
+                </div>
+            </div>
+        </div> <!-- /.row -->
+        <div style="width: 100%;text-align: center;"  *ngIf="newscreation.length==0">
+            <div>
+              <img src="assets/images/coming.jpeg" width="50%"/>
+            </div>      
+          </div>
+        <div class="row justify-content-center">
+            <div class=" col-lg-6 ">
+                <!-- <div class="card wow fadeInUp" data-wow-delay="100ms"> -->
+                <div class="row">
+                    <div class="col-sm-6" *ngFor="let list of newscreation">
+                        <div class="card card-container wow fadeInUp" data-wow-delay="100ms">
+                            <div class="card-body" *ngIf="list?.photo">
+                                <div>
+                                    <a style="width:100%;margin-left: 0px !important;margin-right: 0px !important;"
+                                        (click)="openNews(list.id)">
+                                        <img [src]="aapi.downloadFileByFileIdAndType(list?.id, 'NEWS_UPDATES')" alt="" style="width:100%">
+                                    </a> 
+                                </div>
+                                <div class="title_stl">
+                                    {{list.title}}
+                                </div>
+                                <div class="ellipsis  short_description">
+                                    {{list.short_description}}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- </div> -->
+            </div>
+            <div class="col-12 col-sm-8 col-md-6 col-lg-4">
+                <div class="pbmc-sidebar-area pl-md-4">
+                    <div class="single-widget-area mb-100">
+                        <p class="widget-title mb-30" *ngIf="popular.length!=0"><span style="font-size:20px;font-weight:500">Popular</span></p>
+                        <div *ngFor="let list of popular">
+                            <div class="single-recent-post d-flex" *ngIf="list?.photo">
+                                <div class="post-thumb" (click)="openNews(list.id)">
+                                    <a href="#!"><img style="margin-top:10px" [src]="aapi.downloadFileByFileIdAndType(list?.id, 'NEWS_UPDATES')" alt="">
+                                    </a>
+                                </div>
+                                <div class="post-content" style="margin-left: 10px;">
+                                    <div class="post-meta">
+                                        <a href="#" class="post-author">{{list.date | date: 'dd/MM/YYYY'}}</a>
+                                        <!-- <a href="#" class="post-tutorial">Event</a> -->
+                                    </div>
+                                    <a href="#!" class="post-title">{{list.title}}</a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal fade bd-example-modal-md" id="myModal" tabindex="-1" role="dialog"
+                aria-labelledby="myExtraLargeModalLabel" aria-hidden="true">
+                <div class="modal-dialog modal-md">
+                    <div class="modal-content">
+                        <div class="close" (click)="closeModal()">
+                            <i class="fas fa-times"></i>
+                        </div>
+                        <div class="row">
+                            <div style="text-align: center;">
+                                <h3 style="text-align: center;">{{modeldisplay?.title}}</h3>
+                            </div>
+                        </div>
+                        <img *ngIf="modeldisplay?.photo" [src]="aapi.downloadFileByFileIdAndType(modeldisplay?.id, 'NEWS_UPDATES')" alt=""
+                            class="imageInModal">
+                        <div style="padding-left:15px!important;padding-right:15px !important;padding-top:10px">
+                            {{modeldisplay?.long_description}}</div>
+                        <div class="footer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

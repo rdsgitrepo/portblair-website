@@ -1,0 +1,28 @@
+.transZoom:hover {
+    transition: transform 2s ease;
+    transform: scale(1.3);
+    border-radius: 4%;
+    /* padding:20px; */
+  }
+
+  .deleteIcon{
+    color:red;
+    cursor: pointer;
+  }
+  .card-header{
+    background-color:#2E4B83;  
+}
+.card-title{
+  color: white;
+}
+a{
+  margin-left: 12px;
+}
+.image{
+  margin: 10px;
+}
+#submitbtn{
+  text-align: center;
+  background-color:  #FD9C17 !important;
+  margin-top: 20px;
+  }

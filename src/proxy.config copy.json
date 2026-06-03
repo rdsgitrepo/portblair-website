@@ -1,0 +1,14 @@
+{
+    "/pbmc":{
+        "target":"https://pbmc.gov.in/portblair",
+        "secure":false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    },
+    "/api":{
+        "target":"https://portblairsmartcity.com/portblair",
+        "secure":false,
+        "changeOrigin": true,
+        "logLevel": "debug"
+    }
+}
